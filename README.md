@@ -4,15 +4,15 @@ Tools to download, open, postprocess, save, and visualize natural hazard data.
 
 ## Architecture
 
-This tool consists of the following components:
+This package consists of the following components:
 
 ### Data download
 
-Tools to download data from external APIs, files in github repos, and files stored locally.
+Download data from external APIs, files in github repos, and files stored locally.
 
 ### Data processing
 
-Tools to process the data (select, filter, aggregate, align).
+Process the data (select, filter, aggregate, align).
 
 ### Data storage
 
