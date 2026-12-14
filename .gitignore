@@ -21,3 +21,12 @@ assets*.toml
 outputs/
 
 
+
+# Credentials
+.env
+secrets.toml
+
+# Downloaded data
+data/thinkhazard/
+data/boundaries/
+data/partial/

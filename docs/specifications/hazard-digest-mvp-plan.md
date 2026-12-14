@@ -64,12 +64,12 @@ Each lettered group below is scoped to one implementation session per the projec
 
 Implementation detail: [stage-a-data-download.md](stage-a-data-download.md).
 
-- [ ] Fetch ADM1-level hazard data for a configurable list of hazard type mnemonics (default: all 11) from the ThinkHazard! API
-- [ ] Fetch ADM1 boundary geometry from ThinkHazard!'s geojson routes, filling null geometries from the per-division route
-- [ ] Add retry/backoff for transient ThinkHazard! API failures (observed intermittent 404s on valid codes)
-- [ ] When requests still fail after retries, warn that the download is incomplete and allow an update run that fetches only the missing data
-- [ ] Hazard type list lives in config (e.g. TOML), defaulting to all 11, overridable for local dev/testing
-- [ ] Use the shared credential-management pattern (see "Cross-cutting design patterns") for any future auth needs; no credentials required for ThinkHazard!
+- [x] Fetch ADM1-level hazard data for a configurable list of hazard type mnemonics (default: all 11) from the ThinkHazard! API
+- [x] Fetch ADM1 boundary geometry from ThinkHazard!'s geojson routes, filling null geometries from the per-division route
+- [x] Add retry/backoff for transient ThinkHazard! API failures (observed intermittent 404s on valid codes)
+- [x] When requests still fail after retries, warn that the download is incomplete and allow an update run that fetches only the missing data
+- [x] Hazard type list lives in config (e.g. TOML), defaulting to all 11, overridable for local dev/testing
+- [x] Use the shared credential-management pattern (see "Cross-cutting design patterns") for any future auth needs; no credentials required for ThinkHazard!
 
 ### B. Data storage / versioning
 

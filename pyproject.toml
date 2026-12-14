@@ -26,7 +26,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest >= 8.0"]
+dev = ["pytest >= 8.0", "mypy >= 1.15", "pandas-stubs", "types-geopandas", "types-shapely", "types-requests"]
+
+[tool.mypy]
+files = ["src/hazard_digest", "tests"]
+# resolve imports from the source tree, although src/ has an __init__.py
+mypy_path = ["src", "tests"]
+explicit_package_bases = true
+# project convention: temporary files live in ./tmp
+cache_dir = "tmp/mypy_cache"
 
 [tool.pytest.ini_options]
 markers = ["live: tests that call external services (run with -m live)"]

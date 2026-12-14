@@ -1,0 +1,130 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        2681672.749057,
+        4147249.238768
+       ],
+       [
+        2685460.416128,
+        4145722.856718
+       ],
+       [
+        2685771.260107,
+        4138041.838348
+       ],
+       [
+        2676615.377993,
+        4145309.853284
+       ],
+       [
+        2681672.749057,
+        4147249.238768
+       ],
+       [
+        2681672.749057,
+        4147249.238768
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Greece",
+    "code": 97,
+    "url": "https://www.thinkhazard.org/en/report/97-greece",
+    "hazardLevelMnemonic": "None",
+    "hazardLevelTitle": "blah"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        2592699.835757,
+        4286807.537939
+       ],
+       [
+        2596174.960447,
+        4285161.057827
+       ],
+       [
+        2597028.294927,
+        4277077.471506
+       ],
+       [
+        2592699.835757,
+        4286807.537939
+       ],
+       [
+        2592699.835757,
+        4286807.537939
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Attiki",
+    "code": 1337,
+    "url": "https://www.thinkhazard.org/en/report/1337-greece-attiki",
+    "hazardLevelMnemonic": "None",
+    "hazardLevelTitle": "blah"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        2681672.749057,
+        4147249.238768
+       ],
+       [
+        2685460.416128,
+        4145722.856718
+       ],
+       [
+        2685771.260107,
+        4138041.838348
+       ],
+       [
+        2676615.377993,
+        4145309.853284
+       ],
+       [
+        2681672.749057,
+        4147249.238768
+       ],
+       [
+        2681672.749057,
+        4147249.238768
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Kriti",
+    "code": 1343,
+    "url": "https://www.thinkhazard.org/en/report/1343-greece-kriti",
+    "hazardLevelMnemonic": "None",
+    "hazardLevelTitle": "blah"
+   }
+  }
+ ]
+}

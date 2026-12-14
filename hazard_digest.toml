@@ -1,0 +1,15 @@
+# Default configuration. Never put credentials in this file.
+
+[thinkhazard]
+base_url = "https://www.thinkhazard.org"
+hazard_types = ["FL", "UF", "CF", "EQ", "LS", "TS", "VA", "CY", "DG", "EH", "WF"]
+countries = []                               # country codes; empty means all
+extra_country_codes = ["105", "176", "91"]   # countries the sitemap rule misses
+
+[http]
+timeout_seconds = 60
+max_attempts = 5
+backoff_seconds = 1.0                        # doubles after each attempt
+max_workers = 2
+delay_seconds = 1.0                          # each worker waits this long after a request
+max_consecutive_failures = 20

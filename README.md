@@ -21,3 +21,11 @@ Store the data locally in files using a versioned format.
 ### Data visualization
 
 Create static and interactive visualizations of the data for particular hazards, hazard trends, etc., with an emphasis on geographic visualizations.
+
+## Credentials
+
+Credentials are read from environment variables, falling back to a gitignored `.env` file. Never put them in `hazard_digest.toml`.
+
+| Source | Variables |
+|---|---|
+| ThinkHazard! | none |
