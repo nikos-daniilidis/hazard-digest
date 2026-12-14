@@ -13,8 +13,9 @@ Hazard Digest is a lean ingest-process-persist-visualize library. Think natural 
 
 Produce, test, and run code to perform the following:
 - Download hazard-level data for all 11 ThinkHazard! hazard types, at ADM1 (regional) granularity, using the ThinkHazard! public API
-- Download ADM1 boundary geometry from the World Bank Official Boundaries service, with ThinkHazard!'s own (undocumented) geojson endpoints used as a cross-check for code alignment
+- Download ADM1 boundary geometry from ThinkHazard!'s geojson routes (public, but not listed in API.md), so that codes match the hazard data
 - Save data in a timestamped, versioned snapshot layout, as CSV (hazard data) and GeoJSON (boundaries)
+- Report what changed when a new fetch differs from the previous snapshot
 - Join hazard data to boundary geometry by division code, with an explicit, documented fallback for unmatched codes
 - Produce static geographic plots of hazard levels per hazard type using geopandas + matplotlib
 
@@ -23,26 +24,26 @@ Out of scope for MVP (see "Follow-up work" below): ADM2 granularity, cartopy, in
 ## Key facts (ThinkHazard! API)
 
 - Public API is documented at [GFDRR/thinkhazard API.md](https://github.com/GFDRR/thinkhazard/blob/master/API.md); base host is `https://www.thinkhazard.org`.
-- Hazard-level endpoints:
-  - `GET /en/report/{division_code}.json` — all hazard types/levels for one division
-  - `GET /en/report/{division_code}/{hazard_type}.json` — full report detail for one division + hazard type
-  - `GET /en/admindiv_hazardsets/{hazard_type}.json` — divisions + hazard level for one hazard type (scope/granularity to be confirmed empirically during implementation — not fully specified in API.md)
-  - `GET /en/hazardcategory/{hazard_type}/{hazard_level}.json` — recommendation text for a category
-- Hazard level mnemonics: `VLO` < `LOW` < `MED` < `HIG` (ordered).
-- Hazard type mnemonics: 11 total (e.g. `FL` river flood, `EQ` earthquake, `VO` volcano, etc. — full list to be confirmed from the API/source during implementation).
-- No documented auth or rate limit, but the live API is known to intermittently 404 on valid division codes (observed in third-party issue trackers) — download code must tolerate/retry transient failures.
-- ThinkHazard! does not expose boundary geometry in its documented public API. Its division codes derive from the World Bank's Global Administrative Divisions (GAD) service. The ThinkHazard! web app itself has undocumented internal `report_geojson` / `report_overview_geojson` routes that return a division's children as GeoJSON — not part of the committed public API, but useful as a cross-check.
+- Endpoints used (details and probe results in [stage-a-data-download.md](stage-a-data-download.md)):
+  - `GET /en/report/{division_code}.json`: all hazard types and levels for one division
+  - `GET /en/report/{division_code}.geojson`: a division and its direct children, with codes, names and geometry
+  - `GET /sitemap.xml`: every division's report URL, used to list countries
+- `GET /en/admindiv_hazardsets/{hazard_type}.json` lists ADM2 (district) divisions, not ADM1, and is not used.
+- Hazard level mnemonics: `VLO` < `LOW` < `MED` < `HIG` (ordered), plus `no-data`.
+- Hazard type mnemonics, 11 total: `FL` `UF` `CF` `EQ` `LS` `TS` `VA` `CY` `DG` `EH` `WF`.
+- No documented auth or rate limit, but the live API is known to intermittently 404 on valid division codes (observed in third-party issue trackers), so download code must retry transient failures. An invalid code returns 200 with every level `no-data`.
+- Division codes are GAUL-based. The World Bank Official Boundaries ADM1 layer uses different codes (e.g. `CHN001`) and cannot be joined by code, so it is not used.
 
 ## Cross-cutting design patterns
 
-These two patterns are general architecture decisions, not specific to ThinkHazard!. They apply to every current and future data source (ThinkHazard!, World Bank boundaries, and later IPCC Atlas / Copernicus) and should live in shared code rather than being reimplemented per source.
+These two patterns are general architecture decisions, not specific to ThinkHazard!. They apply to every current and future data source (ThinkHazard!, and later IPCC Atlas / Copernicus) and should live in shared code rather than being reimplemented per source.
 
 ### Credential management
 
 - Never place credentials in the committed TOML config.
 - At load time, a source's download code checks environment variables first for any required credentials (e.g. `COPERNICUS_API_KEY`).
 - Optionally, also check a gitignored local file (e.g. `.env` or a gitignored `secrets.toml`) as a fallback/convenience, loaded at startup if present.
-- README documents which env vars each source needs. ThinkHazard! and the World Bank boundary service need none for MVP, but the mechanism must exist so the next source (e.g. Copernicus CDS, which requires a personal API key) doesn't need rework.
+- README documents which env vars each source needs. ThinkHazard! needs none for MVP, but the mechanism must exist so the next source (e.g. Copernicus CDS, which requires a personal API key) doesn't need rework.
 
 ### Snapshot versioning pattern
 
@@ -61,17 +62,19 @@ Each lettered group below is scoped to one implementation session per the projec
 
 ### A. Data download
 
+Implementation detail: [stage-a-data-download.md](stage-a-data-download.md).
+
 - [ ] Fetch ADM1-level hazard data for a configurable list of hazard type mnemonics (default: all 11) from the ThinkHazard! API
-- [ ] Fetch ADM1 boundary geometry from the World Bank Official Boundaries service
-- [ ] Fetch a small sample of ThinkHazard!'s own geojson (`report_geojson`/`report_overview_geojson`) per country, for use as a code-alignment cross-check in group C
+- [ ] Fetch ADM1 boundary geometry from ThinkHazard!'s geojson routes, filling null geometries from the per-division route
 - [ ] Add retry/backoff for transient ThinkHazard! API failures (observed intermittent 404s on valid codes)
+- [ ] When requests still fail after retries, warn that the download is incomplete and allow an update run that fetches only the missing data
 - [ ] Hazard type list lives in config (e.g. TOML), defaulting to all 11, overridable for local dev/testing
-- [ ] Use the shared credential-management pattern (see "Cross-cutting design patterns") for any future auth needs; no credentials required for ThinkHazard!/World Bank themselves
+- [ ] Use the shared credential-management pattern (see "Cross-cutting design patterns") for any future auth needs; no credentials required for ThinkHazard!
 
 ### B. Data storage / versioning
 
 - [ ] Implement the shared snapshot-versioning pattern (see "Cross-cutting design patterns") as a reusable module, not source-specific code
-- [ ] Apply it to both MVP sources; proposed layout:
+- [ ] Apply it to both MVP datasets; proposed layout:
   ```
   data/
     thinkhazard/
@@ -79,30 +82,32 @@ Each lettered group below is scoped to one implementation session per the projec
         metadata.json           # params, source URLs, download time, content hash
         hazard_level_<TYPE>.csv # one CSV per hazard type, e.g. hazard_level_FL.csv
     boundaries/
-      world_bank_adm1/
+      thinkhazard_adm1/
         <ISO8601-timestamp>/
           metadata.json
           boundaries.geojson
   ```
+- [ ] When a new snapshot differs from the previous one, report divisions added or removed, hazard level changes and changed boundaries
+- [ ] Provide a command the user runs to trigger a fresh fetch and save
 - [ ] Verify dedup behavior with a test: identical re-download produces no new snapshot directory; changed data produces a new one
 
 ### C. Data processing
 
 - [ ] Join hazard-level CSVs to boundary geometry on division code, per hazard type
-- [ ] Validate code alignment between ThinkHazard! and World Bank division codes using the geojson cross-check fetched in group A; document findings
+- [ ] Check that every hazard row has a boundary with the same division code; document findings
 - [ ] Documented fallback for unmatched codes: drop the unmatched region from the output and log a warning with the count/codes dropped
-- [ ] Encode hazard level mnemonics as an ordered categorical (`VLO` < `LOW` < `MED` < `HIG`) for consistent coloring
+- [ ] Encode hazard level mnemonics as an ordered categorical (`VLO` < `LOW` < `MED` < `HIG`) for consistent coloring, treating `no-data` as missing
 - [ ] Processed output is recomputed in-memory from versioned raw snapshots each run — not separately persisted/versioned for MVP
 
 ### D. Data visualization
 
 - [ ] For each hazard type, produce one static choropleth map of ADM1 regions colored by ordered hazard level, using geopandas + matplotlib
-- [ ] Include title (hazard type), legend (4-class ordered scale), and a source/snapshot-timestamp annotation
+- [ ] Include title (hazard type), legend (4-class ordered scale plus "no data"), and a source/snapshot-timestamp annotation
 - [ ] Save plots as PNG files
 
 ## Follow-up work (explicitly out of scope for MVP)
 
 - ADM2 (district-level) hazard data and boundaries
 - Cartopy-based or interactive (e.g. plotly/folium) visualization
-- Revisiting ThinkHazard!'s internal geojson endpoints as a primary (not just cross-check) boundary source, if GFDRR documents/commits to them
+- An alternative boundary source, if ThinkHazard!'s geojson routes change or their simplified geometry is too coarse
 - Configurable admin level at download time (MVP hardcodes ADM1)
