@@ -93,6 +93,8 @@ Implementation detail: [stage-a-data-download.md](stage-a-data-download.md).
 
 ### C. Data processing
 
+> **TODO (at the stage C design checkpoint):** decide how to treat overlapping regions, entries without ADM1 divisions, and invalid or antimeridian-crossing geometry. See the [findings from the first full download](stage-a-data-download.md#appendix-data-findings-from-the-first-full-run).
+
 - [ ] Join hazard-level CSVs to boundary geometry on division code, per hazard type
 - [ ] Check that every hazard row has a boundary with the same division code; document findings
 - [ ] Documented fallback for unmatched codes: drop the unmatched region from the output and log a warning with the count/codes dropped

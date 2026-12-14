@@ -220,4 +220,59 @@ Offline by default, using a fake client that serves fixtures.
 - One full run completes, and its country, division and null-geometry counts are recorded here.
 - Group A checkboxes are updated in the MVP plan.
 
-**Status (2026-12-14):** offline tests and the live smoke test pass. The full run is still to be done, so its counts are not recorded yet.
+**Status (2026-12-14):** done. Offline tests, the live smoke test and one full run pass.
+
+## Full run results
+
+Run on 2026-12-14, 42 minutes, no failed requests.
+
+| Count | Value |
+|---|---|
+| Countries | 287 (280 with ADM1 divisions) |
+| Divisions | 3,442, all codes unique |
+| Null geometries | 14 in country responses, all filled by direct requests; 0 remaining |
+| Responses | 3,743 (287 countries, 14 geometries, 3,442 levels) |
+
+No sitemap entry was left unexplained (neither a country, an ADM1 division, nor named below one), so no further missed country was found.
+
+Data quirks seen in this run are listed in the [appendix](#appendix-data-findings-from-the-first-full-run).
+
+## Appendix: data findings from the first full run
+
+Observed on 2026-12-14 in the responses of the full run. The download keeps all of these as the source gives them; how to treat them is open for stages C and D.
+
+### Entries with no ADM1 divisions
+
+These are absent from the output. "Covered" is the share of the entry's area that divisions of other countries occupy.
+
+| Code | Name | Covered | Report levels |
+|---|---|---|---|
+| 0 | Sovereign Base Areas of Akrotiri and Dhekelia (U.K.) | 99% | all `no-data` |
+| 25 | Bassas da India | 100% | not checked |
+| 80 | Europa Island | 100% | not checked |
+| 96 | Glorioso Island | 100% | not checked |
+| 131 | Juan de Nova Island | 100% | not checked |
+| 407818 | Jammu and Kashmir | 97% | all `no-data` |
+| 407819 | Jammu and Kashmir | 100% | all `no-data` |
+
+### Overlapping regions
+
+Pairs of countries with divisions that overlap by more than half of the smaller one's area. On a map, one would paint over the other.
+
+| Codes | Overlap |
+|---|---|
+| 264899, 75008 | Kosovo is listed twice, 5 divisions each, all `no-data` in both |
+| 176 with 75001-75005, 75007 | Netherlands Antilles repeats the separate islands |
+| 267, 91 | West Bank overlaps West Bank and Gaza |
+| 110, 122 | Vatican City and Italy (Lazio) |
+| 15, 115 | A disputed area and India |
+| 61013, 74 | Ilemi triangle and South Sudan |
+| 40762, 6 | Ma'tan al-Sarra and Sudan |
+| 40760, 40765 | Hala'ib triangle and Egypt |
+
+### Geometry, names and levels
+
+- **Invalid geometry:** 284 boundaries are invalid. Joining on codes is unaffected, but spatial operations need `make_valid` first.
+- **Antimeridian:** 6 divisions span more than 180 degrees of longitude and may draw as stripes: Chukotskiy Okrug (Russia), Alaska (USA), Eastern and Northern (Fiji), and one each in Kiribati and Antarctica.
+- **Placeholder names:** 101 divisions are named "Administrative unit not available".
+- **No data at all:** 19 divisions are `no-data` for every hazard type, including both sets of Kosovo divisions.
