@@ -1,59 +1,114 @@
 # Hazard Digest
 
-Tools to download, open, postprocess, save, and visualize natural hazard data.
+Download natural hazard data, keep versioned local copies, and draw maps from them.
 
-## Architecture
+Today Hazard Digest works with [ThinkHazard!](https://www.thinkhazard.org) (GFDRR), which rates about 3,400 first-level administrative divisions (provinces, states, regions) worldwide as *very low*, *low*, *medium* or *high* hazard for 11 hazard types: river, urban and coastal flood, earthquake, landslide, tsunami, volcano, cyclone, water scarcity, extreme heat and wildfire. Hazard Digest downloads those ratings and boundaries, saves them as dated snapshots (so you can see what changed between downloads), and draws one map per hazard for the whole globe, a continent, or an [IPCC AR6](https://doi.org/10.1038/s41597-022-01739-y) reference region.
 
-This package consists of the following components:
+![River flood hazard level in Africa](docs/images/river-flood-africa.png)
 
-### Data download
+## Status
 
-Download data from external APIs, files in github repos, and files stored locally.
+Early (v0.0.1), command line and Python library, one data source.
 
-### Data processing
+| Works today | Planned |
+|---|---|
+| ThinkHazard! hazard levels at first-level (ADM1) granularity | More sources: IPCC Atlas, Copernicus Climate Atlas |
+| Versioned local snapshots and change reports | District-level (ADM2) data |
+| Static PNG maps for the globe, 7 continents and 46 IPCC AR6 land regions | Interactive maps, hazard trends |
 
-Process the data (select, filter, aggregate, align).
+## Quick start
 
-### Data storage
-
-Store the data locally in files using a versioned format. 
-
-### Data visualization
-
-Create static and interactive visualizations of the data for particular hazards, hazard trends, etc., with an emphasis on geographic visualizations.
-
-## Downloading and storing ThinkHazard! data
-
-Run these from the repository root, which is where `hazard_digest.toml` and `data/` are looked up:
+You need Python 3.11 or newer and an internet connection.
 
 ```bash
-.venv/bin/pip install -e .
-.venv/bin/hazard-digest fetch            # download everything and save a snapshot
-.venv/bin/hazard-digest fetch --update   # resume an interrupted or unsaved download
-.venv/bin/hazard-digest fetch --fresh    # discard a stored download and start again
-.venv/bin/hazard-digest list             # show saved snapshots, oldest first
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
 ```
 
-A full download covers every country, makes about 3,700 requests and takes roughly 35 to 95 minutes. The responses are kept in `data/partial/thinkhazard/` until the snapshot is saved. If that directory already holds a download, plain `fetch` refuses to run, so a forgotten flag cannot throw away a long download. After an incomplete download, nothing is saved: run `fetch --update` to fetch what is missing. Every snapshot stores all 11 hazard types, whatever `hazard_types` says in the config.
+Installing pulls in geopandas and friends; the first install can take a few minutes. The commands below assume the venv is active. Run them from the repository root, which is where `hazard_digest.toml` and `data/` are looked up.
 
-To try it on a few countries first, set `countries` in `hazard_digest.toml`, for example `countries = ["97"]` for Greece. A snapshot is only compared with earlier snapshots of the same country list.
+**1. Download a small sample.** A full download takes more than half an hour (see [Downloading](#downloading-and-snapshots)), so start with one country. In `hazard_digest.toml`, set `countries = ["97"]` (Greece), then:
 
-### Processing
-
-`process_thinkhazard` turns a loaded snapshot into one plot-ready GeoDataFrame per hazard type. It repairs invalid geometry, splits divisions at the antimeridian (Antarctica exempt), joins levels to boundaries, adds `level` (ordered categorical, `no-data` missing), `area` and `draw_order`, and returns the frames sorted by draw order. Nothing is saved; it is recomputed on each call.
-
-```python
-from hazard_digest.processing import process_thinkhazard
-from hazard_digest.sources.thinkhazard_snapshot import load_thinkhazard
-
-processed = process_thinkhazard(load_thinkhazard())
-processed.hazards["FL"]   # GeoDataFrame, plot rows in order
-processed.report          # repaired, split, exempt and dropped counts
+```bash
+hazard-digest fetch
+hazard-digest list        # prints the snapshot id, e.g. 20261215T074943Z
 ```
 
-### Snapshots
+**2. Draw a map.** Use the snapshot id from `list`:
 
-Each snapshot is a directory named by its UTC save time:
+```bash
+hazard-digest plot --snapshot <snapshot-id> --hazard FL --region europe
+```
+
+The command prints the files it wrote, here `outputs/thinkhazard/<snapshot-id>/europe/FL.png`.
+
+Plain `hazard-digest plot` uses the latest snapshot of *all* countries and stops with "No snapshot for scope all countries ... Run `hazard-digest fetch` first" if you only have a sample. Once you have run `fetch` with `countries = []` (the default), `hazard-digest plot` draws the globe for all 11 hazards.
+
+To see which hazard codes and regions you can ask for:
+
+```bash
+hazard-digest hazards     # FL  River flood ...
+hazard-digest regions     # globe, continents, ar6:<ACRONYM> ...
+```
+
+## Commands
+
+Every command has `--help`. Commands group by what you do:
+
+| Step | Command | What it does |
+|---|---|---|
+| Get data | `fetch` | Download everything and save a snapshot |
+| | `fetch --update` | Resume an interrupted or unsaved download |
+| | `fetch --fresh` | Discard a stored download and start again |
+| Look around | `list` | Show saved snapshots, oldest first |
+| | `hazards` | List hazard codes and names |
+| | `regions` | List region ids, names and kinds |
+| Draw maps | `plot` | Draw hazard maps from a snapshot |
+
+`hazards` and `regions` accept `--source` (default `thinkhazard`, the only source for now). Output of both is tab separated, one entry per line.
+
+### `plot` options
+
+| Option | Meaning | Default |
+|---|---|---|
+| `--region ID` | `globe`, a continent such as `africa` or `north-america`, or `ar6:<ACRONYM>` such as `ar6:SAH`. Repeat for several regions | `globe` |
+| `--hazard CODE ...` | Hazard codes from `hazards`, e.g. `FL EQ` | all 11 |
+| `--snapshot ID` | Snapshot id from `list` | latest all-country snapshot |
+| `--out DIR` | Output folder | `outputs/thinkhazard` |
+| `--projection CRS` | Any map projection [pyproj](https://pyproj4.github.io/pyproj/) accepts, e.g. `EPSG:6933` | equal-area, centred on the region |
+| `--dpi N` | Image resolution | 150 |
+
+Maps are written to `outputs/thinkhazard/<snapshot>/<region>/<CODE>.png`. A region only sets the view: every division is drawn and the map is cropped to the region.
+
+## Configuration and credentials
+
+Settings live in `hazard_digest.toml` in the repository root (use `fetch --config PATH` for another file). All keys have defaults.
+
+| Key | Meaning | Default |
+|---|---|---|
+| `[thinkhazard] countries` | ThinkHazard! country codes to download; empty means all | `[]` |
+| `[thinkhazard] base_url` | Root URL of ThinkHazard! | `https://www.thinkhazard.org` |
+| `[thinkhazard] extra_country_codes` | Countries the sitemap lookup misses | `["105", "176", "91"]` |
+| `[http] max_workers` | Concurrent requests | 2 |
+| `[http] delay_seconds` | Pause each worker takes after a request | 1.0 |
+| `[http] timeout_seconds`, `max_attempts`, `backoff_seconds`, `max_consecutive_failures` | Retry and give-up behaviour | 60, 5, 1.0, 20 |
+
+`hazard_types` is also accepted in the file, but `fetch` currently ignores it: every snapshot stores all 11 hazard types. Use `plot --hazard` to choose what to draw.
+
+ThinkHazard! needs no credentials. For future sources, credentials are read from environment variables, falling back to a gitignored `.env` file. Never put them in `hazard_digest.toml`.
+
+## Downloading and snapshots
+
+A full download covers every country, makes about 3,700 requests and takes roughly 35 to 95 minutes. It is deliberately slow (two workers, a pause after each request) to be considerate to a public service. Please keep it that way.
+
+- Responses are kept in `data/partial/thinkhazard/` until the snapshot is saved.
+- If that folder already holds a download, plain `fetch` refuses to run, so a forgotten flag cannot throw away a long download. Use `--update` to resume or `--fresh` to start over.
+- After an incomplete download nothing is saved: run `fetch --update` to fetch what is missing.
+- If a new download is identical to the latest snapshot of the same country list, nothing is written. Otherwise a new snapshot is saved and the changes (divisions added, removed or renamed, level changes, changed boundaries) are summarised and written to `changes.json`.
+- A sample snapshot is only compared with earlier snapshots of the same country list.
+
+Each snapshot is a folder named by its UTC save time:
 
 ```
 data/thinkhazard/20261215T093000Z/
@@ -63,30 +118,43 @@ data/thinkhazard/20261215T093000Z/
   changes.json             # only if an earlier snapshot of the same scope exists
 ```
 
-If a new download is identical to the latest snapshot of its scope, nothing is written. Otherwise a new snapshot is saved and the changes (divisions added, removed or renamed, level changes, changed boundaries) are summarised and listed in `changes.json`. Load data from Python with `load_thinkhazard()` from `hazard_digest.sources.thinkhazard_snapshot`, not by reading the files.
+`data/` is gitignored. Snapshots are yours to keep, copy or delete.
 
-## Visualization
+## From Python
 
-Draw one static map per hazard type and region from a saved snapshot:
+The commands are thin wrappers around a small library. Load snapshots with `load_thinkhazard()` rather than reading the files directly.
 
-```bash
-.venv/bin/hazard-digest plot                                  # globe, all 11 hazards, latest snapshot
-.venv/bin/hazard-digest plot --region africa --hazard FL EQ   # repeat --region for more regions
-.venv/bin/hazard-digest plot --region ar6:SAH --snapshot 20261215T074943Z --out ./outputs/thinkhazard --dpi 200
-.venv/bin/hazard-digest plot --region africa --projection EPSG:6933
-.venv/bin/hazard-digest regions                               # id, name, kind, one per line
+```python
+from hazard_digest.sources.thinkhazard_snapshot import load_thinkhazard
+from hazard_digest.processing import process_thinkhazard
+from hazard_digest.plotting import plot_hazards
+
+processed = process_thinkhazard(load_thinkhazard())   # latest all-country snapshot
+processed.hazards["FL"]                               # GeoDataFrame, rows in plot order
+processed.report                                      # repaired, split, exempt and dropped counts
+
+plot_hazards(processed, regions=["africa"], hazard_types=["FL"], out_dir="outputs/thinkhazard")
 ```
 
-Maps are written to `outputs/thinkhazard/<snapshot>/<region>/<TYPE>.png`. A region is `globe`, one of 7 continents (e.g. `africa`, `north-america`) or one of the 46 land IPCC AR6 reference regions (`ar6:<ACRONYM>`, e.g. `ar6:SAH`). A region sets the view only: every division is drawn, and the map is cropped to the region. From Python, use `plot_hazards()` from `hazard_digest.plotting`.
+`process_thinkhazard` turns a snapshot into one plot-ready GeoDataFrame per hazard type: it repairs invalid geometry, splits divisions at the antimeridian (Antarctica exempt), joins levels to boundaries, and adds `level`, `area` and `draw_order`. Nothing is saved; it is recomputed on each call.
 
 The vocabularies (hazard types and levels, AR6 regions, continent view boxes) are TOML files in `src/hazard_digest/reference/`.
 
-AR6 region outlines use the IPCC AR6 WGI reference regions (CC BY 4.0): Iturbide, M., et al. (2022), *Implementation of FAIR principles in the IPCC: the WGI AR6 Atlas repository*, Scientific Data 9, 629. Source and checksum are in `src/hazard_digest/reference/NOTICE.md`.
+## Data sources, licences and attribution
 
-## Credentials
+| Data | Source | Terms |
+|---|---|---|
+| Hazard levels and ADM1 boundaries | [ThinkHazard!](https://www.thinkhazard.org) by GFDRR | Check the ThinkHazard! site for its terms of use and for what the levels mean. Maps carry a "Source: ThinkHazard! (GFDRR)" note |
+| AR6 region outlines | IPCC AR6 WGI reference regions | CC BY 4.0. Iturbide, M., et al. (2022), *Implementation of FAIR principles in the IPCC: the WGI AR6 Atlas repository*, Scientific Data 9, 629. Source and checksum are in `src/hazard_digest/reference/NOTICE.md` |
 
-Credentials are read from environment variables, falling back to a gitignored `.env` file. Never put them in `hazard_digest.toml`.
+The Hazard Digest code is released under the [MIT licence](LICENSE).
 
-| Source | Variables |
-|---|---|
-| ThinkHazard! | none |
+## Development
+
+```bash
+pip install -e ".[dev]"
+python -m pytest tests/ -v      # offline; tests that call external services are marked `live`
+mypy
+```
+
+The design is documented in [docs/specifications](docs/specifications): start with the [MVP plan](docs/specifications/hazard-digest-mvp-plan.md), which links to one document per stage (download, storage, processing, visualization) and to the [usability changes](docs/specifications/mvp-usability-features.md).
