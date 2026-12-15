@@ -75,8 +75,8 @@ Implementation detail: [stage-a-data-download.md](stage-a-data-download.md).
 
 Implementation detail: [stage-b-data-storage.md](stage-b-data-storage.md).
 
-- [ ] Implement the shared snapshot-versioning pattern (see "Cross-cutting design patterns") as a reusable module, not source-specific code
-- [ ] Apply it to the MVP data, with hazard levels and boundaries together in one snapshot:
+- [x] Implement the shared snapshot-versioning pattern (see "Cross-cutting design patterns") as a reusable module, not source-specific code
+- [x] Apply it to the MVP data, with hazard levels and boundaries together in one snapshot:
   ```
   data/
     thinkhazard/
@@ -86,9 +86,9 @@ Implementation detail: [stage-b-data-storage.md](stage-b-data-storage.md).
         hazard_level_<TYPE>.csv # one CSV per hazard type, e.g. hazard_level_FL.csv
         changes.json            # differences from the previous snapshot, if any
   ```
-- [ ] When a new snapshot differs from the previous one, report divisions added, removed or renamed, hazard level changes and changed boundaries
-- [ ] Provide a `fetch` command to download and save, and a `list` command to show saved snapshots
-- [ ] Verify dedup behavior with a test: identical re-download produces no new snapshot directory; changed data produces a new one
+- [x] When a new snapshot differs from the previous one, report divisions added, removed or renamed, hazard level changes and changed boundaries
+- [x] Provide a `fetch` command to download and save, and a `list` command to show saved snapshots
+- [x] Verify dedup behavior with a test: identical re-download produces no new snapshot directory; changed data produces a new one
 
 ### C. Data processing
 

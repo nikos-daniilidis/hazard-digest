@@ -100,6 +100,11 @@ class PartialRecord:
             )
         return cls(path, manifest)
 
+    @staticmethod
+    def exists(path: str | Path) -> bool:
+        """Whether a record (a manifest) is stored in `path`."""
+        return (Path(path) / _MANIFEST).is_file()
+
     @property
     def country_codes(self) -> list[str]:
         return list(self.manifest["country_codes"])

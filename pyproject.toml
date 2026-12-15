@@ -25,6 +25,9 @@ dependencies = [
   "geopandas >= 1.1.2"
 ]
 
+[project.scripts]
+hazard-digest = "hazard_digest.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest >= 8.0", "mypy >= 1.15", "pandas-stubs", "types-geopandas", "types-shapely", "types-requests"]
 

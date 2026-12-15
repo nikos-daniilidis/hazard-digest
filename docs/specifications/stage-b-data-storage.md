@@ -39,7 +39,7 @@ data/thinkhazard/
   "format_version": 1,
   "source": "thinkhazard",
   "saved_at": "2026-12-15T09:30:00+00:00",
-  "scope": {"countries": []},
+  "scope": {"countries": []},   # sorted
   "content_hash": "sha256:...",
   "files": {"boundaries.geojson": "sha256:...", "hazard_level_FL.csv": "sha256:..."},
   "details": {
@@ -62,7 +62,7 @@ The files must be **canonical**: the same data always gives the same bytes, so t
 
 - **All files:** UTF-8, `\n` line endings, rows and features sorted by `(division_code, country_code)` as strings.
 - **CSV:** columns `division_code, division_name, country_code, country_name, hazard_level`.
-- **GeoJSON:** `FeatureCollection` in EPSG:4326, one feature per line, the four division columns as string properties, coordinates rounded to 6 decimals. Null geometry stays `null`. Invalid geometry is stored as received.
+- **GeoJSON:** `FeatureCollection` in EPSG:4326, one feature per line, the four division columns as string properties, coordinates rounded to 6 decimals pointwise (no repair or simplification). Null geometry stays `null`. Invalid geometry is stored as received.
 - **Reading back:** every column is read as a string, and no value is read as missing (`keep_default_na=False`), so code `0` and a name such as `NA` survive.
 
 Rounding applies to what is stored. Loaded coordinates therefore differ from freshly fetched ones by less than 1e-6 degrees.
@@ -110,7 +110,7 @@ The printed summary gives the count in each category, level changes per hazard t
 - File hashes are verified; a mismatch raises.
 - No matching snapshot raises, with a message naming the `fetch` command.
 
-`source_info` is rebuilt from `details`, plus `snapshot_id`, which stage D uses to annotate plots.
+`source_info` is rebuilt from `details`, with `countries` taken from `scope` and `hazard_types` set to the types actually loaded (not the 11 stored), plus `snapshot_id`, which stage D uses to annotate plots.
 
 ## Commands
 
@@ -178,9 +178,9 @@ tests/
 | `thinkhazard_snapshot` | `serialise(data) -> dict[str, bytes]` | Canonical files; requires all 11 types |
 | `thinkhazard_snapshot` | `compare(old_files, new_files) -> dict` | The change report |
 | `thinkhazard_snapshot` | `summarise(changes) -> str` | The printed summary |
-| `thinkhazard_snapshot` | `save_thinkhazard(data, download_started_at, data_dir=Path("data")) -> SaveResult` | Saves a complete download |
+| `thinkhazard_snapshot` | `save_thinkhazard(data, download_started_at, data_dir=Path("data"), now=None) -> SaveResult` | Saves a complete download |
 | `thinkhazard_snapshot` | `load_thinkhazard(data_dir=Path("data"), snapshot_id=None, countries=(), hazard_types=HAZARD_TYPES) -> ThinkHazardData` | Loads a snapshot |
-| `partial` | `PartialRecord.exists(path) -> bool` | Whether a record is stored (added to the stage A class) |
+| `sources.partial` | `PartialRecord.exists(path) -> bool` | Whether a record is stored (added to the stage A class) |
 | `cli` | `main(argv=None) -> int` | Entry point; returns the exit code |
 
 ```python
@@ -246,3 +246,10 @@ Offline, using the stage A fake client and fixtures, with data directories under
 - Get data with `load_thinkhazard()`; do not read snapshot files directly.
 - Levels load as plain strings. Stage C makes them an ordered categorical.
 - The geometry quirks in the [stage A appendix](stage-a-data-download.md#appendix-data-findings-from-the-first-full-run) are stored unchanged.
+
+## Results of the first real run
+
+- Plain `fetch` refused (exit 1) and left the stored download (3,442 level responses) untouched.
+- `fetch --update` saved snapshot `20261215T074943Z` from the stored download without network requests, in about 1.5 s, and cleared the record.
+- Division count: 3,442 (287 countries, 3,743 requests); no null geometries. Snapshot size: 7.3 MB on disk.
+- Saving the loaded snapshot again created no new directory, and serialising it gave bytes identical to the stored files.
