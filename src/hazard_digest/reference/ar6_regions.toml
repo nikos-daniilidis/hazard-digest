@@ -1,0 +1,237 @@
+# IPCC AR6 WGI reference regions: acronym, display name and type.
+# Source: IPCC-WG1/Atlas reference-regions/IPCC-WGI-reference-regions-v4.geojson
+# (Iturbide et al. 2022, CC BY 4.0); the acronym and type come from that file's
+# 'Acronym' and 'Type' fields, the display names are the full names used in the
+# Atlas, written out in plain words. Order follows the GeoJSON. See NOTICE.md.
+
+[region.GIC]
+name = "Greenland/Iceland"
+type = "Land"
+
+[region.NWN]
+name = "North-Western North America"
+type = "Land"
+
+[region.NEN]
+name = "North-Eastern North America"
+type = "Land"
+
+[region.WNA]
+name = "Western North America"
+type = "Land"
+
+[region.CNA]
+name = "Central North America"
+type = "Land"
+
+[region.ENA]
+name = "Eastern North America"
+type = "Land"
+
+[region.NCA]
+name = "Northern Central America"
+type = "Land"
+
+[region.SCA]
+name = "Southern Central America"
+type = "Land"
+
+[region.CAR]
+name = "Caribbean"
+type = "Land-Ocean"
+
+[region.NWS]
+name = "North-Western South America"
+type = "Land"
+
+[region.NSA]
+name = "Northern South America"
+type = "Land"
+
+[region.NES]
+name = "North-Eastern South America"
+type = "Land"
+
+[region.SAM]
+name = "South American Monsoon"
+type = "Land"
+
+[region.SWS]
+name = "South-Western South America"
+type = "Land"
+
+[region.SES]
+name = "South-Eastern South America"
+type = "Land"
+
+[region.SSA]
+name = "Southern South America"
+type = "Land"
+
+[region.NEU]
+name = "Northern Europe"
+type = "Land"
+
+[region.WCE]
+name = "Western and Central Europe"
+type = "Land"
+
+[region.EEU]
+name = "Eastern Europe"
+type = "Land"
+
+[region.MED]
+name = "Mediterranean"
+type = "Land-Ocean"
+
+[region.SAH]
+name = "Sahara"
+type = "Land"
+
+[region.WAF]
+name = "Western Africa"
+type = "Land"
+
+[region.CAF]
+name = "Central Africa"
+type = "Land"
+
+[region.NEAF]
+name = "North Eastern Africa"
+type = "Land"
+
+[region.SEAF]
+name = "South Eastern Africa"
+type = "Land"
+
+[region.WSAF]
+name = "West Southern Africa"
+type = "Land"
+
+[region.ESAF]
+name = "East Southern Africa"
+type = "Land"
+
+[region.MDG]
+name = "Madagascar"
+type = "Land"
+
+[region.RAR]
+name = "Russian Arctic"
+type = "Land"
+
+[region.WSB]
+name = "West Siberia"
+type = "Land"
+
+[region.ESB]
+name = "East Siberia"
+type = "Land"
+
+[region.RFE]
+name = "Russian Far East"
+type = "Land"
+
+[region.WCA]
+name = "West Central Asia"
+type = "Land"
+
+[region.ECA]
+name = "East Central Asia"
+type = "Land"
+
+[region.TIB]
+name = "Tibetan Plateau"
+type = "Land"
+
+[region.EAS]
+name = "East Asia"
+type = "Land"
+
+[region.ARP]
+name = "Arabian Peninsula"
+type = "Land"
+
+[region.SAS]
+name = "South Asia"
+type = "Land"
+
+[region.SEA]
+name = "South East Asia"
+type = "Land-Ocean"
+
+[region.NAU]
+name = "Northern Australia"
+type = "Land"
+
+[region.CAU]
+name = "Central Australia"
+type = "Land"
+
+[region.EAU]
+name = "Eastern Australia"
+type = "Land"
+
+[region.SAU]
+name = "Southern Australia"
+type = "Land"
+
+[region.NZ]
+name = "New Zealand"
+type = "Land"
+
+[region.EAN]
+name = "East Antarctica"
+type = "Land"
+
+[region.WAN]
+name = "West Antarctica"
+type = "Land"
+
+[region.ARO]
+name = "Arctic Ocean"
+type = "Ocean"
+
+[region.NPO]
+name = "North Pacific Ocean"
+type = "Ocean"
+
+[region.EPO]
+name = "Equatorial Pacific Ocean"
+type = "Ocean"
+
+[region.SPO]
+name = "South Pacific Ocean"
+type = "Ocean"
+
+[region.NAO]
+name = "North Atlantic Ocean"
+type = "Ocean"
+
+[region.EAO]
+name = "Equatorial Atlantic Ocean"
+type = "Ocean"
+
+[region.SAO]
+name = "South Atlantic Ocean"
+type = "Ocean"
+
+[region.ARS]
+name = "Arabian Sea"
+type = "Ocean"
+
+[region.BOB]
+name = "Bay of Bengal"
+type = "Ocean"
+
+[region.EIO]
+name = "Equatorial Indian Ocean"
+type = "Ocean"
+
+[region.SIO]
+name = "Southern Indian Ocean"
+type = "Ocean"
+
+[region.SOO]
+name = "Southern Ocean"
+type = "Ocean"

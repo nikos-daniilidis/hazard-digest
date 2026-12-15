@@ -129,3 +129,84 @@ def test_list(capsys: pytest.CaptureFixture[str]) -> None:
     line = capsys.readouterr().out.strip()
     assert "scope: all" in line and "divisions: 3" in line
     assert json.loads(next(SNAPSHOTS.iterdir()).joinpath("metadata.json").read_text())
+
+
+def synthetic_snapshot() -> None:
+    from datetime import datetime, timezone
+
+    import geopandas
+    import pandas
+    from shapely.geometry import box
+
+    from hazard_digest.config import HAZARD_TYPES
+    from hazard_digest.sources.thinkhazard import ThinkHazardData
+    from hazard_digest.sources.thinkhazard_snapshot import save_thinkhazard
+
+    codes = ["1", "2", "3"]
+    boundaries = geopandas.GeoDataFrame(
+        {
+            "division_code": codes,
+            "division_name": ["A", "B", "C"],
+            "country_code": ["9"] * 3,
+            "country_name": ["Land"] * 3,
+        },
+        geometry=geopandas.GeoSeries(
+            [box(10, 10, 20, 20), box(20, 10, 30, 20), box(10, 20, 30, 30)], crs="EPSG:4326"
+        ),
+    )
+    table = pandas.DataFrame(
+        {
+            "division_code": codes,
+            "division_name": ["A", "B", "C"],
+            "country_code": ["9"] * 3,
+            "country_name": ["Land"] * 3,
+            "hazard_level": ["VLO", "HIG", "no-data"],
+        }
+    )
+    info = {
+        "base_url": "x",
+        "extra_country_codes": [],
+        "country_count": 1,
+        "request_count": 1,
+        "countries": [],
+    }
+    data = ThinkHazardData({h: table for h in HAZARD_TYPES}, boundaries, info)
+    save_thinkhazard(data, datetime(2026, 12, 14, tzinfo=timezone.utc), Path("data"))
+
+
+def test_regions_lists_the_registry(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["regions"]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert len(lines) == 54
+    assert lines[0].split("\t") == ["globe", "Globe", "globe"]
+    assert "ar6:SAH\tSahara\tar6" in lines
+
+
+def test_plot_writes_files(capsys: pytest.CaptureFixture[str]) -> None:
+    synthetic_snapshot()
+    snapshot = list_snapshots(SNAPSHOTS)[0].id
+    args = ["plot", "--region", "africa", "--region", "ar6:SAH", "--hazard", "FL", "EQ", "--dpi", "40"]
+    assert cli.main(args) == 0
+    written = capsys.readouterr().out.split()
+    assert len(written) == 4
+    for name in written:
+        assert Path(name).is_file()
+    assert Path(f"outputs/thinkhazard/{snapshot}/ar6-sah/EQ.png").is_file()
+
+
+def test_plot_defaults_to_globe_and_all_hazards(capsys: pytest.CaptureFixture[str]) -> None:
+    synthetic_snapshot()
+    assert cli.main(["plot", "--dpi", "30", "--out", "elsewhere"]) == 0
+    assert len(capsys.readouterr().out.split()) == 11
+    assert len(list(Path("elsewhere").glob("*/globe/*.png"))) == 11
+
+
+def test_plot_errors_return_one(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["plot"]) == 1  # no snapshot yet
+    assert "No snapshot" in capsys.readouterr().err
+    synthetic_snapshot()
+    assert cli.main(["plot", "--region", "atlantis"]) == 1
+    assert "Unknown region" in capsys.readouterr().err
+    assert cli.main(["plot", "--hazard", "XX"]) == 1
+    assert cli.main(["plot", "--snapshot", "nope"]) == 1
+    assert not Path("outputs").exists()

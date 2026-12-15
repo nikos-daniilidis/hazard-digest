@@ -20,13 +20,15 @@ from shapely.geometry import shape
 from shapely.geometry.base import BaseGeometry
 
 from hazard_digest.config import HAZARD_TYPES, Config
+from hazard_digest.vocabulary import LEVELS as _LEVELS
+from hazard_digest.vocabulary import no_data
 from hazard_digest.http import Client, FetchError, HttpClient
 from hazard_digest.sources.partial import PartialRecord
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_PARTIAL_DIR = Path("data/partial/thinkhazard")
-LEVELS = ("VLO", "LOW", "MED", "HIG", "no-data")
+LEVELS = (*_LEVELS, no_data()[0])
 
 _SOURCE_CRS = "EPSG:3857"
 _TARGET_CRS = "EPSG:4326"

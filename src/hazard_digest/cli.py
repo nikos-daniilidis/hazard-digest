@@ -1,4 +1,4 @@
-"""Command line interface: `hazard-digest fetch` and `hazard-digest list`."""
+"""Command line interface: `fetch`, `list`, `plot` and `regions`."""
 
 import argparse
 import dataclasses
@@ -9,16 +9,21 @@ from pathlib import Path
 
 from hazard_digest.config import DEFAULT_CONFIG_PATH, HAZARD_TYPES, load_config
 from hazard_digest.http import FetchError
+from hazard_digest.plotting import OUTPUT_ROOT, plot_hazards
+from hazard_digest.processing import process_thinkhazard
+from hazard_digest.regions import list_regions
 from hazard_digest.snapshots import CHANGES_FILE, SnapshotError, list_snapshots
 from hazard_digest.sources.partial import PartialRecord
 from hazard_digest.sources.thinkhazard import DEFAULT_PARTIAL_DIR, fetch_thinkhazard
 from hazard_digest.sources.thinkhazard_snapshot import (
     SOURCE,
+    load_thinkhazard,
     save_thinkhazard,
     summarise,
 )
 
 DATA_DIR = Path("data")
+logger = logging.getLogger(__name__)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -30,6 +35,16 @@ def _parser() -> argparse.ArgumentParser:
     group.add_argument("--fresh", action="store_true", help="discard the stored download")
     fetch.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     commands.add_parser("list", help="list saved snapshots")
+    plot = commands.add_parser("plot", help="draw hazard maps from a saved snapshot")
+    plot.add_argument(
+        "--region", action="append", metavar="ID", help="globe, a continent or ar6:<ACRONYM>; repeatable (default: globe)"
+    )
+    plot.add_argument("--hazard", nargs="+", metavar="TYPE", help="hazard types (default: all)")
+    plot.add_argument("--snapshot", help="snapshot id (default: latest full-scope snapshot)")
+    plot.add_argument("--out", type=Path, default=OUTPUT_ROOT, help=f"output root (default: {OUTPUT_ROOT})")
+    plot.add_argument("--projection", help="any CRS pyproj accepts, replacing the default")
+    plot.add_argument("--dpi", type=int, default=150)
+    commands.add_parser("regions", help="list the regions that can be plotted")
     return parser
 
 
@@ -85,6 +100,35 @@ def _list() -> int:
     return 0
 
 
+def _plot(args: argparse.Namespace) -> int:
+    hazards = args.hazard or HAZARD_TYPES
+    data = load_thinkhazard(DATA_DIR, snapshot_id=args.snapshot, hazard_types=hazards)
+    processed = process_thinkhazard(data)
+    report = processed.report
+    logger.info(
+        "processing: %d geometries repaired, %d hazard types with dropped rows",
+        report.repaired_geometries,
+        len(report.dropped_boundaries) + len(report.dropped_levels),
+    )
+    files = plot_hazards(
+        processed,
+        regions=args.region or ["globe"],
+        hazard_types=hazards,
+        out_dir=args.out,
+        projection=args.projection,
+        dpi=args.dpi,
+    )
+    for file in files:
+        print(file)
+    return 0
+
+
+def _regions() -> int:
+    for region in list_regions():
+        print(f"{region.id}\t{region.name}\t{region.kind}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the command line interface.
 
@@ -103,7 +147,11 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as exit:
         return exit.code if isinstance(exit.code, int) else 2
     try:
-        return _fetch(args) if args.command == "fetch" else _list()
+        if args.command == "fetch":
+            return _fetch(args)
+        if args.command == "plot":
+            return _plot(args)
+        return _regions() if args.command == "regions" else _list()
     except KeyboardInterrupt:
         print("Interrupted; stored responses are kept.", file=sys.stderr)
         return 130

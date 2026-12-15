@@ -1,0 +1,53 @@
+# Continent view boxes (degrees). Hand-defined, tuned by eye; the selection of a
+# region is a crop of the view, so these are not borders. lon_max may exceed 180
+# (oceania) so that a box can cross the antimeridian. Starting values from
+# docs/specifications/stage-d-data-visualization.md; final values in its Findings.
+
+[continent.north-america]
+name = "North America"
+lon_min = -168
+lat_min = 7
+lon_max = -12
+lat_max = 84
+
+[continent.south-america]
+name = "South America"
+lon_min = -82
+lat_min = -56
+lon_max = -34
+lat_max = 13
+
+[continent.africa]
+name = "Africa"
+lon_min = -26
+lat_min = -36
+lon_max = 64
+lat_max = 38
+
+[continent.europe]
+name = "Europe"
+lon_min = -25
+lat_min = 34
+lon_max = 45
+lat_max = 72
+
+[continent.asia]
+name = "Asia"
+lon_min = 25
+lat_min = -11
+lon_max = 180
+lat_max = 78
+
+[continent.oceania]
+name = "Oceania"
+lon_min = 110
+lat_min = -48
+lon_max = 190
+lat_max = 10
+
+[continent.antarctica]
+name = "Antarctica"
+lon_min = -180
+lat_min = -90
+lon_max = 180
+lat_max = -62

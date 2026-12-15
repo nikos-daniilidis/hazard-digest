@@ -15,11 +15,11 @@ from shapely.geometry import MultiPolygon, Polygon, box
 from shapely.geometry.base import BaseGeometry
 
 from hazard_digest.sources.thinkhazard import ThinkHazardData
+from hazard_digest.vocabulary import LEVELS, no_data
 
 logger = logging.getLogger(__name__)
 
-LEVELS = ("VLO", "LOW", "MED", "HIG")
-NO_DATA = "no-data"
+NO_DATA = no_data()[0]
 ANTIMERIDIAN_EXEMPT = "Antarctica"
 MAX_SPAN = 180.0
 AREA_CRS = "EPSG:6933"

@@ -22,7 +22,7 @@ Out of scope: interactive output, cartopy, ADM2, changing or clipping the stored
 | Colour | One sequential 4-class palette for `VLO` to `HIG` (ColorBrewer YlOrRd, 4 classes); light grey for `no data` | Levels are ordered, so colour must be too. Checked with the `dataviz` skill during implementation |
 | Drawing | Rows are drawn in the frame's `draw_order`, with explicit per-row colours | Keeps stage C's overlap handling. Avoids geopandas' categorical legend and missing-value quirks |
 | Interface | Library function plus `hazard-digest plot` and `hazard-digest regions` | `plot` has options and writes files, so a command is useful here, unlike in stage C |
-| Output | `outputs/thinkhazard/<snapshot_id>/<region-slug>/<TYPE>.png`; `outputs/` is already gitignored | Plots are tied to the snapshot they came from; re-running overwrites |
+| Output | `outputs/thinkhazard/<snapshot_id>/<region-slug>/<TYPE>.png`; `out_dir` is the source-level root and defaults to `outputs/thinkhazard`; `outputs/` is already gitignored | Plots are tied to the snapshot they came from; re-running overwrites |
 | Defaults | Region `globe`, all 11 hazard types, latest full-scope snapshot | A bare `hazard-digest plot` does something sensible |
 
 ## Vocabularies
@@ -75,8 +75,8 @@ In `src/hazard_digest/reference/continents.toml`, each entry `[continent.<id>]` 
 | `africa` | -26 | -36 | 64 | 38 | includes Cabo Verde and the Indian Ocean islands |
 | `europe` | -25 | 34 | 45 | 72 | Russia is cut at about the Urals; Svalbard is out of view |
 | `asia` | 25 | -11 | 180 | 78 | includes Indonesia and the Russian Far East |
-| `oceania` | 110 | -50 | 190 | 10 | 190 means 170 degrees west, so Fiji and Kiribati stay in view |
-| `antarctica` | -180 | -90 | 180 | -60 | uses the polar rule below |
+| `oceania` | 110 | -48 | 190 | 10 | 190 means 170 degrees west, so Fiji and Kiribati stay in view |
+| `antarctica` | -180 | -90 | 180 | -62 | uses the polar rule below |
 
 ### AR6 data
 
@@ -88,7 +88,7 @@ Display names come from `ar6_regions.toml`, not from the GeoJSON `Name` field. T
 
 ## Projection and view
 
-`fit_view(region, projection=None) -> View` where `View` holds the CRS, the projected extent `(xmin, ymin, xmax, ymax)` and a longitude window.
+`fit_view(region, projection=None) -> View` where `View` holds the CRS, the projected extent `(xmin, ymin, xmax, ymax)` and a longitude window (`None` for the default globe).
 
 1. **Projection.** `globe`: `+proj=robin +lon_0=0`. Otherwise Lambert azimuthal equal-area (`+proj=laea +lat_0=… +lon_0=…`) with:
    - `mid_lat`, `mid_lon`: the centre of the `view` bounds (in shifted longitudes);
@@ -97,8 +97,8 @@ Display names come from `ar6_regions.toml`, not from the GeoJSON `Name` field. T
 
    `projection` (any CRS that `pyproj.CRS.from_user_input` accepts) replaces this.
 2. **Extent.** Densify the `view` boundary (one vertex per 0.5 degree), project it, take its bounds, and pad each side by 5% (globe: 2%). The axes get this extent and `aspect="equal"`. Figure size follows the extent's aspect ratio: 10 in wide for regions, 12 in wide for the globe, 150 dpi by default.
-3. **Longitude window (regions only).** The window is the `view` bounds in shifted longitudes, widened by 10% each side, and by at least 5 degrees, capped at 360 degrees in total.
-4. **Select and clip for drawing.** For each division, shift its longitudes by -360, 0 and +360 as needed to land in the window; keep those that intersect it; intersect each kept geometry with the window box. This is for drawing only; it is applied to a copy and never saved. It matters because a projection has a seam 180 degrees from `lon_0`, and a division that straddles the seam (e.g. Greenland or Iceland for an `oceania` map centred near 150 degrees east) would otherwise be drawn as a smear across the map. Matplotlib would crop everything outside the extent anyway, so nothing visible is lost. For the globe the seam is at ±180 degrees, where stage C already split divisions, so the window step is skipped.
+3. **Longitude window.** The window is the 360 degrees that end at the projection's seam: `(lon_0 - 180, lon_0 + 180)`, with `lon_0` the central meridian of the CRS (0 when the CRS does not say). It is `None` for the default globe. An earlier draft widened the view bounds by 10%; that cut divisions at meridians still inside the rectangular map extent (a lat/lon box projects to a shape narrower than its bounding rectangle), leaving visible straight or curved cut edges on `europe` and `asia`.
+4. **Select and clip for drawing.** For each division, shift its longitudes by -360, 0 and +360; keep the copies that intersect the window; intersect each with the window box. The box is taken 1e-6 degrees inside the window, because a vertex exactly on the seam can be projected to either side of the map. This is for drawing only; it is applied to a copy and never saved. It matters because a division that straddles the seam (e.g. Greenland or Iceland for an `oceania` map centred on 150 degrees east) would otherwise be drawn as a smear across the map. All divisions are kept, so nothing visible is lost; for `oceania` a division at -175 is drawn at 185. For the default globe the seam is at ±180 degrees, where stage C already split divisions, so the step is skipped.
 
 The projected `view` is the only thing that sets the extent; the data does not.
 
@@ -121,7 +121,7 @@ def plot_hazards(
     processed: ProcessedData,
     regions: Iterable[str] = ("globe",),
     hazard_types: Iterable[str] | None = None,   # None: all in `processed`
-    out_dir: Path = Path("outputs"),
+    out_dir: Path = Path("outputs/thinkhazard"),
     projection: str | None = None,
     dpi: int = 150,
 ) -> list[Path]: ...
@@ -143,7 +143,7 @@ def plot_hazards(
 ```bash
 .venv/bin/hazard-digest plot                                  # globe, all 11 hazards, latest snapshot
 .venv/bin/hazard-digest plot --region africa --hazard FL EQ   # repeat --region for more regions
-.venv/bin/hazard-digest plot --region ar6:SAH --snapshot 20261215T074943Z --out ./outputs --dpi 200
+.venv/bin/hazard-digest plot --region ar6:SAH --snapshot 20261215T074943Z --out ./outputs/thinkhazard --dpi 200
 .venv/bin/hazard-digest plot --region africa --projection EPSG:6933
 .venv/bin/hazard-digest regions                               # id, name, kind, one per line
 ```
@@ -172,7 +172,7 @@ tests/
 
 ## Tests
 
-Offline, on small synthetic frames and the vendored files; use the `Agg` backend. One test on the stored snapshot is marked to skip when `data/thinkhazard/` is empty.
+Offline, on small synthetic frames and the vendored files. Maps are drawn with `matplotlib.figure.Figure` directly, not `pyplot`, so no backend setting is needed and no figure is ever registered globally. One test on the stored snapshot is marked to skip when `data/thinkhazard/` is empty.
 
 | Test | Checks |
 |---|---|
@@ -182,7 +182,7 @@ Offline, on small synthetic frames and the vendored files; use the `Agg` backend
 | Continents | All 7 entries exist in the TOML and are valid boxes; `oceania` has `lon_max > 180` |
 | Projection rule | A mid-latitude region gets `lat_0` equal to its centre; one with `|mid_lat| >= 60` gets ±90; `RAR` and `EAN` get `lon_0 = 0`; an explicit `projection` wins |
 | Extent | The projected extent contains the whole `view`; padding is applied; the globe extent is that of Robinson |
-| Select and clip | A division inside the window is kept; one outside is dropped; a division straddling the projection seam is clipped, not smeared (its projected width is below the window width); a division at -175 is shifted to 185 for an `oceania` view; the input frame is unmodified |
+| Select and clip | Every division is kept; a division straddling the projection seam is clipped into two pieces, not smeared (tested with an equirectangular CRS, where sizes are easy to read); a division at -175 is shifted to 185 for an `oceania` view; row order is kept; the input frame is unmodified |
 | Colours | `VLO` to `HIG` map to four distinct palette colours in order; missing `level` maps to grey |
 | Draw order | The artists on the axes follow the frame's row order |
 | Legend and text | Legend has five entries in order; the title holds the hazard name and region name; the annotation holds the snapshot id; an AR6 map also holds the attribution, and a continent map does not |
@@ -199,17 +199,26 @@ Offline, on small synthetic frames and the vendored files; use the `Agg` backend
 ## Done when
 
 - The functions and commands above exist; offline tests and mypy pass.
-- Rendered by hand and looked at (not only tested): all 11 hazards for `globe`; `africa`, `oceania`, `antarctica` and `europe` for one hazard; AR6 `SAH`, `CAR`, `NZ`, `RAR`, `EAN` and `GIC`. Fix what looks wrong.
+- Rendered by hand and looked at (not only tested): all 11 hazards for `globe`; all 7 continents for one hazard; AR6 `SAH`, `CAR`, `NZ`, `RAR`, `EAN` and `GIC`. Fix what looks wrong.
 - The findings are recorded below: final continent boxes, how Antarctica renders (the open question from stage C), whether any seam artefact remains, the time for 11 globe plots, and the PNG size.
 - Group D checkboxes are updated in the MVP plan.
 
 ## Findings
 
-To be filled in after implementation.
+Snapshot `20261215T074943Z`, river flood (`FL`) unless noted. All maps were rendered and inspected by hand: all 11 hazards on the globe, all 7 continents, and AR6 `SAH`, `CAR`, `NZ`, `RAR`, `EAN` and `GIC`.
+
+- **Continent boxes.** Two changes from the starting values: `oceania` `lat_min` -50 to -48 (the bottom fifth of the map was empty), `antarctica` `lat_max` -60 to -62 (the peninsula tip is at about -63). The others are unchanged. Because a lat/lon box projects to a shape narrower than its bounding rectangle, each continent map also shows neighbouring land in the corners (e.g. Europe in the corners of `africa`); this follows the "crop the view" rule.
+- **Antarctica** renders correctly as a band along the bottom of the Robinson globe, and as a full disc on its own map (polar Lambert, pole at the centre). It needed no clipping. It is a single `no-data` polygon for `FL`, and fills as one division for hazards that have data (`VA` high, `TS` medium). One thin vertical line is visible from the pole to the coast on `antarctica`, `ar6:EAN`: it is the polygon's own closing edge along the antimeridian, drawn by the edge line. It was left alone.
+- **Seam artefacts.** None remain. Two defects were found while looking and fixed: the window rule of the first draft (see step 3 above), and vertices exactly on the seam, which projected to the wrong side.
+- **Palette.** The 4-class YlOrRd ramp has monotone lightness. The skill's ordinal validator fails it on two points inherent in the chosen palette: a hue spread of 80 degrees, and the lightest class at 1.04:1 against white. Because of the second, `Very low` divisions are kept visible by their darker thin edge, and the legend patches carry the same edge. No data is `#d0d0d0`.
+- **Slivers.** Thin white hairlines show between some large divisions (Brazil, Australia) at full size. They are gaps in the stored boundaries (coordinates are rounded when saved), not clipping; the globe edge width was raised from 0.12 to 0.2 to cover most of them.
+- **Time.** 11 globe plots, including loading and processing the snapshot: 4.2 s. 14 maps (globe, 7 continents, 6 AR6 regions): about 6 s.
+- **PNG size.** About 0.5 MB each for the globe at 150 dpi (1830 x 1120 px); 5.4 MB for all 11.
+
 
 ## Open points for the design checkpoint
 
 - **Divisions outside an AR6 outline are drawn at full colour.** This follows the chosen "crop the view" rule, but on a small region (e.g. `NZ`) the neighbouring colours can read as part of the region. The outline mitigates this. Dimming the outside is listed under follow-up work.
-- **Antarctica on the globe.** Its polygon encloses the pole and is exempt from the split. In Robinson it should draw as a band along the bottom; if it fills wrongly, clip it for drawing only (the same select-and-clip step), not in stage C.
+- **Antarctica on the globe.** Resolved: it draws correctly; see Findings.
 - **AR6 licence.** CC BY 4.0 requires attribution; the plots and `NOTICE.md` carry it. The Atlas repository's code is Apache-2.0, but only the data file is used.
-- **Hazard and AR6 display names** in the vocabulary files are starting values and must be checked: hazard names against the ThinkHazard! site, AR6 names against the Atlas.
+- **Hazard and AR6 display names** in the vocabulary files are starting values and still must be checked: hazard names against the ThinkHazard! site (not done offline), AR6 names against the Atlas (written out from the Atlas full names, not compared by machine). The citation DOI in `NOTICE.md` and the README was written from memory and should be confirmed.

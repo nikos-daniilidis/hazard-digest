@@ -1,0 +1,40 @@
+# Hazard types and hazard levels used by ThinkHazard! (https://www.thinkhazard.org).
+# Codes are the mnemonics in the ThinkHazard! API; display names follow the
+# hazard names on the ThinkHazard! site. Order is the order used across the code
+# base (hazards) and the severity order, lowest first (levels).
+
+[hazard.FL]
+name = "River flood"
+[hazard.UF]
+name = "Urban flood"
+[hazard.CF]
+name = "Coastal flood"
+[hazard.EQ]
+name = "Earthquake"
+[hazard.LS]
+name = "Landslide"
+[hazard.TS]
+name = "Tsunami"
+[hazard.VA]
+name = "Volcano"
+[hazard.CY]
+name = "Cyclone"
+[hazard.DG]
+name = "Water scarcity"
+[hazard.EH]
+name = "Extreme heat"
+[hazard.WF]
+name = "Wildfire"
+
+[level.VLO]
+name = "Very low"
+[level.LOW]
+name = "Low"
+[level.MED]
+name = "Medium"
+[level.HIG]
+name = "High"
+
+[no-data]
+code = "no-data"
+name = "No data"

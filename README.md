@@ -65,6 +65,24 @@ data/thinkhazard/20261215T093000Z/
 
 If a new download is identical to the latest snapshot of its scope, nothing is written. Otherwise a new snapshot is saved and the changes (divisions added, removed or renamed, level changes, changed boundaries) are summarised and listed in `changes.json`. Load data from Python with `load_thinkhazard()` from `hazard_digest.sources.thinkhazard_snapshot`, not by reading the files.
 
+## Visualization
+
+Draw one static map per hazard type and region from a saved snapshot:
+
+```bash
+.venv/bin/hazard-digest plot                                  # globe, all 11 hazards, latest snapshot
+.venv/bin/hazard-digest plot --region africa --hazard FL EQ   # repeat --region for more regions
+.venv/bin/hazard-digest plot --region ar6:SAH --snapshot 20261215T074943Z --out ./outputs/thinkhazard --dpi 200
+.venv/bin/hazard-digest plot --region africa --projection EPSG:6933
+.venv/bin/hazard-digest regions                               # id, name, kind, one per line
+```
+
+Maps are written to `outputs/thinkhazard/<snapshot>/<region>/<TYPE>.png`. A region is `globe`, one of 7 continents (e.g. `africa`, `north-america`) or one of the 46 land IPCC AR6 reference regions (`ar6:<ACRONYM>`, e.g. `ar6:SAH`). A region sets the view only: every division is drawn, and the map is cropped to the region. From Python, use `plot_hazards()` from `hazard_digest.plotting`.
+
+The vocabularies (hazard types and levels, AR6 regions, continent view boxes) are TOML files in `src/hazard_digest/reference/`.
+
+AR6 region outlines use the IPCC AR6 WGI reference regions (CC BY 4.0): Iturbide, M., et al. (2022), *Implementation of FAIR principles in the IPCC: the WGI AR6 Atlas repository*, Scientific Data 9, 629. Source and checksum are in `src/hazard_digest/reference/NOTICE.md`.
+
 ## Credentials
 
 Credentials are read from environment variables, falling back to a gitignored `.env` file. Never put them in `hazard_digest.toml`.

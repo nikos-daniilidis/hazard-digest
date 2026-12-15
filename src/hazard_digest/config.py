@@ -6,10 +6,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from hazard_digest.vocabulary import HAZARD_TYPES
+
 logger = logging.getLogger(__name__)
 
 DEFAULT_CONFIG_PATH = Path("hazard_digest.toml")
-HAZARD_TYPES = ("FL", "UF", "CF", "EQ", "LS", "TS", "VA", "CY", "DG", "EH", "WF")
 
 _SECTIONS = {
     "thinkhazard": ("base_url", "hazard_types", "countries", "extra_country_codes"),

@@ -23,7 +23,8 @@ dependencies = [
   "python-dateutil >= 2.9.0",
   "requests >= 2.32",
   "geopandas >= 1.1.2",
-  "shapely >= 2.0"
+  "shapely >= 2.0",
+  "pyproj >= 3.6"
 ]
 
 [project.scripts]
@@ -31,6 +32,9 @@ hazard-digest = "hazard_digest.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest >= 8.0", "mypy >= 1.15", "pandas-stubs", "types-geopandas", "types-shapely", "types-requests"]
+
+[tool.setuptools.package-data]
+"hazard_digest.reference" = ["*.toml", "*.geojson", "*.md"]
 
 [tool.mypy]
 files = ["src/hazard_digest", "tests"]
