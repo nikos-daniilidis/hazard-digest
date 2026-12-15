@@ -31,7 +31,7 @@ Static files in `src/hazard_digest/reference/`, read with `importlib.resources`.
 
 | File | Holds | Read by |
 |---|---|---|
-| `hazards.toml` | `[hazard.<CODE>]` for the 11 types, in the order they are listed in the config today, each with `name` (display name, e.g. "River flood"); `[level.<CODE>]` for `VLO`, `LOW`, `MED`, `HIG` in order, each with `name` ("Very low", ...), and the `no-data` code with its label ("No data") | `config.HAZARD_TYPES`, `processing.LEVELS` and the plot legend and titles |
+| `thinkhazard_hazards.toml` | `[hazard.<CODE>]` for the 11 types, in the order they are listed in the config today, each with `name` (display name, e.g. "River flood"); `[level.<CODE>]` for `VLO`, `LOW`, `MED`, `HIG` in order, each with `name` ("Very low", ...), and the `no-data` code with its label ("No data") | `config.HAZARD_TYPES`, `processing.LEVELS` and the plot legend and titles |
 | `ar6_regions.toml` | `[region.<ACRONYM>]` for all 58 AR6 regions: `name` (display name, e.g. "Sahara"), `type` (`Land`, `Land-Ocean` or `Ocean`). Plottable means type is not `Ocean` | The region registry |
 | `continents.toml` | `[continent.<id>]` for the 7 continents: `name` and the view box | The region registry |
 | `ar6_regions.geojson` | AR6 geometry only | `fit_view`, the outline |
@@ -39,7 +39,7 @@ Static files in `src/hazard_digest/reference/`, read with `importlib.resources`.
 Rules:
 
 - The TOML files are the source of the vocabulary; geometry and CSVs are checked against them, not the other way round.
-- `config.HAZARD_TYPES` and `processing.LEVELS` become values read from `hazards.toml`. This is a small change to stages A and C code, with no change in behaviour; their existing tests must still pass.
+- `config.HAZARD_TYPES` and `processing.LEVELS` become values read from `thinkhazard_hazards.toml`. This is a small change to stages A and C code, with no change in behaviour; their existing tests must still pass.
 - Region ids are built from the files: `ar6:<ACRONYM>` and the continent table keys. The registry never derives names from the GeoJSON `Name` field.
 - Each file begins with a comment saying where its values came from. `NOTICE.md` covers the AR6 files.
 
@@ -109,8 +109,8 @@ For `plot_hazard(frame, hazard_type, region, snapshot_id, …)`:
 1. Select and clip (above), reproject the frame to the view CRS, keep the row order (`draw_order`).
 2. Colours: `level` maps to the palette; missing `level` maps to the `no data` grey. One colour list, one call to `GeoSeries.plot(color=colours, edgecolor=…, linewidth=…)`. Edge lines are thin and a slightly darker shade of the face, so small divisions stay visible but borders do not dominate; the globe uses a thinner line than a region. Details are tuned by eye.
 3. AR6 regions: draw `outline` on top (projected, black, 1.2 pt, no fill).
-4. Legend: five patches in the order of the levels in `hazards.toml` (`Very low`, `Low`, `Medium`, `High`, then `No data`), titled `Hazard level`. Placed in an empty corner or below the map, so it never covers data.
-5. Title: `<hazard name> hazard level: <region name>`, e.g. `River flood hazard level: Sahara (SAH)`. Hazard names come from `hazards.toml`. Starting values, to be checked against the ThinkHazard! site: `FL` River flood, `UF` Urban flood, `CF` Coastal flood, `EQ` Earthquake, `LS` Landslide, `TS` Tsunami, `VA` Volcano, `CY` Cyclone, `DG` Water scarcity, `EH` Extreme heat, `WF` Wildfire.
+4. Legend: five patches in the order of the levels in `thinkhazard_hazards.toml` (`Very low`, `Low`, `Medium`, `High`, then `No data`), titled `Hazard level`. Placed in an empty corner or below the map, so it never covers data.
+5. Title: `<hazard name> hazard level: <region name>`, e.g. `River flood hazard level: Sahara (SAH)`. Hazard names come from `thinkhazard_hazards.toml`. Starting values, to be checked against the ThinkHazard! site: `FL` River flood, `UF` Urban flood, `CF` Coastal flood, `EQ` Earthquake, `LS` Landslide, `TS` Tsunami, `VA` Volcano, `CY` Cyclone, `DG` Water scarcity, `EH` Extreme heat, `WF` Wildfire.
 6. Annotation (small text under the map): `Source: ThinkHazard! (GFDRR), ADM1 hazard levels · snapshot <snapshot_id>`; for AR6 regions, a second line with the `Region.attribution` text. No axes, ticks or frame.
 7. Save as PNG, `bbox_inches="tight"`, white background; close the figure after saving so a long run does not hold figures in memory.
 
@@ -158,7 +158,7 @@ src/hazard_digest/
   regions.py                      # Region, registry, fit_view
   plotting.py                     # palette, hazard names, drawing, plot_hazards
   reference/
-    hazards.toml                  # hazard types and levels, with display names
+    thinkhazard_hazards.toml      # hazard types and levels, with display names
     ar6_regions.toml              # AR6 acronyms, display names, types
     continents.toml               # continent names and view boxes
     ar6_regions.geojson           # vendored geometry, see NOTICE.md
@@ -178,7 +178,7 @@ Offline, on small synthetic frames and the vendored files. Maps are drawn with `
 |---|---|
 | Registry | `globe`, 7 continents and 46 AR6 regions are listed; ids are unique; case-insensitive lookup; unknown id error suggests matches; `ar6:SOO` (ocean) raises with the ocean message |
 | AR6 file | 58 rows, `Land`/`Land-Ocean` count is 46, every acronym is unique; the file matches the SHA-256 in `NOTICE.md` |
-| Vocabularies | `ar6_regions.toml` acronyms equal the GeoJSON acronyms exactly, and the types agree; every region and hazard has a non-empty name; `hazards.toml` has the 11 types and the 4 levels in order; `config.HAZARD_TYPES` and `processing.LEVELS` equal what the file lists; every `hazard_level` value in the stored CSVs is in the vocabulary (real-snapshot test) |
+| Vocabularies | `ar6_regions.toml` acronyms equal the GeoJSON acronyms exactly, and the types agree; every region and hazard has a non-empty name; `thinkhazard_hazards.toml` has the 11 types and the 4 levels in order; `config.HAZARD_TYPES` and `processing.LEVELS` equal what the file lists; every `hazard_level` value in the stored CSVs is in the vocabulary (real-snapshot test) |
 | Continents | All 7 entries exist in the TOML and are valid boxes; `oceania` has `lon_max > 180` |
 | Projection rule | A mid-latitude region gets `lat_0` equal to its centre; one with `|mid_lat| >= 60` gets ±90; `RAR` and `EAN` get `lon_0 = 0`; an explicit `projection` wins |
 | Extent | The projected extent contains the whole `view`; padding is applied; the globe extent is that of Robinson |

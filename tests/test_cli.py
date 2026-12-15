@@ -8,6 +8,7 @@ from hazard_digest import cli
 from hazard_digest.snapshots import list_snapshots
 from hazard_digest.sources import thinkhazard
 from hazard_digest.sources.thinkhazard_snapshot import load_thinkhazard
+from hazard_digest.vocabulary import HAZARD_TYPES
 
 RECORD = Path("data/partial/thinkhazard")
 SNAPSHOTS = Path("data/thinkhazard")
@@ -210,3 +211,27 @@ def test_plot_errors_return_one(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["plot", "--hazard", "XX"]) == 1
     assert cli.main(["plot", "--snapshot", "nope"]) == 1
     assert not Path("outputs").exists()
+
+
+def test_hazards_lists_the_vocabulary(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["hazards"]) == 0
+    default = capsys.readouterr().out
+    lines = default.splitlines()
+    assert len(lines) == 11
+    assert lines[0].split("\t") == ["FL", "River flood"]
+    assert [line.split("\t")[0] for line in lines] == list(HAZARD_TYPES)
+    assert cli.main(["hazards", "--source", "thinkhazard"]) == 0
+    assert capsys.readouterr().out == default
+
+
+def test_regions_source_option(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["regions"]) == 0
+    default = capsys.readouterr().out
+    assert cli.main(["regions", "--source", "thinkhazard"]) == 0
+    assert capsys.readouterr().out == default
+
+
+@pytest.mark.parametrize("command", ["hazards", "regions"])
+def test_unknown_source_is_an_error(command: str, capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main([command, "--source", "nope"]) == 1
+    assert "thinkhazard" in capsys.readouterr().err

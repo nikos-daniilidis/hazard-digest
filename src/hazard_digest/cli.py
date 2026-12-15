@@ -1,4 +1,4 @@
-"""Command line interface: `fetch`, `list`, `plot` and `regions`."""
+"""Command line interface: `fetch`, `list`, `plot`, `regions` and `hazards`."""
 
 import argparse
 import dataclasses
@@ -21,6 +21,7 @@ from hazard_digest.sources.thinkhazard_snapshot import (
     save_thinkhazard,
     summarise,
 )
+from hazard_digest.vocabulary import DEFAULT_SOURCE, hazard_names
 
 DATA_DIR = Path("data")
 logger = logging.getLogger(__name__)
@@ -44,7 +45,10 @@ def _parser() -> argparse.ArgumentParser:
     plot.add_argument("--out", type=Path, default=OUTPUT_ROOT, help=f"output root (default: {OUTPUT_ROOT})")
     plot.add_argument("--projection", help="any CRS pyproj accepts, replacing the default")
     plot.add_argument("--dpi", type=int, default=150)
-    commands.add_parser("regions", help="list the regions that can be plotted")
+    regions = commands.add_parser("regions", help="list the regions that can be plotted")
+    regions.add_argument("--source", default=DEFAULT_SOURCE, help=f"data source (default: {DEFAULT_SOURCE})")
+    hazards = commands.add_parser("hazards", help="list the hazard types of a data source")
+    hazards.add_argument("--source", default=DEFAULT_SOURCE, help=f"data source (default: {DEFAULT_SOURCE})")
     return parser
 
 
@@ -123,9 +127,15 @@ def _plot(args: argparse.Namespace) -> int:
     return 0
 
 
-def _regions() -> int:
-    for region in list_regions():
+def _regions(args: argparse.Namespace) -> int:
+    for region in list_regions(args.source):
         print(f"{region.id}\t{region.name}\t{region.kind}")
+    return 0
+
+
+def _hazards(args: argparse.Namespace) -> int:
+    for code, name in hazard_names(args.source).items():
+        print(f"{code}\t{name}")
     return 0
 
 
@@ -151,7 +161,9 @@ def main(argv: list[str] | None = None) -> int:
             return _fetch(args)
         if args.command == "plot":
             return _plot(args)
-        return _regions() if args.command == "regions" else _list()
+        if args.command == "regions":
+            return _regions(args)
+        return _hazards(args) if args.command == "hazards" else _list()
     except KeyboardInterrupt:
         print("Interrupted; stored responses are kept.", file=sys.stderr)
         return 130

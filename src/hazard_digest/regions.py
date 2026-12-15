@@ -19,7 +19,7 @@ from pyproj import CRS, Transformer
 from shapely.geometry import Polygon, box
 from shapely.geometry.base import BaseGeometry
 
-from hazard_digest.vocabulary import load_reference
+from hazard_digest.vocabulary import DEFAULT_SOURCE, check_source, load_reference
 
 GLOBE_ID = "globe"
 AR6_PREFIX = "ar6:"
@@ -109,8 +109,13 @@ def _registry() -> dict[str, Region]:
     return {region.id: region for region in regions}
 
 
-def list_regions() -> list[Region]:
-    """All plottable regions: the globe, then continents, then AR6 by acronym."""
+def list_regions(source: str = DEFAULT_SOURCE) -> list[Region]:
+    """Plottable regions with data in `source`: the globe, continents, then AR6 by acronym.
+
+    Raises:
+        ValueError: If the source is unknown.
+    """
+    check_source(source)
     return list(_registry().values())
 
 

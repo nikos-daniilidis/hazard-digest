@@ -17,13 +17,34 @@ def load_reference(name: str) -> dict[str, Any]:
     return tomllib.loads(text)
 
 
-def _hazards() -> dict[str, Any]:
-    return load_reference("hazards.toml")
+DEFAULT_SOURCE = "thinkhazard"
+# Source name to the reference file holding its hazard vocabulary.
+SOURCE_VOCABULARIES: dict[str, str] = {DEFAULT_SOURCE: "thinkhazard_hazards.toml"}
 
 
-def hazard_names() -> dict[str, str]:
-    """Hazard code to display name, in the order of the vocabulary file."""
-    return {code: entry["name"] for code, entry in _hazards()["hazard"].items()}
+def check_source(source: str) -> str:
+    """Return `source` if it is registered.
+
+    Raises:
+        ValueError: If the source is unknown; the message lists the known ones.
+    """
+    if source not in SOURCE_VOCABULARIES:
+        known = ", ".join(sorted(SOURCE_VOCABULARIES))
+        raise ValueError(f"Unknown source {source!r}. Known sources: {known}")
+    return source
+
+
+def _hazards(source: str = DEFAULT_SOURCE) -> dict[str, Any]:
+    return load_reference(SOURCE_VOCABULARIES[check_source(source)])
+
+
+def hazard_names(source: str = DEFAULT_SOURCE) -> dict[str, str]:
+    """Hazard code to display name, in the order of the vocabulary file.
+
+    Raises:
+        ValueError: If the source is unknown.
+    """
+    return {code: entry["name"] for code, entry in _hazards(source)["hazard"].items()}
 
 
 def level_names() -> dict[str, str]:

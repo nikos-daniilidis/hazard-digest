@@ -74,7 +74,7 @@ def test_ar6_vocabulary_matches_geometry() -> None:
 
 
 def test_hazard_vocabulary() -> None:
-    document = load_reference("hazards.toml")
+    document = load_reference("thinkhazard_hazards.toml")
     assert list(document["hazard"]) == ["FL", "UF", "CF", "EQ", "LS", "TS", "VA", "CY", "DG", "EH", "WF"]
     assert list(document["level"]) == ["VLO", "LOW", "MED", "HIG"]
     assert all(v["name"].strip() for k in ("hazard", "level") for v in document[k].values())
