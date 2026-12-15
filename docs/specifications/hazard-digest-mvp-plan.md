@@ -17,7 +17,7 @@ Produce, test, and run code to perform the following:
 - Save data in a timestamped, versioned snapshot layout, as CSV (hazard data) and GeoJSON (boundaries)
 - Report what changed when a new fetch differs from the previous snapshot
 - Join hazard data to boundary geometry by division code, with an explicit, documented fallback for unmatched codes
-- Produce static geographic plots of hazard levels per hazard type using geopandas + matplotlib
+- Produce static geographic plots of hazard levels per hazard type using geopandas + matplotlib, for a chosen region: the whole globe, one of 7 continents, or one of the IPCC AR6 WGI reference regions (land and land-ocean)
 
 Out of scope for MVP (see "Follow-up work" below): ADM2 granularity, cartopy, interactive visualization.
 
@@ -110,9 +110,18 @@ Decisions on the data quirks from the [first full download](stage-a-data-downloa
 
 ### D. Data visualization
 
-- [ ] For each hazard type, produce one static choropleth map of ADM1 regions colored by ordered hazard level, using geopandas + matplotlib
-- [ ] Include title (hazard type), legend (4-class ordered scale plus "no data"), and a source/snapshot-timestamp annotation
-- [ ] Save plots as PNG files
+Implementation detail: [stage-d-data-visualization.md](stage-d-data-visualization.md).
+
+Decisions settled at the stage D design checkpoint: regions crop the view and never filter or cut the data; continents are hand-defined view boxes; AR6 regions come from a vendored copy of the official GeoJSON (46 land and land-ocean regions plottable, the 12 ocean regions rejected); the globe uses Robinson and other regions a centred Lambert azimuthal equal-area projection, overridable; there is a `plot` command and a `regions` command.
+
+- [ ] Explicit vocabularies as static TOML files in `src/hazard_digest/reference/` (hazard types and levels, AR6 regions, continents), read by the config, processing and plotting code
+- [ ] Region registry: `globe`, 7 continents (view boxes in TOML) and 46 AR6 regions (vendored GeoJSON with licence notice), with ids like `africa` and `ar6:SAH`
+- [ ] Fit the view and projection to a region, including regions that cross the antimeridian or the poles, and clip divisions for drawing only
+- [ ] For each hazard type and region, produce one static choropleth map of ADM1 divisions colored by ordered hazard level, using geopandas + matplotlib
+- [ ] Include title (hazard type and region), legend (4-class ordered scale plus "no data"), AR6 region outline, and a source/snapshot-timestamp annotation with the AR6 attribution where needed
+- [ ] Save plots as PNG files under `outputs/thinkhazard/<snapshot>/<region>/`
+- [ ] Add `hazard-digest plot` and `hazard-digest regions` commands
+- [ ] Render and inspect by hand: globe, each continent, a set of AR6 regions; record how Antarctica renders
 
 ## Follow-up work (explicitly out of scope for MVP)
 
@@ -120,3 +129,5 @@ Decisions on the data quirks from the [first full download](stage-a-data-downloa
 - Cartopy-based or interactive (e.g. plotly/folium) visualization
 - An alternative boundary source, if ThinkHazard!'s geojson routes change or their simplified geometry is too coarse
 - Configurable admin level at download time (MVP hardcodes ADM1)
+- Dimming or masking divisions outside an AR6 region outline, and plotting AR6 ocean regions
+- Other region sets from the Atlas repository (WGII continental regions, monsoons, river basins, small islands)
