@@ -33,7 +33,7 @@ Out of scope: plotting (stage D), a CLI command, saving processed output, reproj
    1. shift every longitude below 0 by +360;
    2. `make_valid` the result;
    3. intersect with the box lon 0 to 180 and the box lon 180 to 360;
-   4. shift the second part back by -360 and combine both into one `MultiPolygon`.
+   4. shift the second part back by -360, keep only polygonal parts (a cut along an edge can leave lines or points), and combine both into one `MultiPolygon`.
 
    Record the codes split. Exempt divisions that exceed the span are recorded as `antimeridian_exempt`.
 4. **Compute area (once).** Reproject a copy to EPSG:6933 and take `geometry.area`. Null geometry gets area 0.
@@ -97,7 +97,7 @@ Offline, on small synthetic frames; one test on the stored snapshot is marked to
 | Test | Checks |
 |---|---|
 | Repair | A bow-tie polygon becomes valid; a `GeometryCollection` result keeps only polygons; valid and null geometry unchanged; count is right; input frame unmodified |
-| Split | A polygon spanning 170 to -170 becomes a `MultiPolygon` with no part wider than 180 degrees, area preserved within tolerance; a division in a normal position is untouched |
+| Split | Polygonal parts only (no slivers); a polygon spanning 170 to -170 becomes a `MultiPolygon` with no part wider than 180 degrees, area preserved within tolerance; a division in a normal position is untouched |
 | Split exempt | A division with `country_name` `Antarctica` and a span over 180 is not split and is listed in `antimeridian_exempt` |
 | Join | Matching rows join; names come from the boundaries; an extra row on either side is dropped and reported with its codes |
 | Join key | Same `division_code` in two countries joins correctly; a duplicated key raises |
@@ -118,6 +118,16 @@ Offline, on small synthetic frames; one test on the stored snapshot is marked to
 - The functions above exist, and offline tests and mypy pass.
 - The findings are recorded here: repaired count, divisions split and exempt, and time taken for the full snapshot.
 - Group C checkboxes are updated in the MVP plan, including the "check that every hazard row has a boundary" finding.
+
+## Findings
+
+Full snapshot `20261215T074943Z`, run on 2026-12-15:
+
+- 11 frames of 3,442 rows each; no missing geometry; no unmatched codes on either side (every hazard row has a boundary and the reverse). Hazard levels seen: `VLO`, `LOW`, `MED`, `HIG`, `no-data`.
+- 284 geometries repaired.
+- 6 divisions exceed the 180 degree span: 5 split (`1739` Kiribati, `2501` Chukotskiy Okrug, `3215` Alaska, `40188` and `40189` Fiji), 1 exempt (`426` Antarctica). All five split divisions genuinely cross the antimeridian, so there were no false positives. Area is preserved (Alaska 277.62 to 277.58 square degrees, from the repaired cut).
+- `process_thinkhazard` takes about 0.6 s for the full snapshot, excluding loading.
+- `ProcessingReport.dropped_boundaries` and `dropped_levels` list only hazard types that had drops, so they are empty dicts today.
 
 ## Handoff to stage D
 

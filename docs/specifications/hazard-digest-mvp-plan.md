@@ -99,14 +99,14 @@ Decisions on the data quirks from the [first full download](stage-a-data-downloa
 - **Invalid geometry:** apply `shapely.make_valid` when loading boundaries into the in-memory frame (raw snapshot untouched), keep only polygonal parts of any resulting `GeometryCollection`, and log the count repaired.
 - **Antimeridian:** divisions with a longitude span greater than 180° are split at the antimeridian (shift negative longitudes by +360°, intersect with the two halves, shift the eastern half back). Antarctica is exempt because its polygon encloses the pole; its rendering is checked in stage D. Everything stays in EPSG:4326.
 
-- [ ] Join hazard-level CSVs to boundary geometry on division code, per hazard type
-- [ ] Check that every hazard row has a boundary with the same division code; document findings
-- [ ] Documented fallback for unmatched codes: drop the unmatched region from the output and log a warning with the count/codes dropped (entries without ADM1 divisions are not part of this; they never appear in the download)
-- [ ] Repair invalid boundary geometry with `make_valid` at load time and log the count repaired
-- [ ] Split divisions spanning more than 180° of longitude at the antimeridian, exempting Antarctica; test with a synthetic crossing polygon
-- [ ] Add a `draw_order` column (`no-data` first, then larger area first, ties by division code); test with overlapping synthetic regions
-- [ ] Encode hazard level mnemonics as an ordered categorical (`VLO` < `LOW` < `MED` < `HIG`) for consistent coloring, treating `no-data` as missing
-- [ ] Processed output is recomputed in-memory from versioned raw snapshots each run — not separately persisted/versioned for MVP
+- [x] Join hazard-level CSVs to boundary geometry on division code, per hazard type
+- [x] Check that every hazard row has a boundary with the same division code; document findings
+- [x] Documented fallback for unmatched codes: drop the unmatched region from the output and log a warning with the count/codes dropped (entries without ADM1 divisions are not part of this; they never appear in the download)
+- [x] Repair invalid boundary geometry with `make_valid` at load time and log the count repaired
+- [x] Split divisions spanning more than 180° of longitude at the antimeridian, exempting Antarctica; test with a synthetic crossing polygon
+- [x] Add a `draw_order` column (`no-data` first, then larger area first, ties by division code); test with overlapping synthetic regions
+- [x] Encode hazard level mnemonics as an ordered categorical (`VLO` < `LOW` < `MED` < `HIG`) for consistent coloring, treating `no-data` as missing
+- [x] Processed output is recomputed in-memory from versioned raw snapshots each run — not separately persisted/versioned for MVP
 
 ### D. Data visualization
 

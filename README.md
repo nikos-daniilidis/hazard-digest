@@ -38,6 +38,19 @@ A full download covers every country, makes about 3,700 requests and takes rough
 
 To try it on a few countries first, set `countries` in `hazard_digest.toml`, for example `countries = ["97"]` for Greece. A snapshot is only compared with earlier snapshots of the same country list.
 
+### Processing
+
+`process_thinkhazard` turns a loaded snapshot into one plot-ready GeoDataFrame per hazard type. It repairs invalid geometry, splits divisions at the antimeridian (Antarctica exempt), joins levels to boundaries, adds `level` (ordered categorical, `no-data` missing), `area` and `draw_order`, and returns the frames sorted by draw order. Nothing is saved; it is recomputed on each call.
+
+```python
+from hazard_digest.processing import process_thinkhazard
+from hazard_digest.sources.thinkhazard_snapshot import load_thinkhazard
+
+processed = process_thinkhazard(load_thinkhazard())
+processed.hazards["FL"]   # GeoDataFrame, plot rows in order
+processed.report          # repaired, split, exempt and dropped counts
+```
+
 ### Snapshots
 
 Each snapshot is a directory named by its UTC save time:
