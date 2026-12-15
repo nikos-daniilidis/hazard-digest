@@ -47,14 +47,14 @@ These two patterns are general architecture decisions, not specific to ThinkHaza
 
 ### Snapshot versioning pattern
 
-- Every data source writes snapshots under its own namespaced directory: `data/<source>/<ISO8601-timestamp>/`, with a `metadata.json` alongside the source's files.
+- Every data source writes snapshots under its own namespaced directory: `data/<source>/<timestamp>/` (UTC, e.g. `20261215T093000Z`), with a `metadata.json` alongside the source's files.
 - `metadata.json` records: download timestamp, source URL(s)/params, and a content hash of the downloaded payload.
-- Before writing a new snapshot, compute a hash of the complete freshly-downloaded payload for that source and compare it to the hash stored in the latest existing snapshot's `metadata.json`:
+- Before writing a new snapshot, compute a hash of the complete freshly-downloaded payload for that source and compare it to the hash stored in the `metadata.json` of the latest existing snapshot with the same scope (for ThinkHazard!, the same country list):
   - **Identical**: skip writing a new snapshot; the existing latest snapshot is reused as-is.
   - **Different, or no prior snapshot exists**: write a new, complete snapshot directory (all files, even ones that didn't change) with fresh `metadata.json`.
 - Comparison is whole-snapshot (all files for that source hashed/compared together), not per-file — simpler, and keeps every snapshot self-contained and independently loadable.
 - This logic lives in one shared storage module used by every source's download routine, not duplicated per source.
-- A load function defaults to the latest snapshot for a source but can load any snapshot by timestamp.
+- A load function defaults to the latest full-scope snapshot for a source but can load any snapshot by timestamp.
 
 ## Implementation plan
 
@@ -73,22 +73,21 @@ Implementation detail: [stage-a-data-download.md](stage-a-data-download.md).
 
 ### B. Data storage / versioning
 
+Implementation detail: [stage-b-data-storage.md](stage-b-data-storage.md).
+
 - [ ] Implement the shared snapshot-versioning pattern (see "Cross-cutting design patterns") as a reusable module, not source-specific code
-- [ ] Apply it to both MVP datasets; proposed layout:
+- [ ] Apply it to the MVP data, with hazard levels and boundaries together in one snapshot:
   ```
   data/
     thinkhazard/
-      <ISO8601-timestamp>/
-        metadata.json           # params, source URLs, download time, content hash
+      <timestamp>/
+        metadata.json           # scope, params, source URL, times, content hash
+        boundaries.geojson
         hazard_level_<TYPE>.csv # one CSV per hazard type, e.g. hazard_level_FL.csv
-    boundaries/
-      thinkhazard_adm1/
-        <ISO8601-timestamp>/
-          metadata.json
-          boundaries.geojson
+        changes.json            # differences from the previous snapshot, if any
   ```
-- [ ] When a new snapshot differs from the previous one, report divisions added or removed, hazard level changes and changed boundaries
-- [ ] Provide a command the user runs to trigger a fresh fetch and save
+- [ ] When a new snapshot differs from the previous one, report divisions added, removed or renamed, hazard level changes and changed boundaries
+- [ ] Provide a `fetch` command to download and save, and a `list` command to show saved snapshots
 - [ ] Verify dedup behavior with a test: identical re-download produces no new snapshot directory; changed data produces a new one
 
 ### C. Data processing

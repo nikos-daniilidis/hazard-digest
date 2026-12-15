@@ -211,7 +211,7 @@ Offline by default, using a fake client that serves fixtures.
 - The `fetch` command exposes `--update`, and calls `record.clear()` once the data is safely saved.
 - Hash a canonical serialisation: sorted rows, coordinates rounded to 6 decimals, so library float noise does not create new snapshots.
 - Report what changed against the previous snapshot: divisions added or removed, level changes per hazard type, boundaries that differ.
-- Compare only with snapshots fetched with the same `countries` and `hazard_types`, so a test run does not look like mass removal.
+- Compare only with snapshots fetched with the same `countries`, so a test run does not look like mass removal. Snapshots always store all hazard types (see [stage-b-data-storage.md](stage-b-data-storage.md)).
 
 ## Done when
 
