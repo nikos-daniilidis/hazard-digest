@@ -70,12 +70,14 @@ Row counts are checked by a test on the committed files, not by the loader.
 
 Design under "Maps" below.
 
-- [ ] `Layer` object, one adapter per source, and a renderer that knows no source; ThinkHazard! maps look as before
-- [ ] `reference/ar6_hazards.toml`, and `ar6` as a source of `hazards` and `regions`
-- [ ] AR6 adapter and `plot --source ar6`, with local output only (see "Sharing restriction")
-- [ ] Ocean regions plottable for AR6 only
-- [ ] Render and inspect by hand; check the colours with the `dataviz` skill
-- [ ] README
+- [x] `Layer` object, one adapter per source, and a renderer that knows no source; ThinkHazard! maps look as before (pixel-identical on 10 maps)
+- [x] `reference/ar6_hazards.toml`, and `ar6` as a source of `hazards` and `regions`
+- [x] AR6 adapter and `plot --source ar6`, with local output only (see "Sharing restriction")
+- [x] Ocean regions plottable for AR6 only
+- [x] Render and inspect by hand; check the colours with the `dataviz` skill
+- [x] README
+
+Code: `layers.py` (`Layer`, `LegendEntry`, `Adapter`), `sources/adapters.py` (the dictionary), `sources/thinkhazard_layers.py`, `sources/ar6_layers.py`, tests in `tests/test_ar6_layers.py`.
 
 ### E4. Side-by-side comparison
 
@@ -104,10 +106,13 @@ class Layer:
     frame: GeoDataFrame              # shape and category per data unit, in draw order
     legend: tuple[LegendEntry, ...]  # category, label, colour, in legend order
     title: str                       # e.g. "River flood hazard level"
+    legend_title: str                # e.g. "Hazard level"
     notes: tuple[str, ...]           # attribution, scenario period, disclaimer
     version: str | None              # snapshot id; None for AR6
+    curved_outline: bool             # densify the region outline to match the unit edges
 ```
 
+- A `LegendEntry` may carry a hatch.
 - An adapter also declares its hazard codes and whether it covers ocean regions. Adapters are registered in a plain dictionary by source name.
 - The renderer draws a layer on a panel, optionally with the unit outlines of another layer. `plot_hazard` and `plot_hazards` change signature to suit.
 - Output is `outputs/<source>/[<version>/]<region>/<hazard>.png`, so ThinkHazard! paths do not change.
@@ -123,8 +128,9 @@ The adapter joins the table to the region outlines in memory. The loader and the
 | Not broadly relevant | White with hatching, unlike "no data" (grey) |
 | Legend wording | The table's own category names |
 | Ocean regions | Drivers found only for ocean regions colour the oceans. "Marine heatwave", given for both, colours land and ocean |
+| Regions without a value | On a map of an ocean-only driver, land regions are grey "Not assessed", so land stays visible (there is no coastline layer). On a map of a land-only driver, ocean regions are left as sea |
 | Five regions without outlines | Left out, with a note on the map. No shapes are made up |
-| Notes on every map | "Projected change, mid-21st century", the scenarios, the IPCC citation, and "CC BY-NC-ND 4.0, local use only, do not share" |
+| Notes on every map | "Projected change, mid-21st century", the scenarios, the IPCC citation, the outline attribution (CC BY 4.0), and "CC BY-NC-ND 4.0, local use only, do not share" |
 | Default run | `plot --source ar6` without `--hazard` draws every driver for the globe |
 
 ### CLI

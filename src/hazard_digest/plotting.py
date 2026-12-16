@@ -1,11 +1,12 @@
-"""Static choropleth maps of ThinkHazard! hazard levels.
+"""Static choropleth maps of `Layer` objects, from any source.
 
 Maps are drawn with `matplotlib.figure.Figure` directly, not `pyplot`, so no
 figure stays registered globally and nothing needs closing after a save.
 """
 
 import logging
-from collections.abc import Iterable, Sequence
+import math
+from collections.abc import Iterable
 from pathlib import Path
 from typing import cast
 
@@ -21,7 +22,7 @@ from matplotlib.patches import Polygon as PolygonPatch
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.geometry.base import BaseGeometry
 
-from hazard_digest.processing import ProcessedData
+from hazard_digest.layers import Layer
 from hazard_digest.regions import (
     DENSIFY_DEGREES,
     Region,
@@ -31,27 +32,25 @@ from hazard_digest.regions import (
     get_region,
     window_box,
 )
-from hazard_digest.vocabulary import HAZARD_TYPES, hazard_names, level_names, no_data
 
 logger = logging.getLogger(__name__)
 
-# ColorBrewer YlOrRd, 4 classes, for VLO..HIG; light grey for no data.
-LEVEL_COLOURS = dict(zip(level_names(), ("#ffffb2", "#fecc5c", "#fd8d3c", "#e31a1c"), strict=True))
-NO_DATA_COLOUR = "#d0d0d0"
 SEA_COLOUR = "#dbeaf5"
 EDGE_DARKENING = 0.72
 OUTLINE_COLOUR = "black"
 OUTLINE_WIDTH = 1.2
 REGION_EDGE_WIDTH = 0.3
+OVERLAY_WIDTH = 0.15
 GLOBE_EDGE_WIDTH = 0.2
 REGION_WIDTH_INCHES = 10.0
 GLOBE_WIDTH_INCHES = 12.0
 HEADER_INCHES = 0.55
 FOOTER_INCHES = 1.0
-ATTRIBUTION_INCHES = 0.18
-SOURCE_TEXT = "Source: ThinkHazard! (GFDRR), ADM1 hazard levels"
-LEGEND_TITLE = "Hazard level"
-OUTPUT_ROOT = Path("outputs/thinkhazard")
+NOTE_LINE_INCHES = 0.18
+LEGEND_ROW_INCHES = 0.22
+ONE_ROW_LEGEND_CHARS = 60
+WRAPPED_LEGEND_COLUMNS = 3
+OUTPUT_ROOT = Path("outputs")
 
 
 def _polygonal(geometry: BaseGeometry) -> BaseGeometry | None:
@@ -122,14 +121,6 @@ def _draw_sea(ax: Axes, region: Region, view: View) -> None:
         ax.add_patch(PolygonPatch(coordinates, color=SEA_COLOUR, linewidth=0, zorder=0))
 
 
-def level_colours(levels: Iterable[object]) -> list[str]:
-    """Face colour per level code; missing or unknown levels get the no-data grey."""
-    return [
-        LEVEL_COLOURS.get(level, NO_DATA_COLOUR) if isinstance(level, str) else NO_DATA_COLOUR
-        for level in levels
-    ]
-
-
 def _edge_colour(colour: str) -> str:
     red, green, blue = (channel * EDGE_DARKENING for channel in to_rgb(colour))
     return to_hex((red, green, blue))
@@ -142,41 +133,50 @@ def region_title(region: Region) -> str:
     return region.name
 
 
-def output_path(out_dir: Path, snapshot_id: str, region: Region, hazard_type: str) -> Path:
-    """`<out_dir>/<snapshot_id>/<region-slug>/<hazard_type>.png`; `ar6:SAH` is `ar6-sah`."""
+def output_path(out_dir: Path, version: str | None, region: Region, hazard: str) -> Path:
+    """`<out_dir>/[<version>/]<region-slug>/<hazard>.png`; `ar6:SAH` is `ar6-sah`."""
     slug = region.id.replace(":", "-").lower()
-    return Path(out_dir) / snapshot_id / slug / f"{hazard_type}.png"
+    folder = Path(out_dir) / version if version else Path(out_dir)
+    return folder / slug / f"{hazard}.png"
 
 
 def plot_hazard(
-    frame: geopandas.GeoDataFrame,
-    hazard_type: str,
+    layer: Layer,
     region: Region,
-    snapshot_id: str,
     view: View,
     dpi: int = 150,
+    outlines: Layer | None = None,
 ) -> Figure:
-    """Draw one map: a hazard type over a region.
+    """Draw one map: a layer over a region.
 
     Args:
-        frame: Processed frame in EPSG:4326 with `level` and `draw_order`,
-            rows in drawing order. Not modified.
-        hazard_type: Hazard code, used for the title.
+        layer: What to draw. Not modified.
         region: Region being shown.
-        snapshot_id: Snapshot the data came from, shown in the annotation.
         view: Projection, extent and longitude window from `fit_view`.
         dpi: Resolution of the figure.
+        outlines: A layer whose unit boundaries are drawn on top, lines only.
 
     Returns:
         The figure; the caller saves it.
     """
-    selected = select_for_view(frame, view).to_crs(view.crs)
+    selected = select_for_view(layer.frame, view).to_crs(view.crs)
     is_globe = region.kind == "globe"
+
+    legend_size = len(layer.legend)
+    one_row = sum(len(entry.label) for entry in layer.legend) <= ONE_ROW_LEGEND_CHARS
+    columns = legend_size if one_row else WRAPPED_LEGEND_COLUMNS
+    notes = list(layer.notes)
+    if region.attribution and region.attribution not in notes:
+        notes.append(region.attribution)
 
     xmin, ymin, xmax, ymax = view.extent
     width = GLOBE_WIDTH_INCHES if is_globe else REGION_WIDTH_INCHES
     map_height = width * (ymax - ymin) / (xmax - xmin)
-    footer = FOOTER_INCHES + (ATTRIBUTION_INCHES if region.attribution else 0.0)
+    footer = (
+        FOOTER_INCHES
+        + NOTE_LINE_INCHES * (len(notes) - 1)
+        + LEGEND_ROW_INCHES * (math.ceil(legend_size / columns) - 1)
+    )
     height = HEADER_INCHES + map_height + footer
 
     figure = Figure(figsize=(width, height), dpi=dpi, facecolor="white")
@@ -187,65 +187,80 @@ def plot_hazard(
     ax.set_axis_off()
     _draw_sea(ax, region, view)
 
+    edge_width = GLOBE_EDGE_WIDTH if is_globe else REGION_EDGE_WIDTH
     if len(selected):
-        faces = level_colours(selected["level"].astype(object))
-        edge_width = GLOBE_EDGE_WIDTH if is_globe else REGION_EDGE_WIDTH
+        colours = {entry.category: entry.colour for entry in layer.legend}
+        faces = [colours[category] for category in selected["category"]]
         selected.geometry.plot(
             ax=ax,
             color=faces,
             edgecolor=[_edge_colour(c) for c in faces],
             linewidth=edge_width,
         )
+    for entry in layer.legend:
+        hatched = selected[selected["category"] == entry.category] if entry.hatch else None
+        if hatched is not None and len(hatched):
+            hatched.geometry.plot(
+                ax=ax,
+                facecolor="none",
+                edgecolor=_edge_colour(entry.colour),
+                linewidth=edge_width,
+                hatch=entry.hatch,
+            )
+    if outlines is not None:
+        units = select_for_view(outlines.frame, view).to_crs(view.crs)
+        if len(units):
+            units.boundary.plot(ax=ax, color=OUTLINE_COLOUR, linewidth=OVERLAY_WIDTH)
     if region.outline is not None:
-        outline = geopandas.GeoSeries([region.outline], crs="EPSG:4326").to_crs(view.crs)
+        shape = region.outline
+        if layer.curved_outline:
+            shape = shapely.segmentize(shape, DENSIFY_DEGREES)
+        outline = geopandas.GeoSeries([shape], crs="EPSG:4326").to_crs(view.crs)
         outline.boundary.plot(ax=ax, color=OUTLINE_COLOUR, linewidth=OUTLINE_WIDTH)
     ax.set_xlim(xmin, xmax)
     ax.set_ylim(ymin, ymax)
 
-    hazard = hazard_names().get(hazard_type, hazard_type)
-    ax.set_title(f"{hazard} hazard level: {region_title(region)}", fontsize=14, pad=10)
+    ax.set_title(f"{layer.title}: {region_title(region)}", fontsize=14, pad=10)
 
-    patches = [Patch(facecolor=c, edgecolor=_edge_colour(c), label=level_names()[k])
-               for k, c in LEVEL_COLOURS.items()]
-    patches.append(
-        Patch(facecolor=NO_DATA_COLOUR, edgecolor=_edge_colour(NO_DATA_COLOUR), label=no_data()[1])
-    )
+    patches = [
+        Patch(
+            facecolor=entry.colour,
+            edgecolor=_edge_colour(entry.colour),
+            hatch=entry.hatch,
+            label=entry.label,
+        )
+        for entry in layer.legend
+    ]
     legend = figure.legend(
         handles=patches,
-        title=LEGEND_TITLE,
+        title=layer.legend_title,
         loc="upper center",
         bbox_to_anchor=(0.5, (footer - 0.05) / height),
-        ncol=len(patches),
+        ncol=columns,
         frameon=False,
         fontsize=10,
     )
     figure.add_artist(legend)
 
-    lines = [f"{SOURCE_TEXT} · snapshot {snapshot_id}"]
-    if region.attribution:
-        lines.append(region.attribution)
     figure.text(
-        0.5, 0.1 / height, "\n".join(lines), ha="center", va="bottom", fontsize=7, color="#555555"
+        0.5, 0.1 / height, "\n".join(notes), ha="center", va="bottom", fontsize=7, color="#555555"
     )
     return figure
 
 
 def plot_hazards(
-    processed: ProcessedData,
+    layers: Iterable[Layer],
     regions: Iterable[str] = ("globe",),
-    hazard_types: Iterable[str] | None = None,
-    out_dir: Path = OUTPUT_ROOT,
+    out_dir: Path | None = None,
     projection: str | None = None,
     dpi: int = 150,
 ) -> list[Path]:
-    """Write one PNG per region and hazard type.
+    """Write one PNG per region and layer.
 
     Args:
-        processed: Output of `process_thinkhazard`; its `source_info` must hold
-            `snapshot_id`.
+        layers: Layers from a source's adapter.
         regions: Region ids (`globe`, `africa`, `ar6:SAH`, ...).
-        hazard_types: Hazard codes; by default all those in `processed`.
-        out_dir: Source-level output root.
+        out_dir: Source-level output root; by default `outputs/<source>`.
         projection: Any CRS `pyproj` accepts, replacing the default projection.
         dpi: Resolution of the PNGs.
 
@@ -253,25 +268,26 @@ def plot_hazards(
         The files written.
 
     Raises:
-        ValueError: A region or hazard type is unknown, or the projection is
-            invalid. Raised before any file is written.
+        ValueError: A region is unknown or has no data in a layer's source, or
+            the projection is invalid. Raised before any file is written.
     """
-    snapshot_id = str(processed.source_info["snapshot_id"])
-    chosen = [get_region(r) for r in dict.fromkeys(regions)]
-    wanted = list(dict.fromkeys(hazard_types)) if hazard_types is not None else list(processed.hazards)
-    unknown = [h for h in wanted if h not in HAZARD_TYPES or h not in processed.hazards]
-    if unknown:
-        raise ValueError(f"Unknown or unavailable hazard types: {', '.join(unknown)}")
-    views = {region.id: fit_view(region, projection) for region in chosen}
+    wanted = list(layers)
+    ids = list(dict.fromkeys(regions))
+    chosen = {
+        source: [get_region(r, source) for r in ids]
+        for source in dict.fromkeys(layer.source for layer in wanted)
+    }
+    views = {
+        region.id: fit_view(region, projection) for found in chosen.values() for region in found
+    }
 
     written = []
-    for region in chosen:
-        for hazard_type in wanted:
-            figure = plot_hazard(
-                processed.hazards[hazard_type], hazard_type, region, snapshot_id,
-                views[region.id], dpi,
-            )
-            path = output_path(out_dir, snapshot_id, region, hazard_type)
+    for position in range(len(ids)):
+        for layer in wanted:
+            region = chosen[layer.source][position]
+            figure = plot_hazard(layer, region, views[region.id], dpi)
+            root = out_dir if out_dir is not None else OUTPUT_ROOT / layer.source
+            path = output_path(root, layer.version, region, layer.hazard)
             path.parent.mkdir(parents=True, exist_ok=True)
             figure.savefig(path, dpi=dpi, bbox_inches="tight", facecolor="white")
             written.append(path)

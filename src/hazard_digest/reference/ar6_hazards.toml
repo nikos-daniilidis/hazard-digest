@@ -1,0 +1,74 @@
+# Short codes for the climatic impact-drivers of IPCC AR6 WGI Table TS.5.
+# The codes are Hazard Digest's own; `name` is the driver as the table words it
+# and must match data/assets/ipcc_ar6_ts5_table.csv. Order follows the table.
+
+[hazard.mean-air-temperature]
+name = "Mean air temperature"
+[hazard.extreme-heat]
+name = "Extreme heat"
+[hazard.cold-spell]
+name = "Cold spell"
+[hazard.frost]
+name = "Frost"
+[hazard.mean-precipitation]
+name = "Mean precipitation"
+[hazard.river-flood]
+name = "River flood"
+[hazard.pluvial-flood]
+name = "Heavy precipitation and pluvial flood"
+[hazard.landslide]
+name = "Landslide"
+[hazard.aridity]
+name = "Aridity"
+[hazard.hydrological-drought]
+name = "Hydrological drought"
+[hazard.agricultural-drought]
+name = "Agricultural and ecological drought"
+[hazard.fire-weather]
+name = "Fire weather"
+[hazard.mean-wind-speed]
+name = "Mean wind speed"
+[hazard.severe-wind-storm]
+name = "Severe wind storm"
+[hazard.tropical-cyclone]
+name = "Tropical cyclone"
+[hazard.sand-and-dust-storm]
+name = "Sand and dust storm"
+[hazard.snow-and-ice]
+name = "Snow, glacier and ice sheet"
+[hazard.permafrost]
+name = "Permafrost"
+[hazard.lake-and-river-ice]
+name = "Lake, river and sea ice"
+[hazard.heavy-snowfall]
+name = "Heavy snowfall and ice storm"
+[hazard.hail]
+name = "Hail"
+[hazard.snow-avalanche]
+name = "Snow avalanche"
+[hazard.relative-sea-level]
+name = "Relative sea level"
+[hazard.coastal-flood]
+name = "Coastal flood"
+[hazard.coastal-erosion]
+name = "Coastal erosion"
+[hazard.marine-heatwave]
+name = "Marine heatwave"
+[hazard.ocean-and-lake-acidity]
+name = "Ocean and lake acidity"
+[hazard.air-pollution-weather]
+name = "Air pollution weather"
+[hazard.surface-co2]
+name = "Atmospheric CO2 at surface"
+[hazard.surface-radiation]
+name = "Radiation at surface"
+[hazard.mean-ocean-temperature]
+name = "Mean ocean temperature"
+[hazard.ocean-acidity]
+name = "Ocean acidity"
+[hazard.ocean-salinity]
+name = "Ocean salinity"
+[hazard.dissolved-oxygen]
+name = "Dissolved oxygen"
+[hazard.sea-ice]
+name = "Sea ice"

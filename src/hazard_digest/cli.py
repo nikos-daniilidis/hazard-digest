@@ -10,14 +10,13 @@ from pathlib import Path
 from hazard_digest.config import DEFAULT_CONFIG_PATH, HAZARD_TYPES, load_config
 from hazard_digest.http import FetchError
 from hazard_digest.plotting import OUTPUT_ROOT, plot_hazards
-from hazard_digest.processing import process_thinkhazard
 from hazard_digest.regions import list_regions
 from hazard_digest.snapshots import CHANGES_FILE, SnapshotError, list_snapshots
+from hazard_digest.sources.adapters import get_adapter
 from hazard_digest.sources.partial import PartialRecord
 from hazard_digest.sources.thinkhazard import DEFAULT_PARTIAL_DIR, fetch_thinkhazard
 from hazard_digest.sources.thinkhazard_snapshot import (
     SOURCE,
-    load_thinkhazard,
     save_thinkhazard,
     summarise,
 )
@@ -36,13 +35,14 @@ def _parser() -> argparse.ArgumentParser:
     group.add_argument("--fresh", action="store_true", help="discard the stored download")
     fetch.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     commands.add_parser("list", help="list saved snapshots")
-    plot = commands.add_parser("plot", help="draw hazard maps from a saved snapshot")
+    plot = commands.add_parser("plot", help="draw hazard maps from a data source")
+    plot.add_argument("--source", default=DEFAULT_SOURCE, help=f"data source (default: {DEFAULT_SOURCE})")
     plot.add_argument(
         "--region", action="append", metavar="ID", help="globe, a continent or ar6:<ACRONYM>; repeatable (default: globe)"
     )
     plot.add_argument("--hazard", nargs="+", metavar="TYPE", help="hazard types (default: all)")
-    plot.add_argument("--snapshot", help="snapshot id (default: latest full-scope snapshot)")
-    plot.add_argument("--out", type=Path, default=OUTPUT_ROOT, help=f"output root (default: {OUTPUT_ROOT})")
+    plot.add_argument("--snapshot", help="ThinkHazard! snapshot id (default: latest full-scope snapshot)")
+    plot.add_argument("--out", type=Path, help=f"output root (default: {OUTPUT_ROOT}/<source>)")
     plot.add_argument("--projection", help="any CRS pyproj accepts, replacing the default")
     plot.add_argument("--dpi", type=int, default=150)
     regions = commands.add_parser("regions", help="list the regions that can be plotted")
@@ -105,19 +105,15 @@ def _list() -> int:
 
 
 def _plot(args: argparse.Namespace) -> int:
-    hazards = args.hazard or HAZARD_TYPES
-    data = load_thinkhazard(DATA_DIR, snapshot_id=args.snapshot, hazard_types=hazards)
-    processed = process_thinkhazard(data)
-    report = processed.report
-    logger.info(
-        "processing: %d geometries repaired, %d hazard types with dropped rows",
-        report.repaired_geometries,
-        len(report.dropped_boundaries) + len(report.dropped_levels),
-    )
+    adapter = get_adapter(args.source)
+    hazards = list(dict.fromkeys(args.hazard or adapter.hazard_codes))
+    unknown = [h for h in hazards if h not in adapter.hazard_codes]
+    if unknown:
+        raise ValueError(f"Unknown or unavailable hazard types: {', '.join(unknown)}")
+    layers = adapter.load(hazards, DATA_DIR, args.snapshot)
     files = plot_hazards(
-        processed,
+        layers,
         regions=args.region or ["globe"],
-        hazard_types=hazards,
         out_dir=args.out,
         projection=args.projection,
         dpi=args.dpi,

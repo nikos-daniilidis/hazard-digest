@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any, cast
 
@@ -12,11 +13,9 @@ import shapely
 from matplotlib.colors import to_hex, to_rgba
 from shapely.geometry import Polygon, box
 
+from hazard_digest.layers import Layer
 from hazard_digest.plotting import (
-    LEVEL_COLOURS,
-    NO_DATA_COLOUR,
     SEA_COLOUR,
-    level_colours,
     output_path,
     plot_hazard,
     plot_hazards,
@@ -24,6 +23,12 @@ from hazard_digest.plotting import (
 )
 from hazard_digest.processing import LEVELS, ProcessedData, ProcessingReport
 from hazard_digest.regions import fit_view, get_region
+from hazard_digest.sources.thinkhazard_layers import (
+    LEVEL_COLOURS,
+    NO_DATA_COLOUR,
+    level_categories,
+    thinkhazard_layers,
+)
 
 SNAPSHOT = "20261215T074943Z"
 SNAPSHOTS = Path("data/thinkhazard")
@@ -44,6 +49,19 @@ def make_frame(geoms: list[Polygon], levels: list[str | None]) -> geopandas.GeoD
 def processed(frame: geopandas.GeoDataFrame, *hazards: str) -> ProcessedData:
     report = ProcessingReport(0, (), (), {}, {})
     return ProcessedData({h: frame for h in hazards}, report, {"snapshot_id": SNAPSHOT})
+
+
+def layer(frame: geopandas.GeoDataFrame, hazard: str = "FL") -> Layer:
+    return thinkhazard_layers(processed(frame, hazard), [hazard])[0]
+
+
+def layers(frame: geopandas.GeoDataFrame, *hazards: str) -> list[Layer]:
+    return thinkhazard_layers(processed(frame, *hazards), hazards)
+
+
+def level_colours(levels: Iterable[object]) -> list[str]:
+    colours = dict(LEVEL_COLOURS, **{"no-data": NO_DATA_COLOUR})
+    return [colours[c] for c in level_categories(levels)]
 
 
 @pytest.fixture
@@ -111,7 +129,7 @@ def test_division_over_the_antipode_does_not_cover_the_map(
 @pytest.mark.parametrize("region_id", ["globe", "africa", "ar6:SEA"])
 def test_sea_is_drawn_under_the_divisions(frame: geopandas.GeoDataFrame, region_id: str) -> None:
     region = get_region(region_id)
-    figure = plot_hazard(frame, "FL", region, SNAPSHOT, fit_view(region))
+    figure = plot_hazard(layer(frame, "FL"), region, fit_view(region))
     (sea,) = figure.axes[0].patches
     assert to_hex(sea.get_facecolor()) == SEA_COLOUR
     assert sea.get_zorder() < figure.axes[0].collections[0].get_zorder()
@@ -125,7 +143,7 @@ def test_globe_selection_is_a_plain_copy(frame: geopandas.GeoDataFrame) -> None:
 
 def test_draw_order_is_row_order(frame: geopandas.GeoDataFrame) -> None:
     region = get_region("africa")
-    figure = plot_hazard(frame, "FL", region, SNAPSHOT, fit_view(region))
+    figure = plot_hazard(layer(frame, "FL"), region, fit_view(region))
     (collection,) = figure.axes[0].collections
     faces = [to_hex(cast(Any, c)) for c in collection.get_facecolor()]
     assert faces == level_colours(frame["level"].astype(object))
@@ -133,7 +151,7 @@ def test_draw_order_is_row_order(frame: geopandas.GeoDataFrame) -> None:
 
 def test_legend_title_and_annotation(frame: geopandas.GeoDataFrame) -> None:
     region = get_region("africa")
-    figure = plot_hazard(frame, "FL", region, SNAPSHOT, fit_view(region))
+    figure = plot_hazard(layer(frame, "FL"), region, fit_view(region))
     (legend,) = figure.legends
     assert [t.get_text() for t in legend.get_texts()] == ["Very low", "Low", "Medium", "High", "No data"]
     assert legend.get_title().get_text() == "Hazard level"
@@ -146,7 +164,7 @@ def test_legend_title_and_annotation(frame: geopandas.GeoDataFrame) -> None:
 
 def test_ar6_map_carries_attribution_and_outline(frame: geopandas.GeoDataFrame) -> None:
     region = get_region("ar6:SAH")
-    figure = plot_hazard(frame, "EQ", region, SNAPSHOT, fit_view(region))
+    figure = plot_hazard(layer(frame, "EQ"), region, fit_view(region))
     assert "Sahara (SAH)" in figure.axes[0].get_title()
     assert "CC BY 4.0" in " ".join(t.get_text() for t in figure.texts)
     assert len(figure.axes[0].collections) == 2  # divisions and outline
@@ -158,8 +176,7 @@ def test_output_path() -> None:
 
 
 def test_plot_hazards_writes_pngs(tmp_path: Path, frame: geopandas.GeoDataFrame) -> None:
-    data = processed(frame, "FL", "EQ")
-    files = plot_hazards(data, ["globe", "ar6:sah"], ["FL"], out_dir=tmp_path, dpi=50)
+    files = plot_hazards(layers(frame, "FL"), ["globe", "ar6:sah"], out_dir=tmp_path, dpi=50)
     assert files == [
         tmp_path / SNAPSHOT / "globe" / "FL.png",
         tmp_path / SNAPSHOT / "ar6-sah" / "FL.png",
@@ -169,27 +186,27 @@ def test_plot_hazards_writes_pngs(tmp_path: Path, frame: geopandas.GeoDataFrame)
         assert 0.8 * width * 50 <= image.shape[1] <= 1.15 * width * 50
         assert image.shape[0] > 100
     assert matplotlib.pyplot.get_fignums() == []
-    assert len(plot_hazards(data, out_dir=tmp_path, dpi=50)) == 2  # all hazards in `processed`
+    assert len(plot_hazards(layers(frame, "FL", "EQ"), out_dir=tmp_path, dpi=50)) == 2
 
 
 def test_invalid_input_writes_nothing(tmp_path: Path, frame: geopandas.GeoDataFrame) -> None:
-    data = processed(frame, "FL")
+    drawn = layers(frame, "FL")
     with pytest.raises(ValueError, match="Unknown region"):
-        plot_hazards(data, ["globe", "atlantis"], out_dir=tmp_path)
+        plot_hazards(drawn, ["globe", "atlantis"], out_dir=tmp_path)
     with pytest.raises(ValueError, match="ocean"):
-        plot_hazards(data, ["ar6:SOO"], out_dir=tmp_path)
+        plot_hazards(drawn, ["ar6:SOO"], out_dir=tmp_path)
     with pytest.raises(ValueError, match="hazard types"):
-        plot_hazards(data, ["globe"], ["XX"], out_dir=tmp_path)
+        thinkhazard_layers(processed(frame, "FL"), ["XX"])
     with pytest.raises(ValueError, match="hazard types"):
-        plot_hazards(data, ["globe"], ["EQ"], out_dir=tmp_path)  # not in `processed`
+        thinkhazard_layers(processed(frame, "FL"), ["EQ"])  # not in `processed`
     with pytest.raises(ValueError, match="Invalid projection"):
-        plot_hazards(data, ["globe"], projection="nope", out_dir=tmp_path)
+        plot_hazards(drawn, ["globe"], projection="nope", out_dir=tmp_path)
     assert not any(tmp_path.iterdir())
 
 
 def test_empty_selection_still_draws(tmp_path: Path) -> None:
     empty = make_frame([], [])
-    files = plot_hazards(processed(empty, "FL"), ["africa"], out_dir=tmp_path, dpi=40)
+    files = plot_hazards(layers(empty, "FL"), ["africa"], out_dir=tmp_path, dpi=40)
     assert files[0].is_file()
 
 
@@ -201,7 +218,7 @@ def test_real_snapshot_renders(tmp_path: Path, caplog: pytest.LogCaptureFixture)
     caplog.set_level(logging.ERROR)
     data = process_thinkhazard(load_thinkhazard(hazard_types=["FL"]))
     regions = ["globe", "africa", "oceania", "ar6:RAR", "antarctica"]
-    files = plot_hazards(data, regions, ["FL"], out_dir=tmp_path, dpi=40)
+    files = plot_hazards(thinkhazard_layers(data, ["FL"]), regions, out_dir=tmp_path, dpi=40)
     assert len(files) == 5
     for file in files:
         image = matplotlib.image.imread(file)[..., :3]

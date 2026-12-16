@@ -17,10 +17,15 @@ import geopandas
 import numpy
 import shapely
 from pyproj import CRS, Transformer
-from shapely.geometry import Polygon, box
+from shapely.geometry import MultiPolygon, Polygon, box
 from shapely.geometry.base import BaseGeometry
 
-from hazard_digest.vocabulary import DEFAULT_SOURCE, check_source, load_reference
+from hazard_digest.vocabulary import (
+    DEFAULT_SOURCE,
+    OCEAN_SOURCES,
+    check_source,
+    load_reference,
+)
 
 GLOBE_ID = "globe"
 AR6_PREFIX = "ar6:"
@@ -47,9 +52,10 @@ class Region:
         name: Display name, e.g. `Sahara`.
         kind: `globe`, `continent` or `ar6`.
         view: EPSG:4326 geometry the view is fitted to. Longitudes may run
-            past 180 for a continent that crosses the antimeridian.
+            past 180 for a continent or ocean that crosses the antimeridian.
         outline: Geometry drawn on top of the map; AR6 regions only.
         attribution: Citation text required by the licence; AR6 regions only.
+        ocean: An AR6 ocean region, plottable only for sources in `OCEAN_SOURCES`.
     """
 
     id: str
@@ -58,6 +64,7 @@ class Region:
     view: BaseGeometry
     outline: BaseGeometry | None = None
     attribution: str | None = None
+    ocean: bool = False
 
 
 @dataclass(frozen=True)
@@ -78,10 +85,21 @@ class View:
 
 
 @cache
-def _ar6_frame() -> geopandas.GeoDataFrame:
+def ar6_outlines() -> geopandas.GeoDataFrame:
+    """The AR6 reference regions indexed by acronym. Do not modify."""
     path = resources.files("hazard_digest.reference").joinpath("ar6_regions.geojson")
     with resources.as_file(path) as file:
         return geopandas.read_file(file).set_index("Acronym")
+
+
+def _join_at_antimeridian(shape: BaseGeometry) -> BaseGeometry:
+    """Move the western part of a shape cut at 180 degrees east of it, and merge."""
+    west, _, east, _ = shape.bounds
+    if not isinstance(shape, MultiPolygon) or west > -180 or east < 180:
+        return shape
+    return shapely.union_all(
+        [shapely.transform(p, lambda c: c + (360, 0)) if p.bounds[2] < 0 else p for p in shape.geoms]
+    )
 
 
 @cache
@@ -93,11 +111,12 @@ def _registry() -> dict[str, Region]:
     for key, entry in load_reference("continents.toml")["continent"].items():
         view = box(entry["lon_min"], entry["lat_min"], entry["lon_max"], entry["lat_max"])
         regions.append(Region(key, entry["name"], "continent", view))
-    geometry = _ar6_frame().geometry
+    geometry = ar6_outlines().geometry
     for acronym, entry in sorted(load_reference("ar6_regions.toml")["region"].items()):
-        if entry["type"] == "Ocean":
-            continue
+        ocean = entry["type"] == "Ocean"
         shape = geometry[acronym]
+        if ocean:
+            shape = shapely.segmentize(_join_at_antimeridian(shape), DENSIFY_DEGREES)
         regions.append(
             Region(
                 f"{AR6_PREFIX}{acronym}",
@@ -106,6 +125,7 @@ def _registry() -> dict[str, Region]:
                 shape,
                 outline=shape,
                 attribution=AR6_ATTRIBUTION,
+                ocean=ocean,
             )
         )
     return {region.id: region for region in regions}
@@ -118,38 +138,35 @@ def list_regions(source: str = DEFAULT_SOURCE) -> list[Region]:
         ValueError: If the source is unknown.
     """
     check_source(source)
-    return list(_registry().values())
+    return [r for r in _registry().values() if source in OCEAN_SOURCES or not r.ocean]
 
 
-def get_region(region_id: str) -> Region:
+def get_region(region_id: str, source: str = DEFAULT_SOURCE) -> Region:
     """Look up a region by id, ignoring case.
 
     Args:
         region_id: `globe`, a continent id or `ar6:<ACRONYM>`.
+        source: Data source the region is to be plotted for.
 
     Returns:
         The region.
 
     Raises:
         ValueError: The id is unknown (close matches are listed), or it is an
-            AR6 ocean region, which has no ThinkHazard! data.
+            AR6 ocean region and the source has no ocean data.
     """
-    registry = _registry()
+    registry = {region.id: region for region in list_regions(source)}
     by_lower = {key.lower(): key for key in registry}
     key = by_lower.get(region_id.strip().lower())
     if key is not None:
         return registry[key]
 
     lowered = region_id.strip().lower()
-    if lowered.startswith(AR6_PREFIX):
-        entry = load_reference("ar6_regions.toml")["region"].get(
-            lowered[len(AR6_PREFIX) :].upper()
+    if any(k.lower() == lowered for k in _registry()):
+        raise ValueError(
+            f"{region_id!r} is an ocean region; ocean regions have no "
+            "ThinkHazard! data"
         )
-        if entry is not None and entry["type"] == "Ocean":
-            raise ValueError(
-                f"{region_id!r} is an ocean region; ocean regions have no "
-                "ThinkHazard! data"
-            )
     close = [k for k in by_lower if lowered and lowered in k][:5]
     close += [
         k

@@ -19,7 +19,12 @@ def load_reference(name: str) -> dict[str, Any]:
 
 DEFAULT_SOURCE = "thinkhazard"
 # Source name to the reference file holding its hazard vocabulary.
-SOURCE_VOCABULARIES: dict[str, str] = {DEFAULT_SOURCE: "thinkhazard_hazards.toml"}
+SOURCE_VOCABULARIES: dict[str, str] = {
+    DEFAULT_SOURCE: "thinkhazard_hazards.toml",
+    "ar6": "ar6_hazards.toml",
+}
+# Sources with data for ocean regions.
+OCEAN_SOURCES = frozenset({"ar6"})
 
 
 def check_source(source: str) -> str:

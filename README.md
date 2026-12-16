@@ -8,11 +8,12 @@ Today Hazard Digest works with [ThinkHazard!](https://www.thinkhazard.org) (GFDR
 
 ## Status
 
-Early (v0.0.1), command line and Python library, one data source.
+Early (v0.0.1), command line and Python library, two data sources.
 
 | Works today | Planned |
 |---|---|
 | ThinkHazard! hazard levels at first-level (ADM1) granularity | More sources: IPCC Atlas, Copernicus Climate Atlas |
+| IPCC AR6 projected change of 35 climatic impact-drivers, for local use only | Side-by-side comparison of sources |
 | Versioned local snapshots and change reports | District-level (ADM2) data |
 | Static PNG maps for the globe, 7 continents and 46 IPCC AR6 land regions | Interactive maps, hazard trends |
 
@@ -64,18 +65,19 @@ Every command has `--help`. Commands group by what you do:
 | Look around | `list` | Show saved snapshots, oldest first |
 | | `hazards` | List hazard codes and names |
 | | `regions` | List region ids, names and kinds |
-| Draw maps | `plot` | Draw hazard maps from a snapshot |
+| Draw maps | `plot` | Draw hazard maps from a data source |
 
-`hazards` and `regions` accept `--source` (default `thinkhazard`, the only source for now). Output of both is tab separated, one entry per line.
+`hazards`, `regions` and `plot` accept `--source`: `thinkhazard` (default) or [`ar6`](#ipcc-ar6-climatic-impact-driver-projections). Output of both is tab separated, one entry per line.
 
 ### `plot` options
 
 | Option | Meaning | Default |
 |---|---|---|
+| `--source NAME` | `thinkhazard` or `ar6` | `thinkhazard` |
 | `--region ID` | `globe`, a continent such as `africa` or `north-america`, or `ar6:<ACRONYM>` such as `ar6:SAH`. Repeat for several regions | `globe` |
-| `--hazard CODE ...` | Hazard codes from `hazards`, e.g. `FL EQ` | all 11 |
+| `--hazard CODE ...` | Hazard codes from `hazards`, e.g. `FL EQ` | all of the source |
 | `--snapshot ID` | Snapshot id from `list` | latest all-country snapshot |
-| `--out DIR` | Output folder | `outputs/thinkhazard` |
+| `--out DIR` | Output folder | `outputs/<source>` |
 | `--projection CRS` | Any map projection [pyproj](https://pyproj4.github.io/pyproj/) accepts, e.g. `EPSG:6933` | equal-area, centred on the region |
 | `--dpi N` | Image resolution | 150 |
 
@@ -127,13 +129,14 @@ The commands are thin wrappers around a small library. Load snapshots with `load
 ```python
 from hazard_digest.sources.thinkhazard_snapshot import load_thinkhazard
 from hazard_digest.processing import process_thinkhazard
+from hazard_digest.sources.thinkhazard_layers import thinkhazard_layers
 from hazard_digest.plotting import plot_hazards
 
 processed = process_thinkhazard(load_thinkhazard())   # latest all-country snapshot
 processed.hazards["FL"]                               # GeoDataFrame, rows in plot order
 processed.report                                      # repaired, split, exempt and dropped counts
 
-plot_hazards(processed, regions=["africa"], hazard_types=["FL"], out_dir="outputs/thinkhazard")
+plot_hazards(thinkhazard_layers(processed, ["FL"]), regions=["africa"])
 ```
 
 `process_thinkhazard` turns a snapshot into one plot-ready GeoDataFrame per hazard type: it repairs invalid geometry, splits divisions at the antimeridian (Antarctica exempt), joins levels to boundaries, and adds `level`, `area` and `draw_order`. Nothing is saved; it is recomputed on each call.
@@ -151,7 +154,19 @@ The Hazard Digest code is released under the [MIT licence](LICENSE). The licence
 
 ### IPCC AR6 climatic impact-driver projections
 
-`data/assets/` holds projected changes in climatic impact-drivers by region. They can be loaded from Python, but not plotted yet:
+`data/assets/` holds projected changes in climatic impact-drivers by region. Plot them with `--source ar6`, from the repository root; no download is needed:
+
+```bash
+hazard-digest hazards --source ar6    # river-flood, fire-weather, sea-ice, ...
+hazard-digest plot --source ar6 --hazard river-flood --region africa
+hazard-digest plot --source ar6       # every driver for the globe
+```
+
+**These maps are for local use only: do not share them.** They are adapted from CC BY-NC-ND 4.0 material. Maps are written to `outputs/ar6/<region>/<code>.png`, which git ignores.
+
+Each AR6 reference region gets one colour: orange for a projected increase and purple for a decrease (darker for high confidence), pale neutral for low confidence in the direction, hatched white where not broadly relevant. `ar6` also covers the 12 ocean regions, such as `ar6:SOO`. On maps of ocean-only drivers the land is grey, "Not assessed". North Africa, Pacific and the three "Arctic ..." regions of the table have no outline and are not drawn. The maps have no coastlines.
+
+The data can also be loaded from Python:
 
 ```python
 from hazard_digest.sources.ar6_cid import load_ar6_cid
