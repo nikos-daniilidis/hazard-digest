@@ -44,7 +44,27 @@ A map or merged table built from the IPCC file is likely adapted material, which
 
 ### E2. Loader
 
-- [ ] Read and validate the three files, with tests
+- [x] Read and validate the three files, with tests
+
+Module `hazard_digest/sources/ar6_cid.py`, tests in `tests/test_ar6_cid.py`.
+
+`load_ar6_cid(data_dir="data/assets")` returns a frozen dataclass of three DataFrames: `table`, `region_codes` and `taxonomy`.
+
+- The loader does not merge the files, which keeps the IPCC content separate from ours. Users of the data join what they need.
+- Each frame keeps its file's columns, row order and text. All values are strings, and empty cells are `""`, not `NaN`. Cells listing several hazards (`Heat wave; Heat stress`) are not split.
+- The default path is relative to the working directory, like `hazard_digest.toml`, because the data is not part of the package.
+
+A missing file raises `FileNotFoundError`. Each of these raises `ValueError`, naming the file and the offending values:
+
+- columns differ from those under "Files";
+- an unknown `Category`;
+- an empty cell, other than `CID type`, `ar6_code`, `eu_taxonomy_hazard` and `eu_hazard_group`;
+- a repeated `(Region, Climatic impact-driver)`, `region`, `climatic_impact_driver` or non-empty `ar6_code`;
+- a region or driver name in one file that is missing from the file it matches;
+- a region whose `CID type` is only partly empty, or that lacks a driver of its kind (land or ocean, told apart by the empty `CID type`);
+- an `ar6_code` that is not in `ar6_regions.toml`.
+
+Row counts are checked by a test on the committed files, not by the loader.
 
 ### E3. Maps
 

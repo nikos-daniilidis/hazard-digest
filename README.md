@@ -151,7 +151,14 @@ The Hazard Digest code is released under the [MIT licence](LICENSE). The licence
 
 ### IPCC AR6 climatic impact-driver projections
 
-`data/assets/` holds projected changes in climatic impact-drivers by region. The tool does not load or plot them yet.
+`data/assets/` holds projected changes in climatic impact-drivers by region. They can be loaded from Python, but not plotted yet:
+
+```python
+from hazard_digest.sources.ar6_cid import load_ar6_cid
+
+data = load_ar6_cid()   # reads data/assets/, so run from the repository root
+data.table              # also: data.region_codes, data.taxonomy
+```
 
 | File | Content | Licence |
 |---|---|---|
