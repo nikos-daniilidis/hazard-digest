@@ -99,6 +99,7 @@ Display names come from `ar6_regions.toml`, not from the GeoJSON `Name` field. T
 2. **Extent.** Densify the `view` boundary (one vertex per 0.5 degree), project it, take its bounds, and pad each side by 5% (globe: 2%). The axes get this extent and `aspect="equal"`. Figure size follows the extent's aspect ratio: 10 in wide for regions, 12 in wide for the globe, 150 dpi by default.
 3. **Longitude window.** The window is the 360 degrees that end at the projection's seam: `(lon_0 - 180, lon_0 + 180)`, with `lon_0` the central meridian of the CRS (0 when the CRS does not say). It is `None` for the default globe. An earlier draft widened the view bounds by 10%; that cut divisions at meridians still inside the rectangular map extent (a lat/lon box projects to a shape narrower than its bounding rectangle), leaving visible straight or curved cut edges on `europe` and `asia`.
 4. **Select and clip for drawing.** For each division, shift its longitudes by -360, 0 and +360; keep the copies that intersect the window; intersect each with the window box. The box is taken 1e-6 degrees inside the window, because a vertex exactly on the seam can be projected to either side of the map. This is for drawing only; it is applied to a copy and never saved. It matters because a division that straddles the seam (e.g. Greenland or Iceland for an `oceania` map centred on 150 degrees east) would otherwise be drawn as a smear across the map. All divisions are kept, so nothing visible is lost; for `oceania` a division at -175 is drawn at 185. For the default globe the seam is at ±180 degrees, where stage C already split divisions, so the step is skipped.
+5. **Antipode.** A Lambert azimuthal projection smears the antipode of its centre into a circle around the world, so a polygon covering it is turned inside out and fills the map. For these views, a box of 5 degrees either side of the antipode is left out of the clip area of step 4 (a band across the window when it reaches a pole). See [the bug report](../bugs/antipode-division-covers-map.md).
 
 The projected `view` is the only thing that sets the extent; the data does not.
 
@@ -108,11 +109,12 @@ For `plot_hazard(frame, hazard_type, region, snapshot_id, …)`:
 
 1. Select and clip (above), reproject the frame to the view CRS, keep the row order (`draw_order`).
 2. Colours: `level` maps to the palette; missing `level` maps to the `no data` grey. One colour list, one call to `GeoSeries.plot(color=colours, edgecolor=…, linewidth=…)`. Edge lines are thin and a slightly darker shade of the face, so small divisions stay visible but borders do not dominate; the globe uses a thinner line than a region. Details are tuned by eye.
-3. AR6 regions: draw `outline` on top (projected, black, 1.2 pt, no fill).
-4. Legend: five patches in the order of the levels in `thinkhazard_hazards.toml` (`Very low`, `Low`, `Medium`, `High`, then `No data`), titled `Hazard level`. Placed in an empty corner or below the map, so it never covers data.
-5. Title: `<hazard name> hazard level: <region name>`, e.g. `River flood hazard level: Sahara (SAH)`. Hazard names come from `thinkhazard_hazards.toml`. Starting values, to be checked against the ThinkHazard! site: `FL` River flood, `UF` Urban flood, `CF` Coastal flood, `EQ` Earthquake, `LS` Landslide, `TS` Tsunami, `VA` Volcano, `CY` Cyclone, `DG` Water scarcity, `EH` Extreme heat, `WF` Wildfire.
-6. Annotation (small text under the map): `Source: ThinkHazard! (GFDRR), ADM1 hazard levels · snapshot <snapshot_id>`; for AR6 regions, a second line with the `Region.attribution` text. No axes, ticks or frame.
-7. Save as PNG, `bbox_inches="tight"`, white background; close the figure after saving so a long run does not hold figures in memory.
+3. Sea: a pale blue fill under the divisions, covering the map (the globe: the outline of the world).
+4. AR6 regions: draw `outline` on top (projected, black, 1.2 pt, no fill).
+5. Legend: five patches in the order of the levels in `thinkhazard_hazards.toml` (`Very low`, `Low`, `Medium`, `High`, then `No data`), titled `Hazard level`. Placed in an empty corner or below the map, so it never covers data.
+6. Title: `<hazard name> hazard level: <region name>`, e.g. `River flood hazard level: Sahara (SAH)`. Hazard names come from `thinkhazard_hazards.toml`. Starting values, to be checked against the ThinkHazard! site: `FL` River flood, `UF` Urban flood, `CF` Coastal flood, `EQ` Earthquake, `LS` Landslide, `TS` Tsunami, `VA` Volcano, `CY` Cyclone, `DG` Water scarcity, `EH` Extreme heat, `WF` Wildfire.
+7. Annotation (small text under the map): `Source: ThinkHazard! (GFDRR), ADM1 hazard levels · snapshot <snapshot_id>`; for AR6 regions, a second line with the `Region.attribution` text. No axes, ticks or frame.
+8. Save as PNG, `bbox_inches="tight"`, white background; close the figure after saving so a long run does not hold figures in memory.
 
 ## Types and functions
 

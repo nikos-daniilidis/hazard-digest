@@ -2,7 +2,8 @@
 
 A region selects a *view*, not data: all divisions are drawn and the map extent
 is fitted to the region. `fit_view` turns a region into a projection, a
-projected extent and a longitude window used to clip divisions for drawing.
+projected extent and a longitude window; `drawable_area` turns these into the
+part of the world that divisions are clipped to for drawing.
 """
 
 import difflib
@@ -32,6 +33,7 @@ POLAR_LATITUDE = 60.0
 MAX_CENTRED_SPAN = 180.0
 DENSIFY_DEGREES = 0.5
 SEAM_EPSILON = 1e-6  # degrees, about 10 cm
+ANTIPODE_HALF_SIZE = 5.0  # degrees
 PAD_FRACTION = 0.05
 GLOBE_PAD_FRACTION = 0.02
 
@@ -236,3 +238,51 @@ def window_box(window: tuple[float, float]) -> Polygon:
     can be projected to either side of the map.
     """
     return box(window[0] + SEAM_EPSILON, -90.0, window[1] - SEAM_EPSILON, 90.0)
+
+
+def _antipode_latitude(crs: CRS) -> float | None:
+    """Latitude of the antipode of a Lambert azimuthal equal-area centre, else None."""
+    operation = crs.coordinate_operation
+    if operation is None or not operation.method_name.startswith("Lambert Azimuthal Equal Area"):
+        return None
+    for parameter in operation.params:
+        if parameter.name == "Latitude of natural origin":
+            return -float(parameter.value)
+    return None
+
+
+def drawable_area(view: View) -> BaseGeometry:
+    """The part of the world, in longitude and latitude, that can be drawn in a view.
+
+    This is the longitude window. For a Lambert azimuthal equal-area view it
+    also leaves out a box around the antipode of the centre: a polygon covering
+    that point is turned inside out by the projection and fills the whole map.
+    The antipode is on the seam meridian, so the box has a half at each end of
+    the window; near a pole it is a band across the window.
+
+    Args:
+        view: A view with a longitude window.
+
+    Returns:
+        The area to clip divisions to.
+
+    Raises:
+        ValueError: The view has no window.
+    """
+    if view.window is None:
+        raise ValueError("A view without a window has no drawable area")
+    window = window_box(view.window)
+    latitude = _antipode_latitude(view.crs)
+    if latitude is None:
+        return window
+    west, east = view.window
+    south = max(latitude - ANTIPODE_HALF_SIZE, -90.0)
+    north = min(latitude + ANTIPODE_HALF_SIZE, 90.0)
+    if south == -90.0 or north == 90.0:
+        hole: BaseGeometry = box(west, south, east, north)
+    else:
+        hole = shapely.union_all(
+            [box(x - ANTIPODE_HALF_SIZE, south, x + ANTIPODE_HALF_SIZE, north) for x in view.window]
+        )
+    # Densified so that the cut edges stay curved once projected.
+    return shapely.segmentize(window.difference(hole), DENSIFY_DEGREES)

@@ -8,12 +8,14 @@ import matplotlib.pyplot
 import numpy
 import pandas
 import pytest
+import shapely
 from matplotlib.colors import to_hex, to_rgba
 from shapely.geometry import Polygon, box
 
 from hazard_digest.plotting import (
     LEVEL_COLOURS,
     NO_DATA_COLOUR,
+    SEA_COLOUR,
     level_colours,
     output_path,
     plot_hazard,
@@ -87,6 +89,32 @@ def test_division_on_the_seam_is_clipped_not_smeared() -> None:
     spans = [g.bounds[2] - g.bounds[0] for g in selected.to_crs(view.crs).geometry]
     smeared = straddling.to_crs(view.crs).geometry.iloc[0].bounds
     assert max(spans) < 0.1 * (smeared[2] - smeared[0])
+
+
+@pytest.mark.parametrize(
+    ("region_id", "antipode_box"),
+    [
+        ("ar6:SEA", box(-66, -15, -46, 5)),  # centre 124E 4.75N
+        ("ar6:GIC", box(-180, -90, 180, -80)),  # polar: the antipode is the South Pole
+    ],
+)
+def test_division_over_the_antipode_does_not_cover_the_map(
+    region_id: str, antipode_box: Polygon
+) -> None:
+    view = fit_view(get_region(region_id))
+    selected = select_for_view(make_frame([shapely.segmentize(antipode_box, 1.0)], ["HIG"]), view).to_crs(view.crs)
+    assert len(selected) > 0  # the rest of the division is kept
+    xmin, ymin, xmax, ymax = view.extent
+    assert not selected.intersects(box(xmin, ymin, xmax, ymax)).any()
+
+
+@pytest.mark.parametrize("region_id", ["globe", "africa", "ar6:SEA"])
+def test_sea_is_drawn_under_the_divisions(frame: geopandas.GeoDataFrame, region_id: str) -> None:
+    region = get_region(region_id)
+    figure = plot_hazard(frame, "FL", region, SNAPSHOT, fit_view(region))
+    (sea,) = figure.axes[0].patches
+    assert to_hex(sea.get_facecolor()) == SEA_COLOUR
+    assert sea.get_zorder() < figure.axes[0].collections[0].get_zorder()
 
 
 def test_globe_selection_is_a_plain_copy(frame: geopandas.GeoDataFrame) -> None:
@@ -177,4 +205,6 @@ def test_real_snapshot_renders(tmp_path: Path, caplog: pytest.LogCaptureFixture)
     assert len(files) == 5
     for file in files:
         image = matplotlib.image.imread(file)[..., :3]
-        assert (image < 0.95).any(axis=-1).mean() > 0.05, file  # not blank
+        blank = (image > 0.95).all(axis=-1)
+        sea = numpy.isclose(image, to_rgba(SEA_COLOUR)[:3], atol=0.01).all(axis=-1)
+        assert (~blank & ~sea).mean() > 0.05, file  # land is drawn
