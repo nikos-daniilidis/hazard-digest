@@ -147,7 +147,21 @@ The vocabularies (hazard types and levels, AR6 regions, continent view boxes) ar
 | Hazard levels and ADM1 boundaries | [ThinkHazard!](https://www.thinkhazard.org) by GFDRR | Check the ThinkHazard! site for its terms of use and for what the levels mean. Maps carry a "Source: ThinkHazard! (GFDRR)" note |
 | AR6 region outlines | IPCC AR6 WGI reference regions | CC BY 4.0. Iturbide, M., et al. (2022), *Implementation of FAIR principles in the IPCC: the WGI AR6 Atlas repository*, Scientific Data 9, 629. Source and checksum are in `src/hazard_digest/reference/NOTICE.md` |
 
-The Hazard Digest code is released under the [MIT licence](LICENSE).
+The Hazard Digest code is released under the [MIT licence](LICENSE). The licence does not cover the data: the files in `data/assets/` and `src/hazard_digest/reference/` that come from others, or that are listed below, keep their own terms.
+
+### IPCC AR6 climatic impact-driver projections
+
+`data/assets/` holds projected changes in climatic impact-drivers by region. The tool does not load or plot them yet.
+
+| File | Content | Licence |
+|---|---|---|
+| `ipcc_ar6_ts5_table.csv` | IPCC AR6 WGI Technical Summary, Table TS.5 | CC BY-NC-ND 4.0 (© IPCC): **non-commercial use only, no sharing of modified versions** |
+| `ar6_region_codes.csv` | Region names matched to AR6 acronyms | CC BY 4.0 |
+| `cid_eu_taxonomy.csv` | Impact-drivers matched to EU Taxonomy hazards (unreviewed) | CC BY 4.0 |
+
+> **Disclaimer.** The IPCC file is an unofficial transcription of Table TS.5 and is not endorsed by the IPCC. It gives a combined assessment for the mid-21st century under RCP4.5, SSP2-4.5, SRES A1B or higher scenarios (about 2.0°C to 2.4°C of global warming), not a result for any single scenario. Observed-trend and attribution markers and region-specific footnotes are not included. Consult the original before relying on any cell.
+
+Citations and details are in [data/assets/NOTICE.md](data/assets/NOTICE.md).
 
 ## Development
 
@@ -157,4 +171,4 @@ python -m pytest tests/ -v      # offline; tests that call external services are
 mypy
 ```
 
-The design is documented in [docs/specifications](docs/specifications): start with the [MVP plan](docs/specifications/hazard-digest-mvp-plan.md), which links to one document per stage (download, storage, processing, visualization) and to the [usability changes](docs/specifications/mvp-usability-features.md).
+The design is documented in [docs/specifications](docs/specifications): start with the [MVP plan](docs/specifications/hazard-digest-mvp-plan.md), which links to one document per stage (download, storage, processing, visualization) and to the [usability changes](docs/specifications/mvp-usability-features.md). Work on the IPCC AR6 data is in [stage E](docs/specifications/stage-e-ar6-cid-data.md).

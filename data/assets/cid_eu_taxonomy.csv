@@ -1,0 +1,36 @@
+climatic_impact_driver,eu_taxonomy_hazard,eu_hazard_group
+Mean air temperature,Changing temperature (air),Chronic – temperature
+Extreme heat,Heat wave; Heat stress,Acute / chronic – temperature
+Cold spell,Cold wave / frost,Acute – temperature
+Frost,Cold wave / frost,Acute – temperature
+Mean precipitation,"Changing precipitation patterns and types (rain, hail, snow/ice)",Chronic – water
+River flood,Flood (fluvial),Acute – water
+Heavy precipitation and pluvial flood,"Heavy precipitation (rain, hail, snow/ice); Flood (pluvial)",Acute – water
+Landslide,Landslide,Acute – solid mass
+Aridity,Water stress,Chronic – water
+Hydrological drought,Drought; Water stress,Acute / chronic – water
+Agricultural and ecological drought,Drought,Acute – water
+Fire weather,Wildfire,Acute – temperature
+Mean wind speed,Changing wind patterns,Chronic – wind
+Severe wind storm,"Storm (incl. blizzards, dust and sandstorms); Tornado",Acute – wind
+Tropical cyclone,"Cyclone, hurricane, typhoon",Acute – wind
+Sand and dust storm,"Storm (incl. blizzards, dust and sandstorms)",Acute – wind
+"Snow, glacier and ice sheet",Changing precipitation patterns and types (snow/ice); Glacial lake outburst,Chronic / acute – water
+Permafrost,Permafrost thawing; Solifluction,Chronic – temperature / solid mass
+"Lake, river and sea ice","Changing temperature (freshwater, marine water)",Chronic – temperature
+Heavy snowfall and ice storm,Heavy precipitation (snow/ice); Storm (incl. blizzards),Acute – water / wind
+Hail,Heavy precipitation (hail),Acute – water
+Snow avalanche,Avalanche,Acute – solid mass
+Relative sea level,Sea level rise; Saline intrusion,Chronic – water
+Coastal flood,Flood (coastal),Acute – water
+Coastal erosion,Coastal erosion,Chronic – solid mass
+Marine heatwave,Changing temperature (marine water),Chronic – temperature
+Ocean and lake acidity,Ocean acidification,Chronic – water
+Air pollution weather,,
+Atmospheric CO2 at surface,,
+Radiation at surface,,
+Mean ocean temperature,Changing temperature (marine water),Chronic – temperature
+Ocean acidity,Ocean acidification,Chronic – water
+Ocean salinity,Saline intrusion,Chronic – water
+Dissolved oxygen,,
+Sea ice,,

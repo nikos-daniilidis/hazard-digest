@@ -1,0 +1,1603 @@
+Region,Continent / group,CID type,Climatic impact-driver,Category
+North Africa,Africa,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+North Africa,Africa,Heat and Cold,Extreme heat,High confidence of increase (or more)
+North Africa,Africa,Heat and Cold,Cold spell,High confidence of decrease
+North Africa,Africa,Heat and Cold,Frost,High confidence of decrease
+North Africa,Africa,Wet and Dry,Mean precipitation,High confidence of decrease
+North Africa,Africa,Wet and Dry,River flood,Low confidence in direction of change
+North Africa,Africa,Wet and Dry,Heavy precipitation and pluvial flood,Low confidence in direction of change
+North Africa,Africa,Wet and Dry,Landslide,Low confidence in direction of change
+North Africa,Africa,Wet and Dry,Aridity,High confidence of increase (or more)
+North Africa,Africa,Wet and Dry,Hydrological drought,High confidence of increase (or more)
+North Africa,Africa,Wet and Dry,Agricultural and ecological drought,High confidence of increase (or more)
+North Africa,Africa,Wet and Dry,Fire weather,High confidence of increase (or more)
+North Africa,Africa,Wind,Mean wind speed,High confidence of decrease
+North Africa,Africa,Wind,Severe wind storm,Medium confidence of increase (or more)
+North Africa,Africa,Wind,Tropical cyclone,Not broadly relevant
+North Africa,Africa,Wind,Sand and dust storm,Low confidence in direction of change
+North Africa,Africa,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+North Africa,Africa,Snow and Ice,Permafrost,Not broadly relevant
+North Africa,Africa,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+North Africa,Africa,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+North Africa,Africa,Snow and Ice,Hail,Low confidence in direction of change
+North Africa,Africa,Snow and Ice,Snow avalanche,Not broadly relevant
+North Africa,Africa,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+North Africa,Africa,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+North Africa,Africa,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+North Africa,Africa,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+North Africa,Africa,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+North Africa,Africa,Other,Air pollution weather,Low confidence in direction of change
+North Africa,Africa,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+North Africa,Africa,Other,Radiation at surface,Medium confidence of increase (or more)
+Sahara,Africa,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Sahara,Africa,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Sahara,Africa,Heat and Cold,Cold spell,High confidence of decrease
+Sahara,Africa,Heat and Cold,Frost,High confidence of decrease
+Sahara,Africa,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Sahara,Africa,Wet and Dry,River flood,Low confidence in direction of change
+Sahara,Africa,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Sahara,Africa,Wet and Dry,Landslide,Low confidence in direction of change
+Sahara,Africa,Wet and Dry,Aridity,Low confidence in direction of change
+Sahara,Africa,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Sahara,Africa,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Sahara,Africa,Wet and Dry,Fire weather,Low confidence in direction of change
+Sahara,Africa,Wind,Mean wind speed,Low confidence in direction of change
+Sahara,Africa,Wind,Severe wind storm,Low confidence in direction of change
+Sahara,Africa,Wind,Tropical cyclone,Not broadly relevant
+Sahara,Africa,Wind,Sand and dust storm,Low confidence in direction of change
+Sahara,Africa,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Sahara,Africa,Snow and Ice,Permafrost,Not broadly relevant
+Sahara,Africa,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Sahara,Africa,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Sahara,Africa,Snow and Ice,Hail,Low confidence in direction of change
+Sahara,Africa,Snow and Ice,Snow avalanche,Not broadly relevant
+Sahara,Africa,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Sahara,Africa,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Sahara,Africa,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Sahara,Africa,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Sahara,Africa,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Sahara,Africa,Other,Air pollution weather,Low confidence in direction of change
+Sahara,Africa,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Sahara,Africa,Other,Radiation at surface,Medium confidence of decrease
+Western Africa,Africa,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Western Africa,Africa,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Western Africa,Africa,Heat and Cold,Cold spell,High confidence of decrease
+Western Africa,Africa,Heat and Cold,Frost,High confidence of decrease
+Western Africa,Africa,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Western Africa,Africa,Wet and Dry,River flood,Low confidence in direction of change
+Western Africa,Africa,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Western Africa,Africa,Wet and Dry,Landslide,Low confidence in direction of change
+Western Africa,Africa,Wet and Dry,Aridity,Low confidence in direction of change
+Western Africa,Africa,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Western Africa,Africa,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Western Africa,Africa,Wet and Dry,Fire weather,Low confidence in direction of change
+Western Africa,Africa,Wind,Mean wind speed,Medium confidence of increase (or more)
+Western Africa,Africa,Wind,Severe wind storm,Low confidence in direction of change
+Western Africa,Africa,Wind,Tropical cyclone,Not broadly relevant
+Western Africa,Africa,Wind,Sand and dust storm,Low confidence in direction of change
+Western Africa,Africa,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Western Africa,Africa,Snow and Ice,Permafrost,Not broadly relevant
+Western Africa,Africa,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Western Africa,Africa,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Western Africa,Africa,Snow and Ice,Hail,Low confidence in direction of change
+Western Africa,Africa,Snow and Ice,Snow avalanche,Not broadly relevant
+Western Africa,Africa,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Western Africa,Africa,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Western Africa,Africa,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Western Africa,Africa,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Western Africa,Africa,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Western Africa,Africa,Other,Air pollution weather,Low confidence in direction of change
+Western Africa,Africa,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Western Africa,Africa,Other,Radiation at surface,Medium confidence of decrease
+Central Africa,Africa,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Central Africa,Africa,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Central Africa,Africa,Heat and Cold,Cold spell,High confidence of decrease
+Central Africa,Africa,Heat and Cold,Frost,High confidence of decrease
+Central Africa,Africa,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Central Africa,Africa,Wet and Dry,River flood,Medium confidence of increase (or more)
+Central Africa,Africa,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Central Africa,Africa,Wet and Dry,Landslide,Low confidence in direction of change
+Central Africa,Africa,Wet and Dry,Aridity,Low confidence in direction of change
+Central Africa,Africa,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Central Africa,Africa,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Central Africa,Africa,Wet and Dry,Fire weather,Low confidence in direction of change
+Central Africa,Africa,Wind,Mean wind speed,Low confidence in direction of change
+Central Africa,Africa,Wind,Severe wind storm,Low confidence in direction of change
+Central Africa,Africa,Wind,Tropical cyclone,Not broadly relevant
+Central Africa,Africa,Wind,Sand and dust storm,Low confidence in direction of change
+Central Africa,Africa,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Central Africa,Africa,Snow and Ice,Permafrost,Not broadly relevant
+Central Africa,Africa,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Central Africa,Africa,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Central Africa,Africa,Snow and Ice,Hail,Low confidence in direction of change
+Central Africa,Africa,Snow and Ice,Snow avalanche,Not broadly relevant
+Central Africa,Africa,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Central Africa,Africa,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Central Africa,Africa,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Central Africa,Africa,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Central Africa,Africa,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Central Africa,Africa,Other,Air pollution weather,Low confidence in direction of change
+Central Africa,Africa,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Central Africa,Africa,Other,Radiation at surface,Low confidence in direction of change
+North Eastern Africa,Africa,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+North Eastern Africa,Africa,Heat and Cold,Extreme heat,High confidence of increase (or more)
+North Eastern Africa,Africa,Heat and Cold,Cold spell,High confidence of decrease
+North Eastern Africa,Africa,Heat and Cold,Frost,High confidence of decrease
+North Eastern Africa,Africa,Wet and Dry,Mean precipitation,Low confidence in direction of change
+North Eastern Africa,Africa,Wet and Dry,River flood,Low confidence in direction of change
+North Eastern Africa,Africa,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+North Eastern Africa,Africa,Wet and Dry,Landslide,Low confidence in direction of change
+North Eastern Africa,Africa,Wet and Dry,Aridity,Low confidence in direction of change
+North Eastern Africa,Africa,Wet and Dry,Hydrological drought,Low confidence in direction of change
+North Eastern Africa,Africa,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+North Eastern Africa,Africa,Wet and Dry,Fire weather,Low confidence in direction of change
+North Eastern Africa,Africa,Wind,Mean wind speed,Low confidence in direction of change
+North Eastern Africa,Africa,Wind,Severe wind storm,Low confidence in direction of change
+North Eastern Africa,Africa,Wind,Tropical cyclone,Not broadly relevant
+North Eastern Africa,Africa,Wind,Sand and dust storm,Low confidence in direction of change
+North Eastern Africa,Africa,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+North Eastern Africa,Africa,Snow and Ice,Permafrost,Not broadly relevant
+North Eastern Africa,Africa,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+North Eastern Africa,Africa,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+North Eastern Africa,Africa,Snow and Ice,Hail,Low confidence in direction of change
+North Eastern Africa,Africa,Snow and Ice,Snow avalanche,Not broadly relevant
+North Eastern Africa,Africa,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+North Eastern Africa,Africa,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+North Eastern Africa,Africa,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+North Eastern Africa,Africa,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+North Eastern Africa,Africa,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+North Eastern Africa,Africa,Other,Air pollution weather,Low confidence in direction of change
+North Eastern Africa,Africa,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+North Eastern Africa,Africa,Other,Radiation at surface,Medium confidence of decrease
+South Eastern Africa,Africa,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+South Eastern Africa,Africa,Heat and Cold,Extreme heat,High confidence of increase (or more)
+South Eastern Africa,Africa,Heat and Cold,Cold spell,High confidence of decrease
+South Eastern Africa,Africa,Heat and Cold,Frost,High confidence of decrease
+South Eastern Africa,Africa,Wet and Dry,Mean precipitation,Low confidence in direction of change
+South Eastern Africa,Africa,Wet and Dry,River flood,Low confidence in direction of change
+South Eastern Africa,Africa,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+South Eastern Africa,Africa,Wet and Dry,Landslide,Low confidence in direction of change
+South Eastern Africa,Africa,Wet and Dry,Aridity,Low confidence in direction of change
+South Eastern Africa,Africa,Wet and Dry,Hydrological drought,Low confidence in direction of change
+South Eastern Africa,Africa,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+South Eastern Africa,Africa,Wet and Dry,Fire weather,Low confidence in direction of change
+South Eastern Africa,Africa,Wind,Mean wind speed,Low confidence in direction of change
+South Eastern Africa,Africa,Wind,Severe wind storm,Low confidence in direction of change
+South Eastern Africa,Africa,Wind,Tropical cyclone,Medium confidence of increase (or more)
+South Eastern Africa,Africa,Wind,Sand and dust storm,Low confidence in direction of change
+South Eastern Africa,Africa,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+South Eastern Africa,Africa,Snow and Ice,Permafrost,Not broadly relevant
+South Eastern Africa,Africa,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+South Eastern Africa,Africa,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+South Eastern Africa,Africa,Snow and Ice,Hail,Low confidence in direction of change
+South Eastern Africa,Africa,Snow and Ice,Snow avalanche,Not broadly relevant
+South Eastern Africa,Africa,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+South Eastern Africa,Africa,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+South Eastern Africa,Africa,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+South Eastern Africa,Africa,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+South Eastern Africa,Africa,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+South Eastern Africa,Africa,Other,Air pollution weather,Low confidence in direction of change
+South Eastern Africa,Africa,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+South Eastern Africa,Africa,Other,Radiation at surface,Low confidence in direction of change
+West Southern Africa,Africa,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+West Southern Africa,Africa,Heat and Cold,Extreme heat,High confidence of increase (or more)
+West Southern Africa,Africa,Heat and Cold,Cold spell,High confidence of decrease
+West Southern Africa,Africa,Heat and Cold,Frost,High confidence of decrease
+West Southern Africa,Africa,Wet and Dry,Mean precipitation,High confidence of decrease
+West Southern Africa,Africa,Wet and Dry,River flood,Low confidence in direction of change
+West Southern Africa,Africa,Wet and Dry,Heavy precipitation and pluvial flood,Low confidence in direction of change
+West Southern Africa,Africa,Wet and Dry,Landslide,Low confidence in direction of change
+West Southern Africa,Africa,Wet and Dry,Aridity,High confidence of increase (or more)
+West Southern Africa,Africa,Wet and Dry,Hydrological drought,Medium confidence of increase (or more)
+West Southern Africa,Africa,Wet and Dry,Agricultural and ecological drought,High confidence of increase (or more)
+West Southern Africa,Africa,Wet and Dry,Fire weather,High confidence of increase (or more)
+West Southern Africa,Africa,Wind,Mean wind speed,Medium confidence of increase (or more)
+West Southern Africa,Africa,Wind,Severe wind storm,Low confidence in direction of change
+West Southern Africa,Africa,Wind,Tropical cyclone,Not broadly relevant
+West Southern Africa,Africa,Wind,Sand and dust storm,Low confidence in direction of change
+West Southern Africa,Africa,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+West Southern Africa,Africa,Snow and Ice,Permafrost,Not broadly relevant
+West Southern Africa,Africa,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+West Southern Africa,Africa,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+West Southern Africa,Africa,Snow and Ice,Hail,Low confidence in direction of change
+West Southern Africa,Africa,Snow and Ice,Snow avalanche,Not broadly relevant
+West Southern Africa,Africa,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+West Southern Africa,Africa,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+West Southern Africa,Africa,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+West Southern Africa,Africa,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+West Southern Africa,Africa,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+West Southern Africa,Africa,Other,Air pollution weather,Low confidence in direction of change
+West Southern Africa,Africa,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+West Southern Africa,Africa,Other,Radiation at surface,Medium confidence of increase (or more)
+East Southern Africa,Africa,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+East Southern Africa,Africa,Heat and Cold,Extreme heat,High confidence of increase (or more)
+East Southern Africa,Africa,Heat and Cold,Cold spell,High confidence of decrease
+East Southern Africa,Africa,Heat and Cold,Frost,High confidence of decrease
+East Southern Africa,Africa,Wet and Dry,Mean precipitation,Medium confidence of decrease
+East Southern Africa,Africa,Wet and Dry,River flood,Low confidence in direction of change
+East Southern Africa,Africa,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+East Southern Africa,Africa,Wet and Dry,Landslide,Low confidence in direction of change
+East Southern Africa,Africa,Wet and Dry,Aridity,High confidence of increase (or more)
+East Southern Africa,Africa,Wet and Dry,Hydrological drought,Medium confidence of increase (or more)
+East Southern Africa,Africa,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+East Southern Africa,Africa,Wet and Dry,Fire weather,High confidence of increase (or more)
+East Southern Africa,Africa,Wind,Mean wind speed,Medium confidence of increase (or more)
+East Southern Africa,Africa,Wind,Severe wind storm,Low confidence in direction of change
+East Southern Africa,Africa,Wind,Tropical cyclone,Medium confidence of increase (or more)
+East Southern Africa,Africa,Wind,Sand and dust storm,Low confidence in direction of change
+East Southern Africa,Africa,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+East Southern Africa,Africa,Snow and Ice,Permafrost,Not broadly relevant
+East Southern Africa,Africa,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+East Southern Africa,Africa,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+East Southern Africa,Africa,Snow and Ice,Hail,Low confidence in direction of change
+East Southern Africa,Africa,Snow and Ice,Snow avalanche,Not broadly relevant
+East Southern Africa,Africa,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+East Southern Africa,Africa,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+East Southern Africa,Africa,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+East Southern Africa,Africa,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+East Southern Africa,Africa,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+East Southern Africa,Africa,Other,Air pollution weather,Low confidence in direction of change
+East Southern Africa,Africa,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+East Southern Africa,Africa,Other,Radiation at surface,Medium confidence of increase (or more)
+Madagascar,Africa,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Madagascar,Africa,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Madagascar,Africa,Heat and Cold,Cold spell,High confidence of decrease
+Madagascar,Africa,Heat and Cold,Frost,High confidence of decrease
+Madagascar,Africa,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Madagascar,Africa,Wet and Dry,River flood,Low confidence in direction of change
+Madagascar,Africa,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Madagascar,Africa,Wet and Dry,Landslide,Low confidence in direction of change
+Madagascar,Africa,Wet and Dry,Aridity,Low confidence in direction of change
+Madagascar,Africa,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Madagascar,Africa,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+Madagascar,Africa,Wet and Dry,Fire weather,Low confidence in direction of change
+Madagascar,Africa,Wind,Mean wind speed,Low confidence in direction of change
+Madagascar,Africa,Wind,Severe wind storm,Low confidence in direction of change
+Madagascar,Africa,Wind,Tropical cyclone,Medium confidence of increase (or more)
+Madagascar,Africa,Wind,Sand and dust storm,Low confidence in direction of change
+Madagascar,Africa,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Madagascar,Africa,Snow and Ice,Permafrost,Not broadly relevant
+Madagascar,Africa,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Madagascar,Africa,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Madagascar,Africa,Snow and Ice,Hail,Low confidence in direction of change
+Madagascar,Africa,Snow and Ice,Snow avalanche,Not broadly relevant
+Madagascar,Africa,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Madagascar,Africa,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Madagascar,Africa,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Madagascar,Africa,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Madagascar,Africa,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Madagascar,Africa,Other,Air pollution weather,Low confidence in direction of change
+Madagascar,Africa,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Madagascar,Africa,Other,Radiation at surface,Low confidence in direction of change
+Arabian Peninsula,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Arabian Peninsula,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Arabian Peninsula,Asia,Heat and Cold,Cold spell,High confidence of decrease
+Arabian Peninsula,Asia,Heat and Cold,Frost,High confidence of decrease
+Arabian Peninsula,Asia,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Arabian Peninsula,Asia,Wet and Dry,River flood,Low confidence in direction of change
+Arabian Peninsula,Asia,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+Arabian Peninsula,Asia,Wet and Dry,Landslide,Low confidence in direction of change
+Arabian Peninsula,Asia,Wet and Dry,Aridity,Low confidence in direction of change
+Arabian Peninsula,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Arabian Peninsula,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Arabian Peninsula,Asia,Wet and Dry,Fire weather,Low confidence in direction of change
+Arabian Peninsula,Asia,Wind,Mean wind speed,Low confidence in direction of change
+Arabian Peninsula,Asia,Wind,Severe wind storm,Low confidence in direction of change
+Arabian Peninsula,Asia,Wind,Tropical cyclone,Low confidence in direction of change
+Arabian Peninsula,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+Arabian Peninsula,Asia,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Arabian Peninsula,Asia,Snow and Ice,Permafrost,Not broadly relevant
+Arabian Peninsula,Asia,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Arabian Peninsula,Asia,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Arabian Peninsula,Asia,Snow and Ice,Hail,Low confidence in direction of change
+Arabian Peninsula,Asia,Snow and Ice,Snow avalanche,Not broadly relevant
+Arabian Peninsula,Asia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Arabian Peninsula,Asia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Arabian Peninsula,Asia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Arabian Peninsula,Asia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Arabian Peninsula,Asia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Arabian Peninsula,Asia,Other,Air pollution weather,Low confidence in direction of change
+Arabian Peninsula,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Arabian Peninsula,Asia,Other,Radiation at surface,Low confidence in direction of change
+West Central Asia,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+West Central Asia,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+West Central Asia,Asia,Heat and Cold,Cold spell,High confidence of decrease
+West Central Asia,Asia,Heat and Cold,Frost,High confidence of decrease
+West Central Asia,Asia,Wet and Dry,Mean precipitation,Low confidence in direction of change
+West Central Asia,Asia,Wet and Dry,River flood,Low confidence in direction of change
+West Central Asia,Asia,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+West Central Asia,Asia,Wet and Dry,Landslide,Medium confidence of increase (or more)
+West Central Asia,Asia,Wet and Dry,Aridity,Medium confidence of increase (or more)
+West Central Asia,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+West Central Asia,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+West Central Asia,Asia,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+West Central Asia,Asia,Wind,Mean wind speed,Low confidence in direction of change
+West Central Asia,Asia,Wind,Severe wind storm,Low confidence in direction of change
+West Central Asia,Asia,Wind,Tropical cyclone,Not broadly relevant
+West Central Asia,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+West Central Asia,Asia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+West Central Asia,Asia,Snow and Ice,Permafrost,Not broadly relevant
+West Central Asia,Asia,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+West Central Asia,Asia,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+West Central Asia,Asia,Snow and Ice,Hail,Low confidence in direction of change
+West Central Asia,Asia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+West Central Asia,Asia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+West Central Asia,Asia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+West Central Asia,Asia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+West Central Asia,Asia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+West Central Asia,Asia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+West Central Asia,Asia,Other,Air pollution weather,Low confidence in direction of change
+West Central Asia,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+West Central Asia,Asia,Other,Radiation at surface,Low confidence in direction of change
+West Siberia,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+West Siberia,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+West Siberia,Asia,Heat and Cold,Cold spell,High confidence of decrease
+West Siberia,Asia,Heat and Cold,Frost,High confidence of decrease
+West Siberia,Asia,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+West Siberia,Asia,Wet and Dry,River flood,Low confidence in direction of change
+West Siberia,Asia,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+West Siberia,Asia,Wet and Dry,Landslide,Medium confidence of increase (or more)
+West Siberia,Asia,Wet and Dry,Aridity,Low confidence in direction of change
+West Siberia,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+West Siberia,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+West Siberia,Asia,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+West Siberia,Asia,Wind,Mean wind speed,Medium confidence of decrease
+West Siberia,Asia,Wind,Severe wind storm,Low confidence in direction of change
+West Siberia,Asia,Wind,Tropical cyclone,Not broadly relevant
+West Siberia,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+West Siberia,Asia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+West Siberia,Asia,Snow and Ice,Permafrost,High confidence of decrease
+West Siberia,Asia,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+West Siberia,Asia,Snow and Ice,Heavy snowfall and ice storm,Medium confidence of increase (or more)
+West Siberia,Asia,Snow and Ice,Hail,Low confidence in direction of change
+West Siberia,Asia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+West Siberia,Asia,Coastal and Oceanic,Relative sea level,Not broadly relevant
+West Siberia,Asia,Coastal and Oceanic,Coastal flood,Not broadly relevant
+West Siberia,Asia,Coastal and Oceanic,Coastal erosion,Not broadly relevant
+West Siberia,Asia,Coastal and Oceanic,Marine heatwave,Not broadly relevant
+West Siberia,Asia,Coastal and Oceanic,Ocean and lake acidity,Not broadly relevant
+West Siberia,Asia,Other,Air pollution weather,Low confidence in direction of change
+West Siberia,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+West Siberia,Asia,Other,Radiation at surface,Low confidence in direction of change
+East Siberia,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+East Siberia,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+East Siberia,Asia,Heat and Cold,Cold spell,High confidence of decrease
+East Siberia,Asia,Heat and Cold,Frost,High confidence of decrease
+East Siberia,Asia,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+East Siberia,Asia,Wet and Dry,River flood,Medium confidence of increase (or more)
+East Siberia,Asia,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+East Siberia,Asia,Wet and Dry,Landslide,Medium confidence of increase (or more)
+East Siberia,Asia,Wet and Dry,Aridity,Low confidence in direction of change
+East Siberia,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+East Siberia,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+East Siberia,Asia,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+East Siberia,Asia,Wind,Mean wind speed,Medium confidence of decrease
+East Siberia,Asia,Wind,Severe wind storm,Low confidence in direction of change
+East Siberia,Asia,Wind,Tropical cyclone,Not broadly relevant
+East Siberia,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+East Siberia,Asia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+East Siberia,Asia,Snow and Ice,Permafrost,High confidence of decrease
+East Siberia,Asia,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+East Siberia,Asia,Snow and Ice,Heavy snowfall and ice storm,Medium confidence of increase (or more)
+East Siberia,Asia,Snow and Ice,Hail,Low confidence in direction of change
+East Siberia,Asia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+East Siberia,Asia,Coastal and Oceanic,Relative sea level,Not broadly relevant
+East Siberia,Asia,Coastal and Oceanic,Coastal flood,Not broadly relevant
+East Siberia,Asia,Coastal and Oceanic,Coastal erosion,Not broadly relevant
+East Siberia,Asia,Coastal and Oceanic,Marine heatwave,Not broadly relevant
+East Siberia,Asia,Coastal and Oceanic,Ocean and lake acidity,Not broadly relevant
+East Siberia,Asia,Other,Air pollution weather,Low confidence in direction of change
+East Siberia,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+East Siberia,Asia,Other,Radiation at surface,Low confidence in direction of change
+Russian Far East,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Russian Far East,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Russian Far East,Asia,Heat and Cold,Cold spell,High confidence of decrease
+Russian Far East,Asia,Heat and Cold,Frost,High confidence of decrease
+Russian Far East,Asia,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+Russian Far East,Asia,Wet and Dry,River flood,Low confidence in direction of change
+Russian Far East,Asia,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Russian Far East,Asia,Wet and Dry,Landslide,Medium confidence of increase (or more)
+Russian Far East,Asia,Wet and Dry,Aridity,Low confidence in direction of change
+Russian Far East,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Russian Far East,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Russian Far East,Asia,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Russian Far East,Asia,Wind,Mean wind speed,Medium confidence of decrease
+Russian Far East,Asia,Wind,Severe wind storm,Low confidence in direction of change
+Russian Far East,Asia,Wind,Tropical cyclone,Not broadly relevant
+Russian Far East,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+Russian Far East,Asia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Russian Far East,Asia,Snow and Ice,Permafrost,High confidence of decrease
+Russian Far East,Asia,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Russian Far East,Asia,Snow and Ice,Heavy snowfall and ice storm,Medium confidence of increase (or more)
+Russian Far East,Asia,Snow and Ice,Hail,Low confidence in direction of change
+Russian Far East,Asia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Russian Far East,Asia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Russian Far East,Asia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Russian Far East,Asia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Russian Far East,Asia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Russian Far East,Asia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Russian Far East,Asia,Other,Air pollution weather,Low confidence in direction of change
+Russian Far East,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Russian Far East,Asia,Other,Radiation at surface,Low confidence in direction of change
+East Asia,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+East Asia,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+East Asia,Asia,Heat and Cold,Cold spell,High confidence of decrease
+East Asia,Asia,Heat and Cold,Frost,High confidence of decrease
+East Asia,Asia,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+East Asia,Asia,Wet and Dry,River flood,Medium confidence of increase (or more)
+East Asia,Asia,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+East Asia,Asia,Wet and Dry,Landslide,Medium confidence of increase (or more)
+East Asia,Asia,Wet and Dry,Aridity,Medium confidence of increase (or more)
+East Asia,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+East Asia,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+East Asia,Asia,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+East Asia,Asia,Wind,Mean wind speed,Medium confidence of decrease
+East Asia,Asia,Wind,Severe wind storm,Low confidence in direction of change
+East Asia,Asia,Wind,Tropical cyclone,Medium confidence of increase (or more)
+East Asia,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+East Asia,Asia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+East Asia,Asia,Snow and Ice,Permafrost,Not broadly relevant
+East Asia,Asia,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+East Asia,Asia,Snow and Ice,Heavy snowfall and ice storm,Medium confidence of increase (or more)
+East Asia,Asia,Snow and Ice,Hail,Low confidence in direction of change
+East Asia,Asia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+East Asia,Asia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+East Asia,Asia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+East Asia,Asia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+East Asia,Asia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+East Asia,Asia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+East Asia,Asia,Other,Air pollution weather,Low confidence in direction of change
+East Asia,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+East Asia,Asia,Other,Radiation at surface,Medium confidence of increase (or more)
+East Central Asia,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+East Central Asia,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+East Central Asia,Asia,Heat and Cold,Cold spell,High confidence of decrease
+East Central Asia,Asia,Heat and Cold,Frost,High confidence of decrease
+East Central Asia,Asia,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+East Central Asia,Asia,Wet and Dry,River flood,Medium confidence of increase (or more)
+East Central Asia,Asia,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+East Central Asia,Asia,Wet and Dry,Landslide,Low confidence in direction of change
+East Central Asia,Asia,Wet and Dry,Aridity,Low confidence in direction of change
+East Central Asia,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+East Central Asia,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+East Central Asia,Asia,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+East Central Asia,Asia,Wind,Mean wind speed,Medium confidence of decrease
+East Central Asia,Asia,Wind,Severe wind storm,Low confidence in direction of change
+East Central Asia,Asia,Wind,Tropical cyclone,Not broadly relevant
+East Central Asia,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+East Central Asia,Asia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+East Central Asia,Asia,Snow and Ice,Permafrost,High confidence of decrease
+East Central Asia,Asia,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+East Central Asia,Asia,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+East Central Asia,Asia,Snow and Ice,Hail,Low confidence in direction of change
+East Central Asia,Asia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+East Central Asia,Asia,Coastal and Oceanic,Relative sea level,Not broadly relevant
+East Central Asia,Asia,Coastal and Oceanic,Coastal flood,Not broadly relevant
+East Central Asia,Asia,Coastal and Oceanic,Coastal erosion,Not broadly relevant
+East Central Asia,Asia,Coastal and Oceanic,Marine heatwave,Not broadly relevant
+East Central Asia,Asia,Coastal and Oceanic,Ocean and lake acidity,Not broadly relevant
+East Central Asia,Asia,Other,Air pollution weather,Low confidence in direction of change
+East Central Asia,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+East Central Asia,Asia,Other,Radiation at surface,Low confidence in direction of change
+Tibetan Plateau,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Tibetan Plateau,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Tibetan Plateau,Asia,Heat and Cold,Cold spell,High confidence of decrease
+Tibetan Plateau,Asia,Heat and Cold,Frost,High confidence of decrease
+Tibetan Plateau,Asia,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+Tibetan Plateau,Asia,Wet and Dry,River flood,Medium confidence of increase (or more)
+Tibetan Plateau,Asia,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Tibetan Plateau,Asia,Wet and Dry,Landslide,Medium confidence of increase (or more)
+Tibetan Plateau,Asia,Wet and Dry,Aridity,Low confidence in direction of change
+Tibetan Plateau,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Tibetan Plateau,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Tibetan Plateau,Asia,Wet and Dry,Fire weather,Low confidence in direction of change
+Tibetan Plateau,Asia,Wind,Mean wind speed,Medium confidence of decrease
+Tibetan Plateau,Asia,Wind,Severe wind storm,Low confidence in direction of change
+Tibetan Plateau,Asia,Wind,Tropical cyclone,Not broadly relevant
+Tibetan Plateau,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+Tibetan Plateau,Asia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Tibetan Plateau,Asia,Snow and Ice,Permafrost,High confidence of decrease
+Tibetan Plateau,Asia,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Tibetan Plateau,Asia,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Tibetan Plateau,Asia,Snow and Ice,Hail,Low confidence in direction of change
+Tibetan Plateau,Asia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Tibetan Plateau,Asia,Coastal and Oceanic,Relative sea level,Not broadly relevant
+Tibetan Plateau,Asia,Coastal and Oceanic,Coastal flood,Not broadly relevant
+Tibetan Plateau,Asia,Coastal and Oceanic,Coastal erosion,Not broadly relevant
+Tibetan Plateau,Asia,Coastal and Oceanic,Marine heatwave,Not broadly relevant
+Tibetan Plateau,Asia,Coastal and Oceanic,Ocean and lake acidity,Not broadly relevant
+Tibetan Plateau,Asia,Other,Air pollution weather,Low confidence in direction of change
+Tibetan Plateau,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Tibetan Plateau,Asia,Other,Radiation at surface,Low confidence in direction of change
+South Asia,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+South Asia,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+South Asia,Asia,Heat and Cold,Cold spell,High confidence of decrease
+South Asia,Asia,Heat and Cold,Frost,High confidence of decrease
+South Asia,Asia,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+South Asia,Asia,Wet and Dry,River flood,Medium confidence of increase (or more)
+South Asia,Asia,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+South Asia,Asia,Wet and Dry,Landslide,Medium confidence of increase (or more)
+South Asia,Asia,Wet and Dry,Aridity,Low confidence in direction of change
+South Asia,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+South Asia,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+South Asia,Asia,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+South Asia,Asia,Wind,Mean wind speed,Low confidence in direction of change
+South Asia,Asia,Wind,Severe wind storm,Low confidence in direction of change
+South Asia,Asia,Wind,Tropical cyclone,Low confidence in direction of change
+South Asia,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+South Asia,Asia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+South Asia,Asia,Snow and Ice,Permafrost,High confidence of decrease
+South Asia,Asia,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+South Asia,Asia,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+South Asia,Asia,Snow and Ice,Hail,Low confidence in direction of change
+South Asia,Asia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+South Asia,Asia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+South Asia,Asia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+South Asia,Asia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+South Asia,Asia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+South Asia,Asia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+South Asia,Asia,Other,Air pollution weather,Low confidence in direction of change
+South Asia,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+South Asia,Asia,Other,Radiation at surface,Medium confidence of decrease
+South East Asia,Asia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+South East Asia,Asia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+South East Asia,Asia,Heat and Cold,Cold spell,High confidence of decrease
+South East Asia,Asia,Heat and Cold,Frost,Not broadly relevant
+South East Asia,Asia,Wet and Dry,Mean precipitation,Medium confidence of increase (or more)
+South East Asia,Asia,Wet and Dry,River flood,Medium confidence of increase (or more)
+South East Asia,Asia,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+South East Asia,Asia,Wet and Dry,Landslide,Medium confidence of increase (or more)
+South East Asia,Asia,Wet and Dry,Aridity,Low confidence in direction of change
+South East Asia,Asia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+South East Asia,Asia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+South East Asia,Asia,Wet and Dry,Fire weather,Low confidence in direction of change
+South East Asia,Asia,Wind,Mean wind speed,Low confidence in direction of change
+South East Asia,Asia,Wind,Severe wind storm,Low confidence in direction of change
+South East Asia,Asia,Wind,Tropical cyclone,Medium confidence of increase (or more)
+South East Asia,Asia,Wind,Sand and dust storm,Low confidence in direction of change
+South East Asia,Asia,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+South East Asia,Asia,Snow and Ice,Permafrost,Not broadly relevant
+South East Asia,Asia,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+South East Asia,Asia,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+South East Asia,Asia,Snow and Ice,Hail,Low confidence in direction of change
+South East Asia,Asia,Snow and Ice,Snow avalanche,Not broadly relevant
+South East Asia,Asia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+South East Asia,Asia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+South East Asia,Asia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+South East Asia,Asia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+South East Asia,Asia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+South East Asia,Asia,Other,Air pollution weather,Low confidence in direction of change
+South East Asia,Asia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+South East Asia,Asia,Other,Radiation at surface,Low confidence in direction of change
+Northern Australia,Australasia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Northern Australia,Australasia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Northern Australia,Australasia,Heat and Cold,Cold spell,High confidence of decrease
+Northern Australia,Australasia,Heat and Cold,Frost,High confidence of decrease
+Northern Australia,Australasia,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Northern Australia,Australasia,Wet and Dry,River flood,Medium confidence of increase (or more)
+Northern Australia,Australasia,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+Northern Australia,Australasia,Wet and Dry,Landslide,Not broadly relevant
+Northern Australia,Australasia,Wet and Dry,Aridity,Low confidence in direction of change
+Northern Australia,Australasia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Northern Australia,Australasia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Northern Australia,Australasia,Wet and Dry,Fire weather,High confidence of increase (or more)
+Northern Australia,Australasia,Wind,Mean wind speed,Low confidence in direction of change
+Northern Australia,Australasia,Wind,Severe wind storm,Low confidence in direction of change
+Northern Australia,Australasia,Wind,Tropical cyclone,Low confidence in direction of change
+Northern Australia,Australasia,Wind,Sand and dust storm,Medium confidence of increase (or more)
+Northern Australia,Australasia,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Northern Australia,Australasia,Snow and Ice,Permafrost,Not broadly relevant
+Northern Australia,Australasia,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Northern Australia,Australasia,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Northern Australia,Australasia,Snow and Ice,Hail,Not broadly relevant
+Northern Australia,Australasia,Snow and Ice,Snow avalanche,Not broadly relevant
+Northern Australia,Australasia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Northern Australia,Australasia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Northern Australia,Australasia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Northern Australia,Australasia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Northern Australia,Australasia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Northern Australia,Australasia,Other,Air pollution weather,Low confidence in direction of change
+Northern Australia,Australasia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Northern Australia,Australasia,Other,Radiation at surface,Low confidence in direction of change
+Central Australia,Australasia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Central Australia,Australasia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Central Australia,Australasia,Heat and Cold,Cold spell,High confidence of decrease
+Central Australia,Australasia,Heat and Cold,Frost,High confidence of decrease
+Central Australia,Australasia,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Central Australia,Australasia,Wet and Dry,River flood,Medium confidence of increase (or more)
+Central Australia,Australasia,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+Central Australia,Australasia,Wet and Dry,Landslide,Not broadly relevant
+Central Australia,Australasia,Wet and Dry,Aridity,Low confidence in direction of change
+Central Australia,Australasia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Central Australia,Australasia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Central Australia,Australasia,Wet and Dry,Fire weather,High confidence of increase (or more)
+Central Australia,Australasia,Wind,Mean wind speed,Low confidence in direction of change
+Central Australia,Australasia,Wind,Severe wind storm,Low confidence in direction of change
+Central Australia,Australasia,Wind,Tropical cyclone,Not broadly relevant
+Central Australia,Australasia,Wind,Sand and dust storm,Medium confidence of increase (or more)
+Central Australia,Australasia,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Central Australia,Australasia,Snow and Ice,Permafrost,Not broadly relevant
+Central Australia,Australasia,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Central Australia,Australasia,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Central Australia,Australasia,Snow and Ice,Hail,Not broadly relevant
+Central Australia,Australasia,Snow and Ice,Snow avalanche,Not broadly relevant
+Central Australia,Australasia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Central Australia,Australasia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Central Australia,Australasia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Central Australia,Australasia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Central Australia,Australasia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Central Australia,Australasia,Other,Air pollution weather,Low confidence in direction of change
+Central Australia,Australasia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Central Australia,Australasia,Other,Radiation at surface,Low confidence in direction of change
+Eastern Australia,Australasia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Eastern Australia,Australasia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Eastern Australia,Australasia,Heat and Cold,Cold spell,High confidence of decrease
+Eastern Australia,Australasia,Heat and Cold,Frost,High confidence of decrease
+Eastern Australia,Australasia,Wet and Dry,Mean precipitation,Medium confidence of decrease
+Eastern Australia,Australasia,Wet and Dry,River flood,Medium confidence of increase (or more)
+Eastern Australia,Australasia,Wet and Dry,Heavy precipitation and pluvial flood,Low confidence in direction of change
+Eastern Australia,Australasia,Wet and Dry,Landslide,Not broadly relevant
+Eastern Australia,Australasia,Wet and Dry,Aridity,Medium confidence of increase (or more)
+Eastern Australia,Australasia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Eastern Australia,Australasia,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+Eastern Australia,Australasia,Wet and Dry,Fire weather,High confidence of increase (or more)
+Eastern Australia,Australasia,Wind,Mean wind speed,Low confidence in direction of change
+Eastern Australia,Australasia,Wind,Severe wind storm,Low confidence in direction of change
+Eastern Australia,Australasia,Wind,Tropical cyclone,Not broadly relevant
+Eastern Australia,Australasia,Wind,Sand and dust storm,Medium confidence of increase (or more)
+Eastern Australia,Australasia,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Eastern Australia,Australasia,Snow and Ice,Permafrost,Not broadly relevant
+Eastern Australia,Australasia,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Eastern Australia,Australasia,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Eastern Australia,Australasia,Snow and Ice,Hail,Low confidence in direction of change
+Eastern Australia,Australasia,Snow and Ice,Snow avalanche,Not broadly relevant
+Eastern Australia,Australasia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Eastern Australia,Australasia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Eastern Australia,Australasia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Eastern Australia,Australasia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Eastern Australia,Australasia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Eastern Australia,Australasia,Other,Air pollution weather,Low confidence in direction of change
+Eastern Australia,Australasia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Eastern Australia,Australasia,Other,Radiation at surface,Low confidence in direction of change
+Southern Australia,Australasia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Southern Australia,Australasia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Southern Australia,Australasia,Heat and Cold,Cold spell,High confidence of decrease
+Southern Australia,Australasia,Heat and Cold,Frost,High confidence of decrease
+Southern Australia,Australasia,Wet and Dry,Mean precipitation,Medium confidence of decrease
+Southern Australia,Australasia,Wet and Dry,River flood,Medium confidence of increase (or more)
+Southern Australia,Australasia,Wet and Dry,Heavy precipitation and pluvial flood,Low confidence in direction of change
+Southern Australia,Australasia,Wet and Dry,Landslide,Not broadly relevant
+Southern Australia,Australasia,Wet and Dry,Aridity,Medium confidence of increase (or more)
+Southern Australia,Australasia,Wet and Dry,Hydrological drought,Medium confidence of increase (or more)
+Southern Australia,Australasia,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+Southern Australia,Australasia,Wet and Dry,Fire weather,High confidence of increase (or more)
+Southern Australia,Australasia,Wind,Mean wind speed,Low confidence in direction of change
+Southern Australia,Australasia,Wind,Severe wind storm,Low confidence in direction of change
+Southern Australia,Australasia,Wind,Tropical cyclone,Not broadly relevant
+Southern Australia,Australasia,Wind,Sand and dust storm,Medium confidence of increase (or more)
+Southern Australia,Australasia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Southern Australia,Australasia,Snow and Ice,Permafrost,Not broadly relevant
+Southern Australia,Australasia,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Southern Australia,Australasia,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Southern Australia,Australasia,Snow and Ice,Hail,Low confidence in direction of change
+Southern Australia,Australasia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Southern Australia,Australasia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Southern Australia,Australasia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Southern Australia,Australasia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Southern Australia,Australasia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Southern Australia,Australasia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Southern Australia,Australasia,Other,Air pollution weather,Low confidence in direction of change
+Southern Australia,Australasia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Southern Australia,Australasia,Other,Radiation at surface,Low confidence in direction of change
+New Zealand,Australasia,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+New Zealand,Australasia,Heat and Cold,Extreme heat,High confidence of increase (or more)
+New Zealand,Australasia,Heat and Cold,Cold spell,High confidence of decrease
+New Zealand,Australasia,Heat and Cold,Frost,High confidence of decrease
+New Zealand,Australasia,Wet and Dry,Mean precipitation,Low confidence in direction of change
+New Zealand,Australasia,Wet and Dry,River flood,Medium confidence of increase (or more)
+New Zealand,Australasia,Wet and Dry,Heavy precipitation and pluvial flood,Low confidence in direction of change
+New Zealand,Australasia,Wet and Dry,Landslide,Low confidence in direction of change
+New Zealand,Australasia,Wet and Dry,Aridity,Low confidence in direction of change
+New Zealand,Australasia,Wet and Dry,Hydrological drought,Low confidence in direction of change
+New Zealand,Australasia,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+New Zealand,Australasia,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+New Zealand,Australasia,Wind,Mean wind speed,Low confidence in direction of change
+New Zealand,Australasia,Wind,Severe wind storm,Low confidence in direction of change
+New Zealand,Australasia,Wind,Tropical cyclone,Not broadly relevant
+New Zealand,Australasia,Wind,Sand and dust storm,Not broadly relevant
+New Zealand,Australasia,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+New Zealand,Australasia,Snow and Ice,Permafrost,Not broadly relevant
+New Zealand,Australasia,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+New Zealand,Australasia,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+New Zealand,Australasia,Snow and Ice,Hail,Low confidence in direction of change
+New Zealand,Australasia,Snow and Ice,Snow avalanche,Low confidence in direction of change
+New Zealand,Australasia,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+New Zealand,Australasia,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+New Zealand,Australasia,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+New Zealand,Australasia,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+New Zealand,Australasia,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+New Zealand,Australasia,Other,Air pollution weather,Low confidence in direction of change
+New Zealand,Australasia,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+New Zealand,Australasia,Other,Radiation at surface,Low confidence in direction of change
+Southern Central America,Central and South America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Southern Central America,Central and South America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Southern Central America,Central and South America,Heat and Cold,Cold spell,High confidence of decrease
+Southern Central America,Central and South America,Heat and Cold,Frost,High confidence of decrease
+Southern Central America,Central and South America,Wet and Dry,Mean precipitation,Medium confidence of decrease
+Southern Central America,Central and South America,Wet and Dry,River flood,Low confidence in direction of change
+Southern Central America,Central and South America,Wet and Dry,Heavy precipitation and pluvial flood,Low confidence in direction of change
+Southern Central America,Central and South America,Wet and Dry,Landslide,Low confidence in direction of change
+Southern Central America,Central and South America,Wet and Dry,Aridity,Medium confidence of increase (or more)
+Southern Central America,Central and South America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Southern Central America,Central and South America,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+Southern Central America,Central and South America,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Southern Central America,Central and South America,Wind,Mean wind speed,Low confidence in direction of change
+Southern Central America,Central and South America,Wind,Severe wind storm,Low confidence in direction of change
+Southern Central America,Central and South America,Wind,Tropical cyclone,Medium confidence of increase (or more)
+Southern Central America,Central and South America,Wind,Sand and dust storm,Not broadly relevant
+Southern Central America,Central and South America,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Southern Central America,Central and South America,Snow and Ice,Permafrost,Not broadly relevant
+Southern Central America,Central and South America,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Southern Central America,Central and South America,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Southern Central America,Central and South America,Snow and Ice,Hail,Low confidence in direction of change
+Southern Central America,Central and South America,Snow and Ice,Snow avalanche,Not broadly relevant
+Southern Central America,Central and South America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Southern Central America,Central and South America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Southern Central America,Central and South America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Southern Central America,Central and South America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Southern Central America,Central and South America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Southern Central America,Central and South America,Other,Air pollution weather,Low confidence in direction of change
+Southern Central America,Central and South America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Southern Central America,Central and South America,Other,Radiation at surface,Low confidence in direction of change
+North-Western South America,Central and South America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+North-Western South America,Central and South America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+North-Western South America,Central and South America,Heat and Cold,Cold spell,High confidence of decrease
+North-Western South America,Central and South America,Heat and Cold,Frost,High confidence of decrease
+North-Western South America,Central and South America,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+North-Western South America,Central and South America,Wet and Dry,River flood,Low confidence in direction of change
+North-Western South America,Central and South America,Wet and Dry,Heavy precipitation and pluvial flood,Low confidence in direction of change
+North-Western South America,Central and South America,Wet and Dry,Landslide,Low confidence in direction of change
+North-Western South America,Central and South America,Wet and Dry,Aridity,Low confidence in direction of change
+North-Western South America,Central and South America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+North-Western South America,Central and South America,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+North-Western South America,Central and South America,Wet and Dry,Fire weather,Low confidence in direction of change
+North-Western South America,Central and South America,Wind,Mean wind speed,Low confidence in direction of change
+North-Western South America,Central and South America,Wind,Severe wind storm,Low confidence in direction of change
+North-Western South America,Central and South America,Wind,Tropical cyclone,Not broadly relevant
+North-Western South America,Central and South America,Wind,Sand and dust storm,Not broadly relevant
+North-Western South America,Central and South America,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+North-Western South America,Central and South America,Snow and Ice,Permafrost,Not broadly relevant
+North-Western South America,Central and South America,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+North-Western South America,Central and South America,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+North-Western South America,Central and South America,Snow and Ice,Hail,Low confidence in direction of change
+North-Western South America,Central and South America,Snow and Ice,Snow avalanche,Low confidence in direction of change
+North-Western South America,Central and South America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+North-Western South America,Central and South America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+North-Western South America,Central and South America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+North-Western South America,Central and South America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+North-Western South America,Central and South America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+North-Western South America,Central and South America,Other,Air pollution weather,Low confidence in direction of change
+North-Western South America,Central and South America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+North-Western South America,Central and South America,Other,Radiation at surface,Medium confidence of increase (or more)
+Northern South America,Central and South America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Northern South America,Central and South America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Northern South America,Central and South America,Heat and Cold,Cold spell,High confidence of decrease
+Northern South America,Central and South America,Heat and Cold,Frost,Not broadly relevant
+Northern South America,Central and South America,Wet and Dry,Mean precipitation,Medium confidence of decrease
+Northern South America,Central and South America,Wet and Dry,River flood,Low confidence in direction of change
+Northern South America,Central and South America,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+Northern South America,Central and South America,Wet and Dry,Landslide,Low confidence in direction of change
+Northern South America,Central and South America,Wet and Dry,Aridity,Medium confidence of increase (or more)
+Northern South America,Central and South America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Northern South America,Central and South America,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+Northern South America,Central and South America,Wet and Dry,Fire weather,High confidence of increase (or more)
+Northern South America,Central and South America,Wind,Mean wind speed,Medium confidence of increase (or more)
+Northern South America,Central and South America,Wind,Severe wind storm,Low confidence in direction of change
+Northern South America,Central and South America,Wind,Tropical cyclone,Medium confidence of increase (or more)
+Northern South America,Central and South America,Wind,Sand and dust storm,Not broadly relevant
+Northern South America,Central and South America,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Northern South America,Central and South America,Snow and Ice,Permafrost,Not broadly relevant
+Northern South America,Central and South America,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Northern South America,Central and South America,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Northern South America,Central and South America,Snow and Ice,Hail,Low confidence in direction of change
+Northern South America,Central and South America,Snow and Ice,Snow avalanche,Not broadly relevant
+Northern South America,Central and South America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Northern South America,Central and South America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Northern South America,Central and South America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Northern South America,Central and South America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Northern South America,Central and South America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Northern South America,Central and South America,Other,Air pollution weather,Low confidence in direction of change
+Northern South America,Central and South America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Northern South America,Central and South America,Other,Radiation at surface,Medium confidence of increase (or more)
+South American Monsoon,Central and South America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+South American Monsoon,Central and South America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+South American Monsoon,Central and South America,Heat and Cold,Cold spell,High confidence of decrease
+South American Monsoon,Central and South America,Heat and Cold,Frost,High confidence of decrease
+South American Monsoon,Central and South America,Wet and Dry,Mean precipitation,Low confidence in direction of change
+South American Monsoon,Central and South America,Wet and Dry,River flood,Medium confidence of increase (or more)
+South American Monsoon,Central and South America,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+South American Monsoon,Central and South America,Wet and Dry,Landslide,High confidence of increase (or more)
+South American Monsoon,Central and South America,Wet and Dry,Aridity,Medium confidence of increase (or more)
+South American Monsoon,Central and South America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+South American Monsoon,Central and South America,Wet and Dry,Agricultural and ecological drought,High confidence of increase (or more)
+South American Monsoon,Central and South America,Wet and Dry,Fire weather,High confidence of increase (or more)
+South American Monsoon,Central and South America,Wind,Mean wind speed,Medium confidence of increase (or more)
+South American Monsoon,Central and South America,Wind,Severe wind storm,Low confidence in direction of change
+South American Monsoon,Central and South America,Wind,Tropical cyclone,Not broadly relevant
+South American Monsoon,Central and South America,Wind,Sand and dust storm,Not broadly relevant
+South American Monsoon,Central and South America,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+South American Monsoon,Central and South America,Snow and Ice,Permafrost,Not broadly relevant
+South American Monsoon,Central and South America,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+South American Monsoon,Central and South America,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+South American Monsoon,Central and South America,Snow and Ice,Hail,Low confidence in direction of change
+South American Monsoon,Central and South America,Snow and Ice,Snow avalanche,Not broadly relevant
+South American Monsoon,Central and South America,Coastal and Oceanic,Relative sea level,Not broadly relevant
+South American Monsoon,Central and South America,Coastal and Oceanic,Coastal flood,Not broadly relevant
+South American Monsoon,Central and South America,Coastal and Oceanic,Coastal erosion,Not broadly relevant
+South American Monsoon,Central and South America,Coastal and Oceanic,Marine heatwave,Not broadly relevant
+South American Monsoon,Central and South America,Coastal and Oceanic,Ocean and lake acidity,Not broadly relevant
+South American Monsoon,Central and South America,Other,Air pollution weather,Low confidence in direction of change
+South American Monsoon,Central and South America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+South American Monsoon,Central and South America,Other,Radiation at surface,Medium confidence of increase (or more)
+North-Eastern South America,Central and South America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+North-Eastern South America,Central and South America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+North-Eastern South America,Central and South America,Heat and Cold,Cold spell,High confidence of decrease
+North-Eastern South America,Central and South America,Heat and Cold,Frost,Not broadly relevant
+North-Eastern South America,Central and South America,Wet and Dry,Mean precipitation,High confidence of decrease
+North-Eastern South America,Central and South America,Wet and Dry,River flood,Low confidence in direction of change
+North-Eastern South America,Central and South America,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+North-Eastern South America,Central and South America,Wet and Dry,Landslide,Not broadly relevant
+North-Eastern South America,Central and South America,Wet and Dry,Aridity,Medium confidence of increase (or more)
+North-Eastern South America,Central and South America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+North-Eastern South America,Central and South America,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+North-Eastern South America,Central and South America,Wet and Dry,Fire weather,High confidence of increase (or more)
+North-Eastern South America,Central and South America,Wind,Mean wind speed,Medium confidence of increase (or more)
+North-Eastern South America,Central and South America,Wind,Severe wind storm,Low confidence in direction of change
+North-Eastern South America,Central and South America,Wind,Tropical cyclone,Not broadly relevant
+North-Eastern South America,Central and South America,Wind,Sand and dust storm,Not broadly relevant
+North-Eastern South America,Central and South America,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+North-Eastern South America,Central and South America,Snow and Ice,Permafrost,Not broadly relevant
+North-Eastern South America,Central and South America,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+North-Eastern South America,Central and South America,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+North-Eastern South America,Central and South America,Snow and Ice,Hail,Low confidence in direction of change
+North-Eastern South America,Central and South America,Snow and Ice,Snow avalanche,Not broadly relevant
+North-Eastern South America,Central and South America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+North-Eastern South America,Central and South America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+North-Eastern South America,Central and South America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+North-Eastern South America,Central and South America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+North-Eastern South America,Central and South America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+North-Eastern South America,Central and South America,Other,Air pollution weather,Low confidence in direction of change
+North-Eastern South America,Central and South America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+North-Eastern South America,Central and South America,Other,Radiation at surface,Medium confidence of increase (or more)
+South-Western South America,Central and South America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+South-Western South America,Central and South America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+South-Western South America,Central and South America,Heat and Cold,Cold spell,High confidence of decrease
+South-Western South America,Central and South America,Heat and Cold,Frost,Medium confidence of decrease
+South-Western South America,Central and South America,Wet and Dry,Mean precipitation,High confidence of decrease
+South-Western South America,Central and South America,Wet and Dry,River flood,Low confidence in direction of change
+South-Western South America,Central and South America,Wet and Dry,Heavy precipitation and pluvial flood,Low confidence in direction of change
+South-Western South America,Central and South America,Wet and Dry,Landslide,Low confidence in direction of change
+South-Western South America,Central and South America,Wet and Dry,Aridity,Medium confidence of increase (or more)
+South-Western South America,Central and South America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+South-Western South America,Central and South America,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+South-Western South America,Central and South America,Wet and Dry,Fire weather,High confidence of increase (or more)
+South-Western South America,Central and South America,Wind,Mean wind speed,Low confidence in direction of change
+South-Western South America,Central and South America,Wind,Severe wind storm,Low confidence in direction of change
+South-Western South America,Central and South America,Wind,Tropical cyclone,Not broadly relevant
+South-Western South America,Central and South America,Wind,Sand and dust storm,Low confidence in direction of change
+South-Western South America,Central and South America,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+South-Western South America,Central and South America,Snow and Ice,Permafrost,High confidence of decrease
+South-Western South America,Central and South America,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+South-Western South America,Central and South America,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+South-Western South America,Central and South America,Snow and Ice,Hail,Low confidence in direction of change
+South-Western South America,Central and South America,Snow and Ice,Snow avalanche,Low confidence in direction of change
+South-Western South America,Central and South America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+South-Western South America,Central and South America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+South-Western South America,Central and South America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+South-Western South America,Central and South America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+South-Western South America,Central and South America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+South-Western South America,Central and South America,Other,Air pollution weather,Low confidence in direction of change
+South-Western South America,Central and South America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+South-Western South America,Central and South America,Other,Radiation at surface,Low confidence in direction of change
+South-Eastern South America,Central and South America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+South-Eastern South America,Central and South America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+South-Eastern South America,Central and South America,Heat and Cold,Cold spell,High confidence of decrease
+South-Eastern South America,Central and South America,Heat and Cold,Frost,Medium confidence of decrease
+South-Eastern South America,Central and South America,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+South-Eastern South America,Central and South America,Wet and Dry,River flood,Medium confidence of increase (or more)
+South-Eastern South America,Central and South America,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+South-Eastern South America,Central and South America,Wet and Dry,Landslide,Low confidence in direction of change
+South-Eastern South America,Central and South America,Wet and Dry,Aridity,Low confidence in direction of change
+South-Eastern South America,Central and South America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+South-Eastern South America,Central and South America,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+South-Eastern South America,Central and South America,Wet and Dry,Fire weather,Low confidence in direction of change
+South-Eastern South America,Central and South America,Wind,Mean wind speed,Low confidence in direction of change
+South-Eastern South America,Central and South America,Wind,Severe wind storm,Low confidence in direction of change
+South-Eastern South America,Central and South America,Wind,Tropical cyclone,Not broadly relevant
+South-Eastern South America,Central and South America,Wind,Sand and dust storm,Low confidence in direction of change
+South-Eastern South America,Central and South America,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+South-Eastern South America,Central and South America,Snow and Ice,Permafrost,Not broadly relevant
+South-Eastern South America,Central and South America,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+South-Eastern South America,Central and South America,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+South-Eastern South America,Central and South America,Snow and Ice,Hail,Low confidence in direction of change
+South-Eastern South America,Central and South America,Snow and Ice,Snow avalanche,Not broadly relevant
+South-Eastern South America,Central and South America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+South-Eastern South America,Central and South America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+South-Eastern South America,Central and South America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+South-Eastern South America,Central and South America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+South-Eastern South America,Central and South America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+South-Eastern South America,Central and South America,Other,Air pollution weather,Low confidence in direction of change
+South-Eastern South America,Central and South America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+South-Eastern South America,Central and South America,Other,Radiation at surface,Low confidence in direction of change
+Southern South America,Central and South America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Southern South America,Central and South America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Southern South America,Central and South America,Heat and Cold,Cold spell,High confidence of decrease
+Southern South America,Central and South America,Heat and Cold,Frost,Medium confidence of decrease
+Southern South America,Central and South America,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Southern South America,Central and South America,Wet and Dry,River flood,Low confidence in direction of change
+Southern South America,Central and South America,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+Southern South America,Central and South America,Wet and Dry,Landslide,Low confidence in direction of change
+Southern South America,Central and South America,Wet and Dry,Aridity,Low confidence in direction of change
+Southern South America,Central and South America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Southern South America,Central and South America,Wet and Dry,Agricultural and ecological drought,High confidence of increase (or more)
+Southern South America,Central and South America,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Southern South America,Central and South America,Wind,Mean wind speed,Medium confidence of decrease
+Southern South America,Central and South America,Wind,Severe wind storm,Low confidence in direction of change
+Southern South America,Central and South America,Wind,Tropical cyclone,Not broadly relevant
+Southern South America,Central and South America,Wind,Sand and dust storm,Not broadly relevant
+Southern South America,Central and South America,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Southern South America,Central and South America,Snow and Ice,Permafrost,High confidence of decrease
+Southern South America,Central and South America,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Southern South America,Central and South America,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Southern South America,Central and South America,Snow and Ice,Hail,Low confidence in direction of change
+Southern South America,Central and South America,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Southern South America,Central and South America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Southern South America,Central and South America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Southern South America,Central and South America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Southern South America,Central and South America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Southern South America,Central and South America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Southern South America,Central and South America,Other,Air pollution weather,Low confidence in direction of change
+Southern South America,Central and South America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Southern South America,Central and South America,Other,Radiation at surface,Low confidence in direction of change
+Mediterranean,Europe,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Mediterranean,Europe,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Mediterranean,Europe,Heat and Cold,Cold spell,High confidence of decrease
+Mediterranean,Europe,Heat and Cold,Frost,High confidence of decrease
+Mediterranean,Europe,Wet and Dry,Mean precipitation,High confidence of decrease
+Mediterranean,Europe,Wet and Dry,River flood,Medium confidence of decrease
+Mediterranean,Europe,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+Mediterranean,Europe,Wet and Dry,Landslide,Low confidence in direction of change
+Mediterranean,Europe,Wet and Dry,Aridity,High confidence of increase (or more)
+Mediterranean,Europe,Wet and Dry,Hydrological drought,High confidence of increase (or more)
+Mediterranean,Europe,Wet and Dry,Agricultural and ecological drought,High confidence of increase (or more)
+Mediterranean,Europe,Wet and Dry,Fire weather,High confidence of increase (or more)
+Mediterranean,Europe,Wind,Mean wind speed,High confidence of decrease
+Mediterranean,Europe,Wind,Severe wind storm,Medium confidence of increase (or more)
+Mediterranean,Europe,Wind,Tropical cyclone,Not broadly relevant
+Mediterranean,Europe,Wind,Sand and dust storm,Low confidence in direction of change
+Mediterranean,Europe,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Mediterranean,Europe,Snow and Ice,Permafrost,High confidence of decrease
+Mediterranean,Europe,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Mediterranean,Europe,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Mediterranean,Europe,Snow and Ice,Hail,Low confidence in direction of change
+Mediterranean,Europe,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Mediterranean,Europe,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Mediterranean,Europe,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Mediterranean,Europe,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Mediterranean,Europe,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Mediterranean,Europe,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Mediterranean,Europe,Other,Air pollution weather,Low confidence in direction of change
+Mediterranean,Europe,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Mediterranean,Europe,Other,Radiation at surface,Medium confidence of increase (or more)
+Western and Central Europe,Europe,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Western and Central Europe,Europe,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Western and Central Europe,Europe,Heat and Cold,Cold spell,High confidence of decrease
+Western and Central Europe,Europe,Heat and Cold,Frost,High confidence of decrease
+Western and Central Europe,Europe,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Western and Central Europe,Europe,Wet and Dry,River flood,High confidence of increase (or more)
+Western and Central Europe,Europe,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Western and Central Europe,Europe,Wet and Dry,Landslide,Low confidence in direction of change
+Western and Central Europe,Europe,Wet and Dry,Aridity,Low confidence in direction of change
+Western and Central Europe,Europe,Wet and Dry,Hydrological drought,Medium confidence of increase (or more)
+Western and Central Europe,Europe,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+Western and Central Europe,Europe,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Western and Central Europe,Europe,Wind,Mean wind speed,Low confidence in direction of change
+Western and Central Europe,Europe,Wind,Severe wind storm,Medium confidence of increase (or more)
+Western and Central Europe,Europe,Wind,Tropical cyclone,Not broadly relevant
+Western and Central Europe,Europe,Wind,Sand and dust storm,Low confidence in direction of change
+Western and Central Europe,Europe,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Western and Central Europe,Europe,Snow and Ice,Permafrost,High confidence of decrease
+Western and Central Europe,Europe,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Western and Central Europe,Europe,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Western and Central Europe,Europe,Snow and Ice,Hail,Low confidence in direction of change
+Western and Central Europe,Europe,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Western and Central Europe,Europe,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Western and Central Europe,Europe,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Western and Central Europe,Europe,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Western and Central Europe,Europe,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Western and Central Europe,Europe,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Western and Central Europe,Europe,Other,Air pollution weather,Low confidence in direction of change
+Western and Central Europe,Europe,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Western and Central Europe,Europe,Other,Radiation at surface,Low confidence in direction of change
+Eastern Europe,Europe,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Eastern Europe,Europe,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Eastern Europe,Europe,Heat and Cold,Cold spell,High confidence of decrease
+Eastern Europe,Europe,Heat and Cold,Frost,High confidence of decrease
+Eastern Europe,Europe,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Eastern Europe,Europe,Wet and Dry,River flood,Medium confidence of decrease
+Eastern Europe,Europe,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Eastern Europe,Europe,Wet and Dry,Landslide,Low confidence in direction of change
+Eastern Europe,Europe,Wet and Dry,Aridity,Low confidence in direction of change
+Eastern Europe,Europe,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Eastern Europe,Europe,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Eastern Europe,Europe,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Eastern Europe,Europe,Wind,Mean wind speed,Low confidence in direction of change
+Eastern Europe,Europe,Wind,Severe wind storm,Medium confidence of increase (or more)
+Eastern Europe,Europe,Wind,Tropical cyclone,Not broadly relevant
+Eastern Europe,Europe,Wind,Sand and dust storm,Low confidence in direction of change
+Eastern Europe,Europe,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Eastern Europe,Europe,Snow and Ice,Permafrost,Not broadly relevant
+Eastern Europe,Europe,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Eastern Europe,Europe,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Eastern Europe,Europe,Snow and Ice,Hail,Low confidence in direction of change
+Eastern Europe,Europe,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Eastern Europe,Europe,Coastal and Oceanic,Relative sea level,Not broadly relevant
+Eastern Europe,Europe,Coastal and Oceanic,Coastal flood,Not broadly relevant
+Eastern Europe,Europe,Coastal and Oceanic,Coastal erosion,Not broadly relevant
+Eastern Europe,Europe,Coastal and Oceanic,Marine heatwave,Not broadly relevant
+Eastern Europe,Europe,Coastal and Oceanic,Ocean and lake acidity,Not broadly relevant
+Eastern Europe,Europe,Other,Air pollution weather,Low confidence in direction of change
+Eastern Europe,Europe,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Eastern Europe,Europe,Other,Radiation at surface,Low confidence in direction of change
+Northern Europe,Europe,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Northern Europe,Europe,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Northern Europe,Europe,Heat and Cold,Cold spell,High confidence of decrease
+Northern Europe,Europe,Heat and Cold,Frost,High confidence of decrease
+Northern Europe,Europe,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+Northern Europe,Europe,Wet and Dry,River flood,Medium confidence of decrease
+Northern Europe,Europe,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Northern Europe,Europe,Wet and Dry,Landslide,Low confidence in direction of change
+Northern Europe,Europe,Wet and Dry,Aridity,High confidence of decrease
+Northern Europe,Europe,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Northern Europe,Europe,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Northern Europe,Europe,Wet and Dry,Fire weather,Low confidence in direction of change
+Northern Europe,Europe,Wind,Mean wind speed,Medium confidence of decrease
+Northern Europe,Europe,Wind,Severe wind storm,Medium confidence of increase (or more)
+Northern Europe,Europe,Wind,Tropical cyclone,Not broadly relevant
+Northern Europe,Europe,Wind,Sand and dust storm,Not broadly relevant
+Northern Europe,Europe,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Northern Europe,Europe,Snow and Ice,Permafrost,High confidence of decrease
+Northern Europe,Europe,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Northern Europe,Europe,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Northern Europe,Europe,Snow and Ice,Hail,Low confidence in direction of change
+Northern Europe,Europe,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Northern Europe,Europe,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Northern Europe,Europe,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Northern Europe,Europe,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Northern Europe,Europe,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Northern Europe,Europe,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Northern Europe,Europe,Other,Air pollution weather,Low confidence in direction of change
+Northern Europe,Europe,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Northern Europe,Europe,Other,Radiation at surface,Medium confidence of decrease
+North Central America,North America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+North Central America,North America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+North Central America,North America,Heat and Cold,Cold spell,High confidence of decrease
+North Central America,North America,Heat and Cold,Frost,High confidence of decrease
+North Central America,North America,Wet and Dry,Mean precipitation,Medium confidence of decrease
+North Central America,North America,Wet and Dry,River flood,Low confidence in direction of change
+North Central America,North America,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+North Central America,North America,Wet and Dry,Landslide,Low confidence in direction of change
+North Central America,North America,Wet and Dry,Aridity,High confidence of increase (or more)
+North Central America,North America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+North Central America,North America,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+North Central America,North America,Wet and Dry,Fire weather,High confidence of increase (or more)
+North Central America,North America,Wind,Mean wind speed,Low confidence in direction of change
+North Central America,North America,Wind,Severe wind storm,Low confidence in direction of change
+North Central America,North America,Wind,Tropical cyclone,Medium confidence of increase (or more)
+North Central America,North America,Wind,Sand and dust storm,Medium confidence of increase (or more)
+North Central America,North America,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+North Central America,North America,Snow and Ice,Permafrost,Not broadly relevant
+North Central America,North America,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+North Central America,North America,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+North Central America,North America,Snow and Ice,Hail,Low confidence in direction of change
+North Central America,North America,Snow and Ice,Snow avalanche,Not broadly relevant
+North Central America,North America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+North Central America,North America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+North Central America,North America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+North Central America,North America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+North Central America,North America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+North Central America,North America,Other,Air pollution weather,Low confidence in direction of change
+North Central America,North America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+North Central America,North America,Other,Radiation at surface,Low confidence in direction of change
+Western North America,North America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Western North America,North America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Western North America,North America,Heat and Cold,Cold spell,High confidence of decrease
+Western North America,North America,Heat and Cold,Frost,High confidence of decrease
+Western North America,North America,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Western North America,North America,Wet and Dry,River flood,Medium confidence of increase (or more)
+Western North America,North America,Wet and Dry,Heavy precipitation and pluvial flood,Medium confidence of increase (or more)
+Western North America,North America,Wet and Dry,Landslide,Low confidence in direction of change
+Western North America,North America,Wet and Dry,Aridity,Low confidence in direction of change
+Western North America,North America,Wet and Dry,Hydrological drought,Medium confidence of increase (or more)
+Western North America,North America,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+Western North America,North America,Wet and Dry,Fire weather,High confidence of increase (or more)
+Western North America,North America,Wind,Mean wind speed,High confidence of decrease
+Western North America,North America,Wind,Severe wind storm,Medium confidence of increase (or more)
+Western North America,North America,Wind,Tropical cyclone,Not broadly relevant
+Western North America,North America,Wind,Sand and dust storm,Medium confidence of increase (or more)
+Western North America,North America,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Western North America,North America,Snow and Ice,Permafrost,Not broadly relevant
+Western North America,North America,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Western North America,North America,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Western North America,North America,Snow and Ice,Hail,Low confidence in direction of change
+Western North America,North America,Snow and Ice,Snow avalanche,Medium confidence of decrease
+Western North America,North America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Western North America,North America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Western North America,North America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Western North America,North America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Western North America,North America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Western North America,North America,Other,Air pollution weather,Low confidence in direction of change
+Western North America,North America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Western North America,North America,Other,Radiation at surface,Low confidence in direction of change
+Central North America,North America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Central North America,North America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Central North America,North America,Heat and Cold,Cold spell,High confidence of decrease
+Central North America,North America,Heat and Cold,Frost,High confidence of decrease
+Central North America,North America,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Central North America,North America,Wet and Dry,River flood,Medium confidence of increase (or more)
+Central North America,North America,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Central North America,North America,Wet and Dry,Landslide,Not broadly relevant
+Central North America,North America,Wet and Dry,Aridity,Medium confidence of increase (or more)
+Central North America,North America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Central North America,North America,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+Central North America,North America,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Central North America,North America,Wind,Mean wind speed,Low confidence in direction of change
+Central North America,North America,Wind,Severe wind storm,Medium confidence of increase (or more)
+Central North America,North America,Wind,Tropical cyclone,Medium confidence of increase (or more)
+Central North America,North America,Wind,Sand and dust storm,Low confidence in direction of change
+Central North America,North America,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Central North America,North America,Snow and Ice,Permafrost,Not broadly relevant
+Central North America,North America,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Central North America,North America,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Central North America,North America,Snow and Ice,Hail,Low confidence in direction of change
+Central North America,North America,Snow and Ice,Snow avalanche,Not broadly relevant
+Central North America,North America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Central North America,North America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Central North America,North America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Central North America,North America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Central North America,North America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Central North America,North America,Other,Air pollution weather,Low confidence in direction of change
+Central North America,North America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Central North America,North America,Other,Radiation at surface,Low confidence in direction of change
+Eastern North America,North America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Eastern North America,North America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Eastern North America,North America,Heat and Cold,Cold spell,High confidence of decrease
+Eastern North America,North America,Heat and Cold,Frost,High confidence of decrease
+Eastern North America,North America,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+Eastern North America,North America,Wet and Dry,River flood,Medium confidence of increase (or more)
+Eastern North America,North America,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Eastern North America,North America,Wet and Dry,Landslide,Low confidence in direction of change
+Eastern North America,North America,Wet and Dry,Aridity,Medium confidence of decrease
+Eastern North America,North America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Eastern North America,North America,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Eastern North America,North America,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Eastern North America,North America,Wind,Mean wind speed,Low confidence in direction of change
+Eastern North America,North America,Wind,Severe wind storm,Medium confidence of increase (or more)
+Eastern North America,North America,Wind,Tropical cyclone,Medium confidence of increase (or more)
+Eastern North America,North America,Wind,Sand and dust storm,Not broadly relevant
+Eastern North America,North America,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Eastern North America,North America,Snow and Ice,Permafrost,Not broadly relevant
+Eastern North America,North America,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Eastern North America,North America,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Eastern North America,North America,Snow and Ice,Hail,Low confidence in direction of change
+Eastern North America,North America,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Eastern North America,North America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Eastern North America,North America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Eastern North America,North America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Eastern North America,North America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Eastern North America,North America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Eastern North America,North America,Other,Air pollution weather,Low confidence in direction of change
+Eastern North America,North America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Eastern North America,North America,Other,Radiation at surface,Low confidence in direction of change
+North-Eastern North America,North America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+North-Eastern North America,North America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+North-Eastern North America,North America,Heat and Cold,Cold spell,High confidence of decrease
+North-Eastern North America,North America,Heat and Cold,Frost,High confidence of decrease
+North-Eastern North America,North America,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+North-Eastern North America,North America,Wet and Dry,River flood,Medium confidence of increase (or more)
+North-Eastern North America,North America,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+North-Eastern North America,North America,Wet and Dry,Landslide,Not broadly relevant
+North-Eastern North America,North America,Wet and Dry,Aridity,High confidence of decrease
+North-Eastern North America,North America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+North-Eastern North America,North America,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+North-Eastern North America,North America,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+North-Eastern North America,North America,Wind,Mean wind speed,Low confidence in direction of change
+North-Eastern North America,North America,Wind,Severe wind storm,Low confidence in direction of change
+North-Eastern North America,North America,Wind,Tropical cyclone,Not broadly relevant
+North-Eastern North America,North America,Wind,Sand and dust storm,Not broadly relevant
+North-Eastern North America,North America,Snow and Ice,"Snow, glacier and ice sheet",Medium confidence of decrease
+North-Eastern North America,North America,Snow and Ice,Permafrost,High confidence of decrease
+North-Eastern North America,North America,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+North-Eastern North America,North America,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+North-Eastern North America,North America,Snow and Ice,Hail,Not broadly relevant
+North-Eastern North America,North America,Snow and Ice,Snow avalanche,Low confidence in direction of change
+North-Eastern North America,North America,Coastal and Oceanic,Relative sea level,Low confidence in direction of change
+North-Eastern North America,North America,Coastal and Oceanic,Coastal flood,Medium confidence of increase (or more)
+North-Eastern North America,North America,Coastal and Oceanic,Coastal erosion,Medium confidence of increase (or more)
+North-Eastern North America,North America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+North-Eastern North America,North America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+North-Eastern North America,North America,Other,Air pollution weather,Low confidence in direction of change
+North-Eastern North America,North America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+North-Eastern North America,North America,Other,Radiation at surface,Low confidence in direction of change
+North-Western North America,North America,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+North-Western North America,North America,Heat and Cold,Extreme heat,High confidence of increase (or more)
+North-Western North America,North America,Heat and Cold,Cold spell,High confidence of decrease
+North-Western North America,North America,Heat and Cold,Frost,High confidence of decrease
+North-Western North America,North America,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+North-Western North America,North America,Wet and Dry,River flood,Medium confidence of increase (or more)
+North-Western North America,North America,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+North-Western North America,North America,Wet and Dry,Landslide,Medium confidence of increase (or more)
+North-Western North America,North America,Wet and Dry,Aridity,Medium confidence of decrease
+North-Western North America,North America,Wet and Dry,Hydrological drought,Low confidence in direction of change
+North-Western North America,North America,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+North-Western North America,North America,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+North-Western North America,North America,Wind,Mean wind speed,Low confidence in direction of change
+North-Western North America,North America,Wind,Severe wind storm,Low confidence in direction of change
+North-Western North America,North America,Wind,Tropical cyclone,Not broadly relevant
+North-Western North America,North America,Wind,Sand and dust storm,Not broadly relevant
+North-Western North America,North America,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+North-Western North America,North America,Snow and Ice,Permafrost,High confidence of decrease
+North-Western North America,North America,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+North-Western North America,North America,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+North-Western North America,North America,Snow and Ice,Hail,Not broadly relevant
+North-Western North America,North America,Snow and Ice,Snow avalanche,Medium confidence of decrease
+North-Western North America,North America,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+North-Western North America,North America,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+North-Western North America,North America,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+North-Western North America,North America,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+North-Western North America,North America,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+North-Western North America,North America,Other,Air pollution weather,Low confidence in direction of change
+North-Western North America,North America,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+North-Western North America,North America,Other,Radiation at surface,Low confidence in direction of change
+Caribbean,Small Islands,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Caribbean,Small Islands,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Caribbean,Small Islands,Heat and Cold,Cold spell,Not broadly relevant
+Caribbean,Small Islands,Heat and Cold,Frost,Not broadly relevant
+Caribbean,Small Islands,Wet and Dry,Mean precipitation,High confidence of decrease
+Caribbean,Small Islands,Wet and Dry,River flood,Low confidence in direction of change
+Caribbean,Small Islands,Wet and Dry,Heavy precipitation and pluvial flood,Low confidence in direction of change
+Caribbean,Small Islands,Wet and Dry,Landslide,Low confidence in direction of change
+Caribbean,Small Islands,Wet and Dry,Aridity,Medium confidence of increase (or more)
+Caribbean,Small Islands,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Caribbean,Small Islands,Wet and Dry,Agricultural and ecological drought,Medium confidence of increase (or more)
+Caribbean,Small Islands,Wet and Dry,Fire weather,Low confidence in direction of change
+Caribbean,Small Islands,Wind,Mean wind speed,Low confidence in direction of change
+Caribbean,Small Islands,Wind,Severe wind storm,Low confidence in direction of change
+Caribbean,Small Islands,Wind,Tropical cyclone,Medium confidence of increase (or more)
+Caribbean,Small Islands,Wind,Sand and dust storm,Not broadly relevant
+Caribbean,Small Islands,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Caribbean,Small Islands,Snow and Ice,Permafrost,Not broadly relevant
+Caribbean,Small Islands,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Caribbean,Small Islands,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Caribbean,Small Islands,Snow and Ice,Hail,Not broadly relevant
+Caribbean,Small Islands,Snow and Ice,Snow avalanche,Not broadly relevant
+Caribbean,Small Islands,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Caribbean,Small Islands,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Caribbean,Small Islands,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Caribbean,Small Islands,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Caribbean,Small Islands,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Caribbean,Small Islands,Other,Air pollution weather,Low confidence in direction of change
+Caribbean,Small Islands,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Caribbean,Small Islands,Other,Radiation at surface,Low confidence in direction of change
+Pacific,Small Islands,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Pacific,Small Islands,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Pacific,Small Islands,Heat and Cold,Cold spell,Not broadly relevant
+Pacific,Small Islands,Heat and Cold,Frost,Not broadly relevant
+Pacific,Small Islands,Wet and Dry,Mean precipitation,Low confidence in direction of change
+Pacific,Small Islands,Wet and Dry,River flood,Low confidence in direction of change
+Pacific,Small Islands,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Pacific,Small Islands,Wet and Dry,Landslide,Low confidence in direction of change
+Pacific,Small Islands,Wet and Dry,Aridity,Medium confidence of increase (or more)
+Pacific,Small Islands,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Pacific,Small Islands,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Pacific,Small Islands,Wet and Dry,Fire weather,Low confidence in direction of change
+Pacific,Small Islands,Wind,Mean wind speed,Low confidence in direction of change
+Pacific,Small Islands,Wind,Severe wind storm,Low confidence in direction of change
+Pacific,Small Islands,Wind,Tropical cyclone,Medium confidence of increase (or more)
+Pacific,Small Islands,Wind,Sand and dust storm,Not broadly relevant
+Pacific,Small Islands,Snow and Ice,"Snow, glacier and ice sheet",Not broadly relevant
+Pacific,Small Islands,Snow and Ice,Permafrost,Not broadly relevant
+Pacific,Small Islands,Snow and Ice,"Lake, river and sea ice",Not broadly relevant
+Pacific,Small Islands,Snow and Ice,Heavy snowfall and ice storm,Not broadly relevant
+Pacific,Small Islands,Snow and Ice,Hail,Not broadly relevant
+Pacific,Small Islands,Snow and Ice,Snow avalanche,Not broadly relevant
+Pacific,Small Islands,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Pacific,Small Islands,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Pacific,Small Islands,Coastal and Oceanic,Coastal erosion,High confidence of increase (or more)
+Pacific,Small Islands,Coastal and Oceanic,Marine heatwave,High confidence of increase (or more)
+Pacific,Small Islands,Coastal and Oceanic,Ocean and lake acidity,High confidence of increase (or more)
+Pacific,Small Islands,Other,Air pollution weather,Low confidence in direction of change
+Pacific,Small Islands,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Pacific,Small Islands,Other,Radiation at surface,Low confidence in direction of change
+Greenland and Iceland,Polar Terrestrial Regions,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Heat and Cold,Cold spell,High confidence of decrease
+Greenland and Iceland,Polar Terrestrial Regions,Heat and Cold,Frost,High confidence of decrease
+Greenland and Iceland,Polar Terrestrial Regions,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Wet and Dry,River flood,High confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Wet and Dry,Landslide,Medium confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Wet and Dry,Aridity,High confidence of decrease
+Greenland and Iceland,Polar Terrestrial Regions,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Greenland and Iceland,Polar Terrestrial Regions,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Greenland and Iceland,Polar Terrestrial Regions,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Wind,Mean wind speed,Medium confidence of decrease
+Greenland and Iceland,Polar Terrestrial Regions,Wind,Severe wind storm,Low confidence in direction of change
+Greenland and Iceland,Polar Terrestrial Regions,Wind,Tropical cyclone,Not broadly relevant
+Greenland and Iceland,Polar Terrestrial Regions,Wind,Sand and dust storm,Not broadly relevant
+Greenland and Iceland,Polar Terrestrial Regions,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Greenland and Iceland,Polar Terrestrial Regions,Snow and Ice,Permafrost,High confidence of decrease
+Greenland and Iceland,Polar Terrestrial Regions,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Greenland and Iceland,Polar Terrestrial Regions,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Greenland and Iceland,Polar Terrestrial Regions,Snow and Ice,Hail,Not broadly relevant
+Greenland and Iceland,Polar Terrestrial Regions,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Greenland and Iceland,Polar Terrestrial Regions,Coastal and Oceanic,Relative sea level,Low confidence in direction of change
+Greenland and Iceland,Polar Terrestrial Regions,Coastal and Oceanic,Coastal flood,Medium confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Coastal and Oceanic,Coastal erosion,Low confidence in direction of change
+Greenland and Iceland,Polar Terrestrial Regions,Coastal and Oceanic,Marine heatwave,Medium confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Coastal and Oceanic,Ocean and lake acidity,Medium confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Other,Air pollution weather,Low confidence in direction of change
+Greenland and Iceland,Polar Terrestrial Regions,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Greenland and Iceland,Polar Terrestrial Regions,Other,Radiation at surface,Medium confidence of decrease
+Arctic North Europe,Polar Terrestrial Regions,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Heat and Cold,Cold spell,High confidence of decrease
+Arctic North Europe,Polar Terrestrial Regions,Heat and Cold,Frost,High confidence of decrease
+Arctic North Europe,Polar Terrestrial Regions,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Wet and Dry,River flood,High confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Wet and Dry,Landslide,Medium confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Wet and Dry,Aridity,High confidence of decrease
+Arctic North Europe,Polar Terrestrial Regions,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Arctic North Europe,Polar Terrestrial Regions,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Arctic North Europe,Polar Terrestrial Regions,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Wind,Mean wind speed,Low confidence in direction of change
+Arctic North Europe,Polar Terrestrial Regions,Wind,Severe wind storm,Low confidence in direction of change
+Arctic North Europe,Polar Terrestrial Regions,Wind,Tropical cyclone,Not broadly relevant
+Arctic North Europe,Polar Terrestrial Regions,Wind,Sand and dust storm,Not broadly relevant
+Arctic North Europe,Polar Terrestrial Regions,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Arctic North Europe,Polar Terrestrial Regions,Snow and Ice,Permafrost,High confidence of decrease
+Arctic North Europe,Polar Terrestrial Regions,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Arctic North Europe,Polar Terrestrial Regions,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Arctic North Europe,Polar Terrestrial Regions,Snow and Ice,Hail,Not broadly relevant
+Arctic North Europe,Polar Terrestrial Regions,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Arctic North Europe,Polar Terrestrial Regions,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Coastal and Oceanic,Coastal erosion,Medium confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Coastal and Oceanic,Marine heatwave,Medium confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Coastal and Oceanic,Ocean and lake acidity,Medium confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Other,Air pollution weather,Low confidence in direction of change
+Arctic North Europe,Polar Terrestrial Regions,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Arctic North Europe,Polar Terrestrial Regions,Other,Radiation at surface,Low confidence in direction of change
+Russian Arctic,Polar Terrestrial Regions,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Heat and Cold,Cold spell,High confidence of decrease
+Russian Arctic,Polar Terrestrial Regions,Heat and Cold,Frost,High confidence of decrease
+Russian Arctic,Polar Terrestrial Regions,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Wet and Dry,River flood,High confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Wet and Dry,Landslide,Medium confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Wet and Dry,Aridity,High confidence of decrease
+Russian Arctic,Polar Terrestrial Regions,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Russian Arctic,Polar Terrestrial Regions,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Russian Arctic,Polar Terrestrial Regions,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Wind,Mean wind speed,Medium confidence of decrease
+Russian Arctic,Polar Terrestrial Regions,Wind,Severe wind storm,Low confidence in direction of change
+Russian Arctic,Polar Terrestrial Regions,Wind,Tropical cyclone,Not broadly relevant
+Russian Arctic,Polar Terrestrial Regions,Wind,Sand and dust storm,Not broadly relevant
+Russian Arctic,Polar Terrestrial Regions,Snow and Ice,"Snow, glacier and ice sheet",Medium confidence of decrease
+Russian Arctic,Polar Terrestrial Regions,Snow and Ice,Permafrost,High confidence of decrease
+Russian Arctic,Polar Terrestrial Regions,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Russian Arctic,Polar Terrestrial Regions,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Russian Arctic,Polar Terrestrial Regions,Snow and Ice,Hail,Not broadly relevant
+Russian Arctic,Polar Terrestrial Regions,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Russian Arctic,Polar Terrestrial Regions,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Coastal and Oceanic,Coastal erosion,Medium confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Coastal and Oceanic,Marine heatwave,Medium confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Coastal and Oceanic,Ocean and lake acidity,Medium confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Other,Air pollution weather,Low confidence in direction of change
+Russian Arctic,Polar Terrestrial Regions,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Russian Arctic,Polar Terrestrial Regions,Other,Radiation at surface,Medium confidence of decrease
+Arctic North-Western North America,Polar Terrestrial Regions,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Heat and Cold,Cold spell,High confidence of decrease
+Arctic North-Western North America,Polar Terrestrial Regions,Heat and Cold,Frost,High confidence of decrease
+Arctic North-Western North America,Polar Terrestrial Regions,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Wet and Dry,River flood,High confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Wet and Dry,Landslide,Medium confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Wet and Dry,Aridity,High confidence of decrease
+Arctic North-Western North America,Polar Terrestrial Regions,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Arctic North-Western North America,Polar Terrestrial Regions,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Arctic North-Western North America,Polar Terrestrial Regions,Wet and Dry,Fire weather,Low confidence in direction of change
+Arctic North-Western North America,Polar Terrestrial Regions,Wind,Mean wind speed,Low confidence in direction of change
+Arctic North-Western North America,Polar Terrestrial Regions,Wind,Severe wind storm,Low confidence in direction of change
+Arctic North-Western North America,Polar Terrestrial Regions,Wind,Tropical cyclone,Not broadly relevant
+Arctic North-Western North America,Polar Terrestrial Regions,Wind,Sand and dust storm,Not broadly relevant
+Arctic North-Western North America,Polar Terrestrial Regions,Snow and Ice,"Snow, glacier and ice sheet",High confidence of decrease
+Arctic North-Western North America,Polar Terrestrial Regions,Snow and Ice,Permafrost,High confidence of decrease
+Arctic North-Western North America,Polar Terrestrial Regions,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Arctic North-Western North America,Polar Terrestrial Regions,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Arctic North-Western North America,Polar Terrestrial Regions,Snow and Ice,Hail,Not broadly relevant
+Arctic North-Western North America,Polar Terrestrial Regions,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Arctic North-Western North America,Polar Terrestrial Regions,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Coastal and Oceanic,Coastal flood,High confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Coastal and Oceanic,Coastal erosion,Medium confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Coastal and Oceanic,Marine heatwave,Medium confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Coastal and Oceanic,Ocean and lake acidity,Medium confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Other,Air pollution weather,Low confidence in direction of change
+Arctic North-Western North America,Polar Terrestrial Regions,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Arctic North-Western North America,Polar Terrestrial Regions,Other,Radiation at surface,Medium confidence of decrease
+Arctic North-East North America,Polar Terrestrial Regions,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Heat and Cold,Extreme heat,High confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Heat and Cold,Cold spell,High confidence of decrease
+Arctic North-East North America,Polar Terrestrial Regions,Heat and Cold,Frost,High confidence of decrease
+Arctic North-East North America,Polar Terrestrial Regions,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Wet and Dry,River flood,High confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Wet and Dry,Heavy precipitation and pluvial flood,High confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Wet and Dry,Landslide,Medium confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Wet and Dry,Aridity,High confidence of decrease
+Arctic North-East North America,Polar Terrestrial Regions,Wet and Dry,Hydrological drought,Low confidence in direction of change
+Arctic North-East North America,Polar Terrestrial Regions,Wet and Dry,Agricultural and ecological drought,Low confidence in direction of change
+Arctic North-East North America,Polar Terrestrial Regions,Wet and Dry,Fire weather,Medium confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Wind,Mean wind speed,Medium confidence of decrease
+Arctic North-East North America,Polar Terrestrial Regions,Wind,Severe wind storm,Low confidence in direction of change
+Arctic North-East North America,Polar Terrestrial Regions,Wind,Tropical cyclone,Not broadly relevant
+Arctic North-East North America,Polar Terrestrial Regions,Wind,Sand and dust storm,Not broadly relevant
+Arctic North-East North America,Polar Terrestrial Regions,Snow and Ice,"Snow, glacier and ice sheet",Medium confidence of decrease
+Arctic North-East North America,Polar Terrestrial Regions,Snow and Ice,Permafrost,High confidence of decrease
+Arctic North-East North America,Polar Terrestrial Regions,Snow and Ice,"Lake, river and sea ice",High confidence of decrease
+Arctic North-East North America,Polar Terrestrial Regions,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+Arctic North-East North America,Polar Terrestrial Regions,Snow and Ice,Hail,Not broadly relevant
+Arctic North-East North America,Polar Terrestrial Regions,Snow and Ice,Snow avalanche,Low confidence in direction of change
+Arctic North-East North America,Polar Terrestrial Regions,Coastal and Oceanic,Relative sea level,Medium confidence of decrease
+Arctic North-East North America,Polar Terrestrial Regions,Coastal and Oceanic,Coastal flood,Medium confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Coastal and Oceanic,Coastal erosion,Low confidence in direction of change
+Arctic North-East North America,Polar Terrestrial Regions,Coastal and Oceanic,Marine heatwave,Medium confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Coastal and Oceanic,Ocean and lake acidity,Medium confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Other,Air pollution weather,Low confidence in direction of change
+Arctic North-East North America,Polar Terrestrial Regions,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+Arctic North-East North America,Polar Terrestrial Regions,Other,Radiation at surface,Medium confidence of decrease
+West Antarctica,Polar Terrestrial Regions,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+West Antarctica,Polar Terrestrial Regions,Heat and Cold,Extreme heat,Medium confidence of increase (or more)
+West Antarctica,Polar Terrestrial Regions,Heat and Cold,Cold spell,Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Heat and Cold,Frost,Medium confidence of decrease
+West Antarctica,Polar Terrestrial Regions,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+West Antarctica,Polar Terrestrial Regions,Wet and Dry,River flood,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Wet and Dry,Heavy precipitation and pluvial flood,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Wet and Dry,Landslide,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Wet and Dry,Aridity,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Wet and Dry,Hydrological drought,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Wet and Dry,Agricultural and ecological drought,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Wet and Dry,Fire weather,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Wind,Mean wind speed,Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Wind,Severe wind storm,Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Wind,Tropical cyclone,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Wind,Sand and dust storm,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Snow and Ice,"Snow, glacier and ice sheet",Medium confidence of decrease
+West Antarctica,Polar Terrestrial Regions,Snow and Ice,Permafrost,Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Snow and Ice,"Lake, river and sea ice",Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Snow and Ice,Hail,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Snow and Ice,Snow avalanche,Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Relative sea level,Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Coastal flood,Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Coastal erosion,Low confidence in direction of change
+West Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Marine heatwave,Medium confidence of increase (or more)
+West Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Ocean and lake acidity,Medium confidence of increase (or more)
+West Antarctica,Polar Terrestrial Regions,Other,Air pollution weather,Not broadly relevant
+West Antarctica,Polar Terrestrial Regions,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+West Antarctica,Polar Terrestrial Regions,Other,Radiation at surface,Medium confidence of decrease
+East Antarctica,Polar Terrestrial Regions,Heat and Cold,Mean air temperature,High confidence of increase (or more)
+East Antarctica,Polar Terrestrial Regions,Heat and Cold,Extreme heat,Medium confidence of increase (or more)
+East Antarctica,Polar Terrestrial Regions,Heat and Cold,Cold spell,Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Heat and Cold,Frost,Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Wet and Dry,Mean precipitation,High confidence of increase (or more)
+East Antarctica,Polar Terrestrial Regions,Wet and Dry,River flood,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Wet and Dry,Heavy precipitation and pluvial flood,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Wet and Dry,Landslide,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Wet and Dry,Aridity,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Wet and Dry,Hydrological drought,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Wet and Dry,Agricultural and ecological drought,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Wet and Dry,Fire weather,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Wind,Mean wind speed,Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Wind,Severe wind storm,Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Wind,Tropical cyclone,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Wind,Sand and dust storm,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Snow and Ice,"Snow, glacier and ice sheet",Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Snow and Ice,Permafrost,Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Snow and Ice,"Lake, river and sea ice",Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Snow and Ice,Heavy snowfall and ice storm,Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Snow and Ice,Hail,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Snow and Ice,Snow avalanche,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Relative sea level,High confidence of increase (or more)
+East Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Coastal flood,Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Coastal erosion,Low confidence in direction of change
+East Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Marine heatwave,Medium confidence of increase (or more)
+East Antarctica,Polar Terrestrial Regions,Coastal and Oceanic,Ocean and lake acidity,Medium confidence of increase (or more)
+East Antarctica,Polar Terrestrial Regions,Other,Air pollution weather,Not broadly relevant
+East Antarctica,Polar Terrestrial Regions,Other,Atmospheric CO2 at surface,High confidence of increase (or more)
+East Antarctica,Polar Terrestrial Regions,Other,Radiation at surface,Medium confidence of decrease
+Arctic Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+Arctic Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+Arctic Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+Arctic Ocean,Oceans,,Ocean salinity,Medium confidence of decrease
+Arctic Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+Arctic Ocean,Oceans,,Sea ice,High confidence of decrease
+South Pacific Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+South Pacific Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+South Pacific Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+South Pacific Ocean,Oceans,,Ocean salinity,Medium confidence of decrease
+South Pacific Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+South Pacific Ocean,Oceans,,Sea ice,Not broadly relevant
+Equatorial Pacific Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+Equatorial Pacific Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+Equatorial Pacific Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+Equatorial Pacific Ocean,Oceans,,Ocean salinity,Low confidence in direction of change
+Equatorial Pacific Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+Equatorial Pacific Ocean,Oceans,,Sea ice,Not broadly relevant
+North Pacific Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+North Pacific Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+North Pacific Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+North Pacific Ocean,Oceans,,Ocean salinity,Medium confidence of decrease
+North Pacific Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+North Pacific Ocean,Oceans,,Sea ice,Not broadly relevant
+South Atlantic Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+South Atlantic Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+South Atlantic Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+South Atlantic Ocean,Oceans,,Ocean salinity,Medium confidence of increase (or more)
+South Atlantic Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+South Atlantic Ocean,Oceans,,Sea ice,Not broadly relevant
+Equatorial Atlantic Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+Equatorial Atlantic Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+Equatorial Atlantic Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+Equatorial Atlantic Ocean,Oceans,,Ocean salinity,Low confidence in direction of change
+Equatorial Atlantic Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+Equatorial Atlantic Ocean,Oceans,,Sea ice,Not broadly relevant
+North Atlantic Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+North Atlantic Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+North Atlantic Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+North Atlantic Ocean,Oceans,,Ocean salinity,Medium confidence of increase (or more)
+North Atlantic Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+North Atlantic Ocean,Oceans,,Sea ice,Not broadly relevant
+Equatorial Indian Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+Equatorial Indian Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+Equatorial Indian Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+Equatorial Indian Ocean,Oceans,,Ocean salinity,Medium confidence of increase (or more)
+Equatorial Indian Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+Equatorial Indian Ocean,Oceans,,Sea ice,Not broadly relevant
+South Indian Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+South Indian Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+South Indian Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+South Indian Ocean,Oceans,,Ocean salinity,Medium confidence of decrease
+South Indian Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+South Indian Ocean,Oceans,,Sea ice,Not broadly relevant
+Arabian Sea,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+Arabian Sea,Oceans,,Marine heatwave,High confidence of increase (or more)
+Arabian Sea,Oceans,,Ocean acidity,High confidence of increase (or more)
+Arabian Sea,Oceans,,Ocean salinity,Low confidence in direction of change
+Arabian Sea,Oceans,,Dissolved oxygen,Medium confidence of decrease
+Arabian Sea,Oceans,,Sea ice,Not broadly relevant
+Bay of Bengal,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+Bay of Bengal,Oceans,,Marine heatwave,High confidence of increase (or more)
+Bay of Bengal,Oceans,,Ocean acidity,High confidence of increase (or more)
+Bay of Bengal,Oceans,,Ocean salinity,Medium confidence of decrease
+Bay of Bengal,Oceans,,Dissolved oxygen,Medium confidence of decrease
+Bay of Bengal,Oceans,,Sea ice,Not broadly relevant
+Southern Ocean,Oceans,,Mean ocean temperature,High confidence of increase (or more)
+Southern Ocean,Oceans,,Marine heatwave,High confidence of increase (or more)
+Southern Ocean,Oceans,,Ocean acidity,High confidence of increase (or more)
+Southern Ocean,Oceans,,Ocean salinity,Medium confidence of decrease
+Southern Ocean,Oceans,,Dissolved oxygen,Medium confidence of decrease
+Southern Ocean,Oceans,,Sea ice,Low confidence in direction of change
