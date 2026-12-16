@@ -1,6 +1,6 @@
 # A division over the antipode covers the whole map
 
-Status: fixed (not yet committed). Found 2026-12-16, snapshot `20261215T074943Z`.
+Status: fixed. Found 2026-12-16, snapshot `20261215T074943Z`.
 
 ## Symptom
 
@@ -35,6 +35,13 @@ Other azimuthal projections passed with `--projection` (for example azimuthal eq
 - `tests/test_plotting.py` covers a division over the antipode, for a mid-latitude and a polar view, and the sea fill.
 - `CF` was rendered for all 54 regions and looked at; no map is covered by a single division.
 
-## Seen while verifying, separate and open
+## Seen while verifying, separate: straight edges in Greenland
 
-`ar6:GIC` and `ar6:NEN` show straight-edged wedges across Greenland. `Vestgronland`, `Ostgronland` and `Nordgronland` are invalid as stored and have edges 14 to 17 degrees long. The wedge is present in longitude and latitude, so it is not caused by projection. Whether it comes from the source boundaries or from the repair step has not been checked.
+`ar6:GIC` and `ar6:NEN` show straight-edged wedges across Greenland. Checked 2026-12-16: the edges come from the ThinkHazard! boundaries. Neither the repair step nor the download introduces them.
+
+- `https://www.thinkhazard.org/en/report/98.geojson`, fetched that day, has the same straight edges. After reprojection and 6-decimal rounding, all three divisions match snapshot `20261215T074943Z` to within 1e-6 degrees.
+- `Vestgronland`, `Ostgronland` and `Nordgronland` are already invalid (self-intersection) in the source, before reprojection.
+- `make_valid` changes no area and moves no vertex (to floating-point precision). It only changes the number of polygon parts.
+- The three divisions do not overlap. The straight edges are the borders between them, running inland across Greenland, so neighbours with different levels look like wedges.
+
+Nothing to fix in this tool: the maps show the boundaries as published.
