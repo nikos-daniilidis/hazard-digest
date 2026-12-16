@@ -13,8 +13,9 @@ Early (v0.0.1), command line and Python library, two data sources.
 | Works today | Planned |
 |---|---|
 | ThinkHazard! hazard levels at first-level (ADM1) granularity | More sources: IPCC Atlas, Copernicus Climate Atlas |
-| IPCC AR6 projected change of 35 climatic impact-drivers, for local use only | Side-by-side comparison of sources |
-| Versioned local snapshots and change reports | District-level (ADM2) data |
+| IPCC AR6 projected change of 35 climatic impact-drivers, for local use only | |
+| Side-by-side comparison of the two sources | District-level (ADM2) data |
+| Versioned local snapshots and change reports | |
 | Static PNG maps for the globe, 7 continents and 46 IPCC AR6 land regions | Interactive maps, hazard trends |
 
 ## Quick start
@@ -66,6 +67,7 @@ Every command has `--help`. Commands group by what you do:
 | | `hazards` | List hazard codes and names |
 | | `regions` | List region ids, names and kinds |
 | Draw maps | `plot` | Draw hazard maps from a data source |
+| | `compare` | [Draw two sources side by side](#comparing-sources) |
 
 `hazards`, `regions` and `plot` accept `--source`: `thinkhazard` (default) or [`ar6`](#ipcc-ar6-climatic-impact-driver-projections). Output of both is tab separated, one entry per line.
 
@@ -82,6 +84,32 @@ Every command has `--help`. Commands group by what you do:
 | `--dpi N` | Image resolution | 150 |
 
 Maps are written to `outputs/thinkhazard/<snapshot>/<region>/<CODE>.png`. A region only sets the view: every division is drawn and the map is cropped to the region.
+
+## Comparing sources
+
+`compare` draws two sources side by side over the same region:
+
+```bash
+hazard-digest compare thinkhazard ar6 --hazard FL --region africa
+hazard-digest compare ar6 thinkhazard --hazard aridity --region ar6:MED
+```
+
+The first source takes precedence: its unit outlines (ADM1 divisions or AR6 regions) are drawn on both maps, and `--hazard` takes its codes. Without `--hazard`, every hazard that has a match is drawn. The two maps say different things: ThinkHazard! rates the hazard level, AR6 the projected direction of change.
+
+| ThinkHazard! | AR6 |
+|---|---|
+| `FL` | `river-flood` |
+| `UF` | `pluvial-flood` |
+| `CF` | `coastal-flood` |
+| `LS` | `landslide` |
+| `CY` | `tropical-cyclone` |
+| `DG` | `hydrological-drought` (default), `aridity`, `agricultural-drought` |
+| `EH` | `extreme-heat` |
+| `WF` | `fire-weather` |
+
+`EQ`, `TS` and `VA` have no match. To see `aridity` or `agricultural-drought`, put `ar6` first. The matches are made from the hazard names and have not been checked against ThinkHazard!'s definitions.
+
+`--region`, `--snapshot`, `--projection` and `--dpi` work as for `plot`; `--out` defaults to `outputs/compare/<first>-vs-<second>`. Images are written to `<out>/<snapshot>/<region>/<hazard>.png`, where the snapshot is the ThinkHazard! one. Ocean regions cannot be compared, as ThinkHazard! has no data for them. These images contain AR6 data: keep them local and do not share them.
 
 ## Configuration and credentials
 

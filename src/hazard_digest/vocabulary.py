@@ -65,3 +65,26 @@ def no_data() -> tuple[str, str]:
 
 HAZARD_TYPES: tuple[str, ...] = tuple(hazard_names())
 LEVELS: tuple[str, ...] = tuple(level_names())
+
+
+def hazard_matches(first: str, second: str) -> dict[str, str]:
+    """Hazards of `first` that have a match in `second`.
+
+    Args:
+        first: Source whose codes are the keys.
+        second: Source whose default code for the same concept is the value.
+
+    Returns:
+        `{first code: second code}`, in the hazard order of `first`.
+
+    Raises:
+        ValueError: If a source is unknown.
+    """
+    check_source(first)
+    check_source(second)
+    found = {
+        code: entry[second][0]
+        for entry in load_reference("hazard_matches.toml")["match"]
+        for code in entry[first]
+    }
+    return {code: found[code] for code in hazard_names(first) if code in found}

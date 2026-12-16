@@ -6,7 +6,8 @@ figure stays registered globally and nothing needs closing after a save.
 
 import logging
 import math
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
 
@@ -40,7 +41,6 @@ EDGE_DARKENING = 0.72
 OUTLINE_COLOUR = "black"
 OUTLINE_WIDTH = 1.2
 REGION_EDGE_WIDTH = 0.3
-OVERLAY_WIDTH = 0.15
 GLOBE_EDGE_WIDTH = 0.2
 REGION_WIDTH_INCHES = 10.0
 GLOBE_WIDTH_INCHES = 12.0
@@ -50,6 +50,7 @@ NOTE_LINE_INCHES = 0.18
 LEGEND_ROW_INCHES = 0.22
 ONE_ROW_LEGEND_CHARS = 60
 WRAPPED_LEGEND_COLUMNS = 3
+PANEL_GAP_INCHES = 0.2
 OUTPUT_ROOT = Path("outputs")
 
 
@@ -140,54 +141,53 @@ def output_path(out_dir: Path, version: str | None, region: Region, hazard: str)
     return folder / slug / f"{hazard}.png"
 
 
-def plot_hazard(
-    layer: Layer,
-    region: Region,
-    view: View,
-    dpi: int = 150,
-    outlines: Layer | None = None,
-) -> Figure:
-    """Draw one map: a layer over a region.
+@dataclass(frozen=True)
+class _Panel:
+    """The text under one map and the room it needs."""
 
-    Args:
-        layer: What to draw. Not modified.
-        region: Region being shown.
-        view: Projection, extent and longitude window from `fit_view`.
-        dpi: Resolution of the figure.
-        outlines: A layer whose unit boundaries are drawn on top, lines only.
+    layer: Layer
+    notes: tuple[str, ...]
+    columns: int
+    footer: float
 
-    Returns:
-        The figure; the caller saves it.
-    """
-    selected = select_for_view(layer.frame, view).to_crs(view.crs)
-    is_globe = region.kind == "globe"
 
+def _panel(layer: Layer, region: Region, outlines: Layer | None) -> _Panel:
+    """Notes, legend layout and footer height of a layer's panel."""
     legend_size = len(layer.legend)
     one_row = sum(len(entry.label) for entry in layer.legend) <= ONE_ROW_LEGEND_CHARS
     columns = legend_size if one_row else WRAPPED_LEGEND_COLUMNS
     notes = list(layer.notes)
+    # Outlines of another source need their own attribution.
+    if outlines is not None and outlines.source != layer.source and outlines.outline_note:
+        notes.append(outlines.outline_note)
     if region.attribution and region.attribution not in notes:
         notes.append(region.attribution)
-
-    xmin, ymin, xmax, ymax = view.extent
-    width = GLOBE_WIDTH_INCHES if is_globe else REGION_WIDTH_INCHES
-    map_height = width * (ymax - ymin) / (xmax - xmin)
     footer = (
         FOOTER_INCHES
         + NOTE_LINE_INCHES * (len(notes) - 1)
         + LEGEND_ROW_INCHES * (math.ceil(legend_size / columns) - 1)
     )
-    height = HEADER_INCHES + map_height + footer
+    return _Panel(layer, tuple(notes), columns, footer)
 
-    figure = Figure(figsize=(width, height), dpi=dpi, facecolor="white")
-    ax = figure.add_axes((0.0, footer / height, 1.0, map_height / height))
+
+def _draw_map(
+    ax: Axes,
+    layer: Layer,
+    region: Region,
+    view: View,
+    outlines: Layer | None,
+    curved_outline: bool,
+) -> None:
+    """Draw the sea, the layer, the unit outlines and the region outline."""
+    selected = select_for_view(layer.frame, view).to_crs(view.crs)
+    xmin, ymin, xmax, ymax = view.extent
     ax.set_xlim(xmin, xmax)
     ax.set_ylim(ymin, ymax)
     ax.set_aspect("equal")
     ax.set_axis_off()
     _draw_sea(ax, region, view)
 
-    edge_width = GLOBE_EDGE_WIDTH if is_globe else REGION_EDGE_WIDTH
+    edge_width = GLOBE_EDGE_WIDTH if region.kind == "globe" else REGION_EDGE_WIDTH
     if len(selected):
         colours = {entry.category: entry.colour for entry in layer.legend}
         faces = [colours[category] for category in selected["category"]]
@@ -210,42 +210,122 @@ def plot_hazard(
     if outlines is not None:
         units = select_for_view(outlines.frame, view).to_crs(view.crs)
         if len(units):
-            units.boundary.plot(ax=ax, color=OUTLINE_COLOUR, linewidth=OVERLAY_WIDTH)
+            units.boundary.plot(ax=ax, color=OUTLINE_COLOUR, linewidth=outlines.outline_width)
     if region.outline is not None:
         shape = region.outline
-        if layer.curved_outline:
+        if curved_outline:
             shape = shapely.segmentize(shape, DENSIFY_DEGREES)
         outline = geopandas.GeoSeries([shape], crs="EPSG:4326").to_crs(view.crs)
         outline.boundary.plot(ax=ax, color=OUTLINE_COLOUR, linewidth=OUTLINE_WIDTH)
     ax.set_xlim(xmin, xmax)
     ax.set_ylim(ymin, ymax)
 
-    ax.set_title(f"{layer.title}: {region_title(region)}", fontsize=14, pad=10)
 
-    patches = [
-        Patch(
-            facecolor=entry.colour,
-            edgecolor=_edge_colour(entry.colour),
-            hatch=entry.hatch,
-            label=entry.label,
+def _draw_figure(
+    layers: Sequence[Layer],
+    region: Region,
+    view: View,
+    dpi: int,
+    outlines: Layer | None,
+) -> Figure:
+    """One panel per layer, side by side over the same view."""
+    panels = [_panel(layer, region, outlines) for layer in layers]
+    curved = any(layer.curved_outline for layer in layers)
+    xmin, ymin, xmax, ymax = view.extent
+    width = GLOBE_WIDTH_INCHES if region.kind == "globe" else REGION_WIDTH_INCHES
+    map_height = width * (ymax - ymin) / (xmax - xmin)
+    footer = max(panel.footer for panel in panels)
+    height = HEADER_INCHES + map_height + footer
+    total = width * len(panels) + PANEL_GAP_INCHES * (len(panels) - 1)
+
+    figure = Figure(figsize=(total, height), dpi=dpi, facecolor="white")
+    for position, panel in enumerate(panels):
+        layer = panel.layer
+        left = position * (width + PANEL_GAP_INCHES) / total
+        centre = left + width / total / 2
+        ax = figure.add_axes((left, footer / height, width / total, map_height / height))
+        _draw_map(ax, layer, region, view, outlines, curved)
+        ax.set_title(f"{layer.title}: {region_title(region)}", fontsize=14, pad=10)
+
+        patches = [
+            Patch(
+                facecolor=entry.colour,
+                edgecolor=_edge_colour(entry.colour),
+                hatch=entry.hatch,
+                label=entry.label,
+            )
+            for entry in layer.legend
+        ]
+        legend = figure.legend(
+            handles=patches,
+            title=layer.legend_title,
+            loc="upper center",
+            bbox_to_anchor=(centre, (footer - 0.05) / height),
+            ncol=panel.columns,
+            frameon=False,
+            fontsize=10,
         )
-        for entry in layer.legend
-    ]
-    legend = figure.legend(
-        handles=patches,
-        title=layer.legend_title,
-        loc="upper center",
-        bbox_to_anchor=(0.5, (footer - 0.05) / height),
-        ncol=columns,
-        frameon=False,
-        fontsize=10,
-    )
-    figure.add_artist(legend)
+        figure.add_artist(legend)
 
-    figure.text(
-        0.5, 0.1 / height, "\n".join(notes), ha="center", va="bottom", fontsize=7, color="#555555"
-    )
+        figure.text(
+            centre,
+            0.1 / height,
+            "\n".join(panel.notes),
+            ha="center",
+            va="bottom",
+            fontsize=7,
+            color="#555555",
+        )
     return figure
+
+
+def plot_hazard(
+    layer: Layer,
+    region: Region,
+    view: View,
+    dpi: int = 150,
+    outlines: Layer | None = None,
+) -> Figure:
+    """Draw one map: a layer over a region.
+
+    Args:
+        layer: What to draw. Not modified.
+        region: Region being shown.
+        view: Projection, extent and longitude window from `fit_view`.
+        dpi: Resolution of the figure.
+        outlines: A layer whose unit boundaries are drawn on top, lines only.
+
+    Returns:
+        The figure; the caller saves it.
+    """
+    return _draw_figure([layer], region, view, dpi, outlines)
+
+
+def plot_comparison(
+    first: Layer, second: Layer, region: Region, view: View, dpi: int = 150
+) -> Figure:
+    """Draw two layers side by side over one region.
+
+    The unit boundaries of `first` are drawn on both panels. Each panel keeps
+    its own title, legend and notes.
+
+    Args:
+        first: Left panel; takes precedence. Not modified.
+        second: Right panel. Not modified.
+        region: Region being shown.
+        view: Projection, extent and longitude window from `fit_view`.
+        dpi: Resolution of the figure.
+
+    Returns:
+        The figure; the caller saves it.
+    """
+    return _draw_figure([first, second], region, view, dpi, first)
+
+
+def _save(figure: Figure, path: Path, dpi: int) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=dpi, bbox_inches="tight", facecolor="white")
+    logger.info("wrote %s", path)
 
 
 def plot_hazards(
@@ -288,8 +368,53 @@ def plot_hazards(
             figure = plot_hazard(layer, region, views[region.id], dpi)
             root = out_dir if out_dir is not None else OUTPUT_ROOT / layer.source
             path = output_path(root, layer.version, region, layer.hazard)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            figure.savefig(path, dpi=dpi, bbox_inches="tight", facecolor="white")
+            _save(figure, path, dpi)
             written.append(path)
-            logger.info("wrote %s", path)
+    return written
+
+
+def plot_comparisons(
+    pairs: Iterable[tuple[Layer, Layer]],
+    regions: Iterable[str] = ("globe",),
+    out_dir: Path | None = None,
+    projection: str | None = None,
+    dpi: int = 150,
+) -> list[Path]:
+    """Write one two-panel PNG per region and pair of layers.
+
+    Args:
+        pairs: Layers to compare; the first of each pair takes precedence and
+            names the file.
+        regions: Region ids (`globe`, `africa`, `ar6:SAH`, ...).
+        out_dir: Output root; by default `outputs/compare/<first>-vs-<second>`.
+            Below it, files are under the snapshot id of whichever layer has one.
+        projection: Any CRS `pyproj` accepts, replacing the default projection.
+        dpi: Resolution of the PNGs.
+
+    Returns:
+        The files written.
+
+    Raises:
+        ValueError: A region is unknown or has no data in one of the sources, or
+            the projection is invalid. Raised before any file is written.
+    """
+    wanted = list(pairs)
+    ids = list(dict.fromkeys(regions))
+    # Looked up for every source: a region must have data in both.
+    for source in dict.fromkeys(layer.source for pair in wanted for layer in pair):
+        for region_id in ids:
+            get_region(region_id, source)
+    chosen = [get_region(r, wanted[0][0].source) for r in ids] if wanted else []
+    views = {region.id: fit_view(region, projection) for region in chosen}
+
+    written = []
+    for region in chosen:
+        for first, second in wanted:
+            figure = plot_comparison(first, second, region, views[region.id], dpi)
+            root = out_dir if out_dir is not None else (
+                OUTPUT_ROOT / "compare" / f"{first.source}-vs-{second.source}"
+            )
+            path = output_path(root, first.version or second.version, region, first.hazard)
+            _save(figure, path, dpi)
+            written.append(path)
     return written

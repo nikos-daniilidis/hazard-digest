@@ -42,6 +42,11 @@ CITATION_TEXT = (
     "doi:10.1017/9781009157896.002 · arrows, asterisks and footnotes left out"
 )
 LICENCE_TEXT = "CC BY-NC-ND 4.0, local use only, do not share"
+OUTLINE_TEXT = (
+    "Lines: IPCC AR6 WGI reference regions (Iturbide et al. 2022, CC BY 4.0)"
+)
+# Few, large units, so their lines can be heavier than those of divisions.
+OUTLINE_WIDTH = 0.6
 
 
 def ar6_layers(data: Ar6CidData, hazards: Sequence[str]) -> list[Layer]:
@@ -108,6 +113,8 @@ def ar6_layers(data: Ar6CidData, hazards: Sequence[str]) -> list[Layer]:
                 legend_title=LEGEND_TITLE,
                 notes=tuple(notes),
                 curved_outline=True,
+                outline_note=OUTLINE_TEXT,
+                outline_width=OUTLINE_WIDTH,
             )
         )
     return layers

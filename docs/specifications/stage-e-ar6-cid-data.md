@@ -83,10 +83,17 @@ Code: `layers.py` (`Layer`, `LegendEntry`, `Adapter`), `sources/adapters.py` (th
 
 Design under "Comparison" below. Needs E3.
 
-- [ ] `reference/hazard_matches.toml`
-- [ ] `compare` command drawing two panels
-- [ ] Render and inspect by hand
-- [ ] README
+- [x] `reference/hazard_matches.toml`
+- [x] `compare` command drawing two panels
+- [x] Render and inspect by hand
+- [x] README
+
+Code: `plotting.py` (`plot_comparison`, `plot_comparisons`), `vocabulary.hazard_matches`, `_compare` in `cli.py`, tests in `tests/test_compare.py`.
+
+Open issues, to revisit:
+
+- ADM1 outlines are dense on the AR6 panel (globe, Europe) and darken the colours where divisions are small. A thinner line (about 0.08 pt instead of 0.15) would help.
+- With `ar6` first, the AR6 panel shows region shapes but no land, as there is no coastline layer. It is harder to read than the reverse order, especially for Africa.
 
 ## Maps
 
@@ -147,16 +154,16 @@ hazard-digest plot --source ar6 --hazard river-flood --region africa
 hazard-digest compare ar6 thinkhazard --hazard river-flood --region africa
 ```
 
-`compare` takes exactly two sources and draws one panel for each, in the order given, over the same view. The first source takes precedence:
+`compare` takes exactly two different sources and draws one panel for each, side by side in the order given, over the same view. The first source takes precedence:
 
 - Its data unit outlines are drawn on both panels (lines only; colours are unaffected). ADM1 lines need to be very thin.
-- `--hazard` takes its hazard codes.
+- `--hazard` takes its hazard codes. Without it, every hazard with a match is drawn and the others are logged as skipped.
 
-Each panel keeps its own title, legend and notes. Output is `outputs/compare/<first>-vs-<second>/<region>/<hazard>.png`, where `<hazard>` is the first source's code.
+Each panel keeps its own title, legend and notes; the second also says whose outlines it shows. Output is `outputs/compare/<first>-vs-<second>/<snapshot>/<region>/<hazard>.png`, where `<hazard>` is the first source's code and `<snapshot>` the ThinkHazard! snapshot id, so that a newer snapshot does not overwrite older images. A region must have data in both sources, so ocean regions are rejected.
 
 ### Hazard matches
 
-`reference/hazard_matches.toml` is our own list, with one entry per hazard concept and the codes of each source. It does not use `cid_eu_taxonomy.csv`, which is unreviewed and too coarse for drought.
+`reference/hazard_matches.toml` is our own list, with one entry per hazard concept and the codes of each source, the default first. The alternates in the third column below are reachable only with `ar6` as the first source. It does not use `cid_eu_taxonomy.csv`, which is unreviewed and too coarse for drought.
 
 | ThinkHazard! | AR6 default | AR6 also accepted |
 |---|---|---|

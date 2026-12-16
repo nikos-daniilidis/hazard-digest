@@ -1,4 +1,4 @@
-"""Command line interface: `fetch`, `list`, `plot`, `regions` and `hazards`."""
+"""Command line interface: `fetch`, `list`, `plot`, `compare`, `regions` and `hazards`."""
 
 import argparse
 import dataclasses
@@ -9,7 +9,7 @@ from pathlib import Path
 
 from hazard_digest.config import DEFAULT_CONFIG_PATH, HAZARD_TYPES, load_config
 from hazard_digest.http import FetchError
-from hazard_digest.plotting import OUTPUT_ROOT, plot_hazards
+from hazard_digest.plotting import OUTPUT_ROOT, plot_comparisons, plot_hazards
 from hazard_digest.regions import list_regions
 from hazard_digest.snapshots import CHANGES_FILE, SnapshotError, list_snapshots
 from hazard_digest.sources.adapters import get_adapter
@@ -20,7 +20,7 @@ from hazard_digest.sources.thinkhazard_snapshot import (
     save_thinkhazard,
     summarise,
 )
-from hazard_digest.vocabulary import DEFAULT_SOURCE, hazard_names
+from hazard_digest.vocabulary import DEFAULT_SOURCE, hazard_matches, hazard_names
 
 DATA_DIR = Path("data")
 logger = logging.getLogger(__name__)
@@ -37,14 +37,24 @@ def _parser() -> argparse.ArgumentParser:
     commands.add_parser("list", help="list saved snapshots")
     plot = commands.add_parser("plot", help="draw hazard maps from a data source")
     plot.add_argument("--source", default=DEFAULT_SOURCE, help=f"data source (default: {DEFAULT_SOURCE})")
-    plot.add_argument(
-        "--region", action="append", metavar="ID", help="globe, a continent or ar6:<ACRONYM>; repeatable (default: globe)"
-    )
     plot.add_argument("--hazard", nargs="+", metavar="TYPE", help="hazard types (default: all)")
-    plot.add_argument("--snapshot", help="ThinkHazard! snapshot id (default: latest full-scope snapshot)")
     plot.add_argument("--out", type=Path, help=f"output root (default: {OUTPUT_ROOT}/<source>)")
-    plot.add_argument("--projection", help="any CRS pyproj accepts, replacing the default")
-    plot.add_argument("--dpi", type=int, default=150)
+    compare = commands.add_parser("compare", help="draw two data sources side by side")
+    compare.add_argument("first", help="left panel; its outlines and hazard codes are used")
+    compare.add_argument("second", help="right panel")
+    compare.add_argument(
+        "--hazard", nargs="+", metavar="TYPE", help="hazard codes of the first source (default: all with a match)"
+    )
+    compare.add_argument(
+        "--out", type=Path, help=f"output root (default: {OUTPUT_ROOT}/compare/<first>-vs-<second>)"
+    )
+    for command in (plot, compare):
+        command.add_argument(
+            "--region", action="append", metavar="ID", help="globe, a continent or ar6:<ACRONYM>; repeatable (default: globe)"
+        )
+        command.add_argument("--snapshot", help="ThinkHazard! snapshot id (default: latest full-scope snapshot)")
+        command.add_argument("--projection", help="any CRS pyproj accepts, replacing the default")
+        command.add_argument("--dpi", type=int, default=150)
     regions = commands.add_parser("regions", help="list the regions that can be plotted")
     regions.add_argument("--source", default=DEFAULT_SOURCE, help=f"data source (default: {DEFAULT_SOURCE})")
     hazards = commands.add_parser("hazards", help="list the hazard types of a data source")
@@ -123,6 +133,44 @@ def _plot(args: argparse.Namespace) -> int:
     return 0
 
 
+def _compare(args: argparse.Namespace) -> int:
+    first, second = get_adapter(args.first), get_adapter(args.second)
+    if args.first == args.second:
+        raise ValueError("compare needs two different sources")
+    matches = hazard_matches(args.first, args.second)
+    hazards = list(dict.fromkeys(args.hazard or matches))
+    unknown = [h for h in hazards if h not in first.hazard_codes]
+    if unknown:
+        raise ValueError(f"Unknown or unavailable hazard types: {', '.join(unknown)}")
+    unmatched = [h for h in hazards if h not in matches]
+    if unmatched:
+        raise ValueError(f"No match in {args.second} for: {', '.join(unmatched)}")
+    if not args.hazard:
+        skipped = [h for h in first.hazard_codes if h not in matches]
+        logger.info("no match in %s, skipped: %s", args.second, ", ".join(skipped))
+    if args.snapshot and not (first.versioned or second.versioned):
+        raise ValueError("Neither source has snapshots")
+
+    others = list(dict.fromkeys(matches[h] for h in hazards))
+    left, right = (
+        {
+            layer.hazard: layer
+            for layer in adapter.load(codes, DATA_DIR, args.snapshot if adapter.versioned else None)
+        }
+        for adapter, codes in ((first, hazards), (second, others))
+    )
+    files = plot_comparisons(
+        [(left[h], right[matches[h]]) for h in hazards],
+        regions=args.region or ["globe"],
+        out_dir=args.out,
+        projection=args.projection,
+        dpi=args.dpi,
+    )
+    for file in files:
+        print(file)
+    return 0
+
+
 def _regions(args: argparse.Namespace) -> int:
     for region in list_regions(args.source):
         print(f"{region.id}\t{region.name}\t{region.kind}")
@@ -157,6 +205,8 @@ def main(argv: list[str] | None = None) -> int:
             return _fetch(args)
         if args.command == "plot":
             return _plot(args)
+        if args.command == "compare":
+            return _compare(args)
         if args.command == "regions":
             return _regions(args)
         return _hazards(args) if args.command == "hazards" else _list()

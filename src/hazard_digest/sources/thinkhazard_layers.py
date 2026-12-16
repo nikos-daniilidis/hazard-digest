@@ -16,6 +16,7 @@ LEVEL_COLOURS = dict(zip(level_names(), ("#ffffb2", "#fecc5c", "#fd8d3c", "#e31a
 NO_DATA_COLOUR = "#d0d0d0"
 SOURCE_TEXT = "Source: ThinkHazard! (GFDRR), ADM1 hazard levels"
 LEGEND_TITLE = "Hazard level"
+OUTLINE_TEXT = "Lines: ADM1 divisions, ThinkHazard! (GFDRR)"
 
 
 def level_categories(levels: Iterable[object]) -> list[str]:
@@ -65,6 +66,7 @@ def thinkhazard_layers(processed: ProcessedData, hazard_types: Iterable[str]) ->
                 legend_title=LEGEND_TITLE,
                 notes=(f"{SOURCE_TEXT} · snapshot {snapshot_id}",),
                 version=snapshot_id,
+                outline_note=OUTLINE_TEXT,
             )
         )
     return layers

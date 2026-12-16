@@ -1,0 +1,37 @@
+# Which hazards of the sources stand for the same concept, for `compare`.
+# Hazard Digest's own list, made from the hazard names and not checked against
+# ThinkHazard!'s definitions. Each source lists its codes; the first one is the
+# default when the other source is compared to it. A hazard that is not listed
+# (ThinkHazard! EQ, TS, VA; most AR6 drivers) has no match.
+
+[[match]]
+thinkhazard = ["FL"]
+ar6 = ["river-flood"]
+
+[[match]]
+thinkhazard = ["UF"]
+ar6 = ["pluvial-flood"]
+
+[[match]]
+thinkhazard = ["CF"]
+ar6 = ["coastal-flood"]
+
+[[match]]
+thinkhazard = ["LS"]
+ar6 = ["landslide"]
+
+[[match]]
+thinkhazard = ["CY"]
+ar6 = ["tropical-cyclone"]
+
+[[match]]
+thinkhazard = ["DG"]
+ar6 = ["hydrological-drought", "aridity", "agricultural-drought"]
+
+[[match]]
+thinkhazard = ["EH"]
+ar6 = ["extreme-heat"]
+
+[[match]]
+thinkhazard = ["WF"]
+ar6 = ["fire-weather"]

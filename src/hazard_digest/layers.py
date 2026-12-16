@@ -37,6 +37,9 @@ class Layer:
         version: Snapshot id, or None for data that is not versioned.
         curved_outline: The unit edges are straight in longitude and latitude,
             so a region outline drawn over them must be densified to match.
+        outline_note: Says whose unit boundaries are drawn, for a map of another
+            layer that shows them.
+        outline_width: Line width of those boundaries, in points.
     """
 
     source: str
@@ -48,6 +51,8 @@ class Layer:
     notes: tuple[str, ...]
     version: str | None = None
     curved_outline: bool = False
+    outline_note: str | None = None
+    outline_width: float = 0.15
 
 
 @dataclass(frozen=True)
@@ -58,8 +63,11 @@ class Adapter:
         hazard_codes: The hazards the source has, in listing order.
         covers_ocean: Whether ocean regions can be plotted for it.
         load: `(hazard_codes, data_dir, snapshot_id)` to one layer per code.
+        versioned: Whether the data has snapshots; `load` rejects a snapshot id
+            otherwise.
     """
 
     hazard_codes: tuple[str, ...]
     covers_ocean: bool
     load: Callable[[Sequence[str], Path, str | None], list[Layer]]
+    versioned: bool = False
