@@ -1,6 +1,6 @@
 # Stage E: IPCC AR6 climatic impact-driver projections
 
-Adds the projected direction of change of climatic impact-drivers (CIDs) per region, from Table TS.5 of the IPCC AR6 WGI Technical Summary. Each group (E1, E2, E3) is one session.
+Adds the projected direction of change of climatic impact-drivers (CIDs) per region, from Table TS.5 of the IPCC AR6 WGI Technical Summary. Each group (E1 to E4) is one session.
 
 ## Decisions
 
@@ -66,6 +66,102 @@ A missing file raises `FileNotFoundError`. Each of these raises `ValueError`, na
 
 Row counts are checked by a test on the committed files, not by the loader.
 
-### E3. Maps
+### E3. Map layers and AR6 maps
 
-- [ ] Local map output only (see "Sharing restriction")
+Design under "Maps" below.
+
+- [ ] `Layer` object, one adapter per source, and a renderer that knows no source; ThinkHazard! maps look as before
+- [ ] `reference/ar6_hazards.toml`, and `ar6` as a source of `hazards` and `regions`
+- [ ] AR6 adapter and `plot --source ar6`, with local output only (see "Sharing restriction")
+- [ ] Ocean regions plottable for AR6 only
+- [ ] Render and inspect by hand; check the colours with the `dataviz` skill
+- [ ] README
+
+### E4. Side-by-side comparison
+
+Design under "Comparison" below. Needs E3.
+
+- [ ] `reference/hazard_matches.toml`
+- [ ] `compare` command drawing two panels
+- [ ] Render and inspect by hand
+- [ ] README
+
+## Maps
+
+### Views and data units
+
+A region (globe, continent or AR6 region) sets only the view, as in [stage D](stage-d-data-visualization.md). Each source is coloured at its own data unit: ADM1 divisions for ThinkHazard!, AR6 reference regions for AR6. Nothing is aggregated to, or repainted on, another source's units.
+
+### Layers
+
+Each source has an adapter that loads its data and returns one `Layer` per hazard:
+
+```python
+@dataclass(frozen=True)
+class Layer:
+    source: str                      # "thinkhazard", "ar6"
+    hazard: str                      # the source's own code: "FL", "river-flood"
+    frame: GeoDataFrame              # shape and category per data unit, in draw order
+    legend: tuple[LegendEntry, ...]  # category, label, colour, in legend order
+    title: str                       # e.g. "River flood hazard level"
+    notes: tuple[str, ...]           # attribution, scenario period, disclaimer
+    version: str | None              # snapshot id; None for AR6
+```
+
+- An adapter also declares its hazard codes and whether it covers ocean regions. Adapters are registered in a plain dictionary by source name.
+- The renderer draws a layer on a panel, optionally with the unit outlines of another layer. `plot_hazard` and `plot_hazards` change signature to suit.
+- Output is `outputs/<source>/[<version>/]<region>/<hazard>.png`, so ThinkHazard! paths do not change.
+
+### AR6 layer
+
+The adapter joins the table to the region outlines in memory. The loader and the committed files do not change. `reference/ar6_hazards.toml` pairs a short code (`river-flood`, `fire-weather`) with each of the table's driver names.
+
+| Topic | Decision |
+|---|---|
+| Colours | Purple for decrease and orange for increase, darker for high confidence. Not red and green, as an increase is not always bad |
+| Low confidence in direction | Pale neutral |
+| Not broadly relevant | White with hatching, unlike "no data" (grey) |
+| Legend wording | The table's own category names |
+| Ocean regions | Drivers found only for ocean regions colour the oceans. "Marine heatwave", given for both, colours land and ocean |
+| Five regions without outlines | Left out, with a note on the map. No shapes are made up |
+| Notes on every map | "Projected change, mid-21st century", the scenarios, the IPCC citation, and "CC BY-NC-ND 4.0, local use only, do not share" |
+| Default run | `plot --source ar6` without `--hazard` draws every driver for the globe |
+
+### CLI
+
+`plot --source` picks the source and defaults to `thinkhazard`:
+
+```bash
+hazard-digest plot --source ar6 --hazard river-flood --region africa
+```
+
+## Comparison
+
+```bash
+hazard-digest compare ar6 thinkhazard --hazard river-flood --region africa
+```
+
+`compare` takes exactly two sources and draws one panel for each, in the order given, over the same view. The first source takes precedence:
+
+- Its data unit outlines are drawn on both panels (lines only; colours are unaffected). ADM1 lines need to be very thin.
+- `--hazard` takes its hazard codes.
+
+Each panel keeps its own title, legend and notes. Output is `outputs/compare/<first>-vs-<second>/<region>/<hazard>.png`, where `<hazard>` is the first source's code.
+
+### Hazard matches
+
+`reference/hazard_matches.toml` is our own list, with one entry per hazard concept and the codes of each source. It does not use `cid_eu_taxonomy.csv`, which is unreviewed and too coarse for drought.
+
+| ThinkHazard! | AR6 default | AR6 also accepted |
+|---|---|---|
+| `FL` River flood | River flood | |
+| `UF` Urban flood | Heavy precipitation and pluvial flood | |
+| `CF` Coastal flood | Coastal flood | |
+| `LS` Landslide | Landslide | |
+| `CY` Cyclone | Tropical cyclone | |
+| `DG` Water scarcity | Hydrological drought | Aridity, Agricultural and ecological drought |
+| `EH` Extreme heat | Extreme heat | |
+| `WF` Wildfire | Fire weather | |
+| `EQ`, `TS`, `VA` | none | |
+
+A hazard without a match in the second source stops `compare` with a message. The matches come from the hazard names and have not been checked against ThinkHazard!'s definitions.
