@@ -92,6 +92,14 @@ def ar6_outlines() -> geopandas.GeoDataFrame:
         return geopandas.read_file(file).set_index("Acronym")
 
 
+@cache
+def land_polygons() -> geopandas.GeoDataFrame:
+    """Natural Earth 50m land in EPSG:4326, for coastlines. Do not modify."""
+    path = resources.files("hazard_digest.reference").joinpath("ne_50m_land.geojson")
+    with resources.as_file(path) as file:
+        return geopandas.read_file(file)[["geometry"]]
+
+
 def _join_at_antimeridian(shape: BaseGeometry) -> BaseGeometry:
     """Move the western part of a shape cut at 180 degrees east of it, and merge."""
     west, _, east, _ = shape.bounds

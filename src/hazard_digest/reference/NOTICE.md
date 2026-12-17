@@ -13,3 +13,15 @@ IPCC AR6 WGI reference regions, version 4, copied verbatim.
 Only the data file is used, not the Atlas code (Apache-2.0).
 
 `ar6_regions.toml` lists the acronyms and types from this file, with display names written out from the Atlas full names.
+
+## ne_50m_land.geojson
+
+Natural Earth 50m land polygons (physical vectors), version 5.1.2, copied verbatim.
+
+- Source: https://github.com/nvkelso/natural-earth-vector/blob/f1890d9f152c896d250a77557a5751a93d494776/geojson/ne_50m_land.geojson
+- Repository: nvkelso/natural-earth-vector, tag `v5.1.2`, commit `f1890d9f152c896d250a77557a5751a93d494776`
+- SHA-256: `e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b`
+- Licence: public domain, no permission needed (https://www.naturalearthdata.com/about/terms-of-use/)
+- Credit: Made with Natural Earth.
+
+Used for the coastline on AR6 maps.

@@ -32,7 +32,6 @@ CATEGORY_STYLES: dict[str, tuple[str, str | None]] = dict(
         strict=True,
     )
 )
-NOT_ASSESSED = LegendEntry("not-assessed", "Not assessed", "#bdbdbd")
 LEGEND_TITLE = "Projected change"
 PERIOD_TEXT = (
     "Projected change, mid-21st century · RCP4.5 / SSP2-4.5 / SRES A1B or above"
@@ -45,6 +44,8 @@ LICENCE_TEXT = "CC BY-NC-ND 4.0, local use only, do not share"
 OUTLINE_TEXT = (
     "Lines: IPCC AR6 WGI reference regions (Iturbide et al. 2022, CC BY 4.0)"
 )
+COASTLINE_TEXT = "Coastline: Natural Earth (public domain)"
+OCEAN_ONLY_TEXT = "Land is not assessed for this driver (ocean regions only)"
 # Few, large units, so their lines can be heavier than those of divisions.
 OUTLINE_WIDTH = 0.6
 
@@ -52,9 +53,9 @@ OUTLINE_WIDTH = 0.6
 def ar6_layers(data: Ar6CidData, hazards: Sequence[str]) -> list[Layer]:
     """One layer per climatic impact-driver.
 
-    Regions without an outline are left out and named in the notes. A driver
-    that the table gives for ocean regions only also gets the land regions, as
-    "Not assessed", so that land stays visible.
+    Regions without an outline are left out and named in the notes. Land comes
+    from the coastline layer, so a driver that the table gives for ocean regions
+    only draws no land regions and says so in a note.
 
     Args:
         data: Output of `load_ar6_cid`. Not modified.
@@ -75,7 +76,6 @@ def ar6_layers(data: Ar6CidData, hazards: Sequence[str]) -> list[Layer]:
     codes = dict(zip(data.region_codes["region"], data.region_codes["ar6_code"], strict=True))
     table = data.table.assign(code=data.table["Region"].map(codes))
     outlines = ar6_outlines().geometry
-    land = [c for c in dict.fromkeys(table.loc[table["CID type"] != "", "code"]) if c]
     categories = tuple(
         LegendEntry(category, category, colour, hatch)
         for category, (colour, hatch) in CATEGORY_STYLES.items()
@@ -85,10 +85,7 @@ def ar6_layers(data: Ar6CidData, hazards: Sequence[str]) -> list[Layer]:
     for hazard in wanted:
         rows = table[table["Climatic impact-driver"] == names[hazard]]
         units = list(zip(rows["code"], rows["Category"], strict=True))
-        legend = categories
-        if (rows["CID type"] == "").all():
-            units = [(code, NOT_ASSESSED.category) for code in land] + units
-            legend = (*categories, NOT_ASSESSED)
+        ocean_only = bool((rows["CID type"] == "").all())
         drawn = [(code, category) for code, category in units if code]
         frame = geopandas.GeoDataFrame(
             {"ar6_code": [c for c, _ in drawn], "category": [c for _, c in drawn]},
@@ -98,7 +95,9 @@ def ar6_layers(data: Ar6CidData, hazards: Sequence[str]) -> list[Layer]:
             crs="EPSG:4326",
         )
 
-        notes = [PERIOD_TEXT, CITATION_TEXT, AR6_ATTRIBUTION]
+        notes = [PERIOD_TEXT, CITATION_TEXT, AR6_ATTRIBUTION, COASTLINE_TEXT]
+        if ocean_only:
+            notes.append(OCEAN_ONLY_TEXT)
         missing = rows.loc[rows["code"] == "", "Region"]
         if len(missing):
             notes.append(f"Not shown, no region outline: {', '.join(missing)}")
@@ -108,13 +107,14 @@ def ar6_layers(data: Ar6CidData, hazards: Sequence[str]) -> list[Layer]:
                 source=SOURCE,
                 hazard=hazard,
                 frame=frame,
-                legend=legend,
+                legend=categories,
                 title=f"{names[hazard]}: projected change",
                 legend_title=LEGEND_TITLE,
                 notes=tuple(notes),
                 curved_outline=True,
                 outline_note=OUTLINE_TEXT,
                 outline_width=OUTLINE_WIDTH,
+                land=True,
             )
         )
     return layers

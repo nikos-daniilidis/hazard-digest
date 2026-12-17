@@ -40,6 +40,8 @@ class Layer:
         outline_note: Says whose unit boundaries are drawn, for a map of another
             layer that shows them.
         outline_width: Line width of those boundaries, in points.
+        land: Draw the Natural Earth land under the units and its coastline over
+            them, for data units that do not show where the land is.
     """
 
     source: str
@@ -53,6 +55,7 @@ class Layer:
     curved_outline: bool = False
     outline_note: str | None = None
     outline_width: float = 0.15
+    land: bool = False
 
 
 @dataclass(frozen=True)

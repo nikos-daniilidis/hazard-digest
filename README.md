@@ -94,7 +94,7 @@ hazard-digest compare thinkhazard ar6 --hazard FL --region africa
 hazard-digest compare ar6 thinkhazard --hazard aridity --region ar6:MED
 ```
 
-The first source takes precedence: its unit outlines (ADM1 divisions or AR6 regions) are drawn on both maps, and `--hazard` takes its codes. Without `--hazard`, every hazard that has a match is drawn. The two maps say different things: ThinkHazard! rates the hazard level, AR6 the projected direction of change.
+The first source takes precedence: its unit outlines (ADM1 divisions or AR6 regions) are drawn on both maps, and `--hazard` takes its codes. `--outlines <source>` draws the outlines of either source instead, for example `compare ar6 thinkhazard --outlines thinkhazard` shows the ADM1 lines on both maps. Without `--hazard`, every hazard that has a match is drawn. The two maps say different things: ThinkHazard! rates the hazard level, AR6 the projected direction of change.
 
 | ThinkHazard! | AR6 |
 |---|---|
@@ -176,6 +176,7 @@ The vocabularies (hazard types and levels, AR6 regions, continent view boxes) ar
 | Data | Source | Terms |
 |---|---|---|
 | Hazard levels and ADM1 boundaries | [ThinkHazard!](https://www.thinkhazard.org) by GFDRR | Check the ThinkHazard! site for its terms of use and for what the levels mean. Maps carry a "Source: ThinkHazard! (GFDRR)" note |
+| Coastlines | Natural Earth 50m land | Public domain. Source and checksum are in `src/hazard_digest/reference/NOTICE.md` |
 | AR6 region outlines | IPCC AR6 WGI reference regions | CC BY 4.0. Iturbide, M., et al. (2022), *Implementation of FAIR principles in the IPCC: the WGI AR6 Atlas repository*, Scientific Data 9, 629. Source and checksum are in `src/hazard_digest/reference/NOTICE.md` |
 
 The Hazard Digest code is released under the [MIT licence](LICENSE). The licence does not cover the data: the files in `data/assets/` and `src/hazard_digest/reference/` that come from others, or that are listed below, keep their own terms.
@@ -192,7 +193,7 @@ hazard-digest plot --source ar6       # every driver for the globe
 
 **These maps are for local use only: do not share them.** They are adapted from CC BY-NC-ND 4.0 material. Maps are written to `outputs/ar6/<region>/<code>.png`, which git ignores.
 
-Each AR6 reference region gets one colour: orange for a projected increase and purple for a decrease (darker for high confidence), pale neutral for low confidence in the direction, hatched white where not broadly relevant. `ar6` also covers the 12 ocean regions, such as `ar6:SOO`. On maps of ocean-only drivers the land is grey, "Not assessed". North Africa, Pacific and the three "Arctic ..." regions of the table have no outline and are not drawn. The maps have no coastlines.
+Each AR6 reference region gets one colour: orange for a projected increase and purple for a decrease (darker for high confidence), pale neutral for low confidence in the direction, hatched white where not broadly relevant. `ar6` also covers the 12 ocean regions, such as `ar6:SOO`. AR6 maps show Natural Earth land, as a pale fill under the regions with a thin coastline over them; on maps of ocean-only drivers the land is only that pale fill, and a note says it is not assessed. North Africa, Pacific and the three "Arctic ..." regions of the table have no outline and are not drawn.
 
 The data can also be loaded from Python:
 

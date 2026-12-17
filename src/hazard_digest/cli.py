@@ -48,6 +48,9 @@ def _parser() -> argparse.ArgumentParser:
     compare.add_argument(
         "--out", type=Path, help=f"output root (default: {OUTPUT_ROOT}/compare/<first>-vs-<second>)"
     )
+    compare.add_argument(
+        "--outlines", metavar="SOURCE", help="source whose unit outlines are drawn on both panels (default: the first)"
+    )
     for command in (plot, compare):
         command.add_argument(
             "--region", action="append", metavar="ID", help="globe, a continent or ar6:<ACRONYM>; repeatable (default: globe)"
@@ -137,6 +140,8 @@ def _compare(args: argparse.Namespace) -> int:
     first, second = get_adapter(args.first), get_adapter(args.second)
     if args.first == args.second:
         raise ValueError("compare needs two different sources")
+    if args.outlines not in (None, args.first, args.second):
+        raise ValueError(f"--outlines must be {args.first} or {args.second}, not {args.outlines}")
     matches = hazard_matches(args.first, args.second)
     hazards = list(dict.fromkeys(args.hazard or matches))
     unknown = [h for h in hazards if h not in first.hazard_codes]
@@ -165,6 +170,7 @@ def _compare(args: argparse.Namespace) -> int:
         out_dir=args.out,
         projection=args.projection,
         dpi=args.dpi,
+        outlines=args.outlines,
     )
     for file in files:
         print(file)

@@ -31,6 +31,7 @@ from hazard_digest.regions import (
     drawable_area,
     fit_view,
     get_region,
+    land_polygons,
     window_box,
 )
 
@@ -40,6 +41,9 @@ SEA_COLOUR = "#dbeaf5"
 EDGE_DARKENING = 0.72
 OUTLINE_COLOUR = "black"
 OUTLINE_WIDTH = 1.2
+LAND_COLOUR = "#f6f4ee"
+COAST_COLOUR = "#6b6b6b"
+COAST_WIDTH = 0.4
 REGION_EDGE_WIDTH = 0.3
 GLOBE_EDGE_WIDTH = 0.2
 REGION_WIDTH_INCHES = 10.0
@@ -178,7 +182,7 @@ def _draw_map(
     outlines: Layer | None,
     curved_outline: bool,
 ) -> None:
-    """Draw the sea, the layer, the unit outlines and the region outline."""
+    """Draw the sea, land, the layer, coastline, unit outlines and region outline."""
     selected = select_for_view(layer.frame, view).to_crs(view.crs)
     xmin, ymin, xmax, ymax = view.extent
     ax.set_xlim(xmin, xmax)
@@ -186,6 +190,11 @@ def _draw_map(
     ax.set_aspect("equal")
     ax.set_axis_off()
     _draw_sea(ax, region, view)
+    land = (
+        select_for_view(land_polygons(), view).to_crs(view.crs) if layer.land else None
+    )
+    if land is not None and len(land):
+        land.geometry.plot(ax=ax, color=LAND_COLOUR, linewidth=0, zorder=0.5)
 
     edge_width = GLOBE_EDGE_WIDTH if region.kind == "globe" else REGION_EDGE_WIDTH
     if len(selected):
@@ -207,6 +216,8 @@ def _draw_map(
                 linewidth=edge_width,
                 hatch=entry.hatch,
             )
+    if land is not None and len(land):
+        land.boundary.plot(ax=ax, color=COAST_COLOUR, linewidth=COAST_WIDTH, zorder=1.5)
     if outlines is not None:
         units = select_for_view(outlines.frame, view).to_crs(view.crs)
         if len(units):
@@ -302,12 +313,17 @@ def plot_hazard(
 
 
 def plot_comparison(
-    first: Layer, second: Layer, region: Region, view: View, dpi: int = 150
+    first: Layer,
+    second: Layer,
+    region: Region,
+    view: View,
+    dpi: int = 150,
+    outlines: Layer | None = None,
 ) -> Figure:
     """Draw two layers side by side over one region.
 
-    The unit boundaries of `first` are drawn on both panels. Each panel keeps
-    its own title, legend and notes.
+    The unit boundaries of one layer are drawn once on each panel. Each panel
+    keeps its own title, legend and notes.
 
     Args:
         first: Left panel; takes precedence. Not modified.
@@ -315,11 +331,20 @@ def plot_comparison(
         region: Region being shown.
         view: Projection, extent and longitude window from `fit_view`.
         dpi: Resolution of the figure.
+        outlines: `first` or `second`, whose boundaries are drawn; by default
+            `first`.
 
     Returns:
         The figure; the caller saves it.
+
+    Raises:
+        ValueError: `outlines` is neither of the two layers.
     """
-    return _draw_figure([first, second], region, view, dpi, first)
+    if outlines is None:
+        outlines = first
+    if outlines is not first and outlines is not second:
+        raise ValueError("outlines must be one of the two compared layers")
+    return _draw_figure([first, second], region, view, dpi, outlines)
 
 
 def _save(figure: Figure, path: Path, dpi: int) -> None:
@@ -379,6 +404,7 @@ def plot_comparisons(
     out_dir: Path | None = None,
     projection: str | None = None,
     dpi: int = 150,
+    outlines: str | None = None,
 ) -> list[Path]:
     """Write one two-panel PNG per region and pair of layers.
 
@@ -390,16 +416,23 @@ def plot_comparisons(
             Below it, files are under the snapshot id of whichever layer has one.
         projection: Any CRS `pyproj` accepts, replacing the default projection.
         dpi: Resolution of the PNGs.
+        outlines: Source whose unit boundaries are drawn on both panels; by
+            default that of the first layer of each pair.
 
     Returns:
         The files written.
 
     Raises:
-        ValueError: A region is unknown or has no data in one of the sources, or
-            the projection is invalid. Raised before any file is written.
+        ValueError: A region is unknown or has no data in one of the sources,
+            `outlines` is not one of the two sources, or the projection is invalid. Raised before any file is written.
     """
     wanted = list(pairs)
     ids = list(dict.fromkeys(regions))
+    for first, second in wanted:
+        if outlines not in (None, first.source, second.source):
+            raise ValueError(
+                f"--outlines must be {first.source} or {second.source}, not {outlines}"
+            )
     # Looked up for every source: a region must have data in both.
     for source in dict.fromkeys(layer.source for pair in wanted for layer in pair):
         for region_id in ids:
@@ -410,7 +443,10 @@ def plot_comparisons(
     written = []
     for region in chosen:
         for first, second in wanted:
-            figure = plot_comparison(first, second, region, views[region.id], dpi)
+            chosen_outlines = second if outlines == second.source else first
+            figure = plot_comparison(
+                first, second, region, views[region.id], dpi, chosen_outlines
+            )
             root = out_dir if out_dir is not None else (
                 OUTPUT_ROOT / "compare" / f"{first.source}-vs-{second.source}"
             )

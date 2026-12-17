@@ -7,7 +7,7 @@ from hazard_digest.plotting import plot_hazard, plot_hazards
 from hazard_digest.regions import fit_view, get_region, list_regions
 from hazard_digest.sources.adapters import ADAPTERS
 from hazard_digest.sources.ar6_cid import CATEGORIES, load_ar6_cid
-from hazard_digest.sources.ar6_layers import NOT_ASSESSED, ar6_layers
+from hazard_digest.sources.ar6_layers import ar6_layers
 from hazard_digest.vocabulary import hazard_names
 
 ASSETS = Path(__file__).parents[1] / "data" / "assets"
@@ -33,18 +33,21 @@ def test_land_driver() -> None:
     assert "Not shown, no region outline: North Africa, Pacific" in notes
 
 
-def test_ocean_driver_keeps_land_as_not_assessed() -> None:
+def test_ocean_driver_leaves_land_to_the_coastline() -> None:
     (layer,) = ar6_layers(DATA, ["sea-ice"])
-    assert len(layer.frame) == 58
-    assert list(layer.frame["category"].iloc[:46]) == [NOT_ASSESSED.category] * 46
-    assert layer.legend[-1] == NOT_ASSESSED
+    assert len(layer.frame) == 12
+    assert layer.land
+    assert [e.label for e in layer.legend] == list(CATEGORIES)
+    notes = "\n".join(layer.notes)
+    assert "Land is not assessed for this driver" in notes
+    assert "Natural Earth" in notes
     assert not any("Not shown" in note for note in layer.notes)
 
 
 def test_marine_heatwave_colours_land_and_ocean() -> None:
     (layer,) = ar6_layers(DATA, ["marine-heatwave"])
     assert len(layer.frame) == 58
-    assert NOT_ASSESSED.category not in set(layer.frame["category"])
+    assert "Land is not assessed" not in "\n".join(layer.notes)
 
 
 def test_unknown_hazard() -> None:

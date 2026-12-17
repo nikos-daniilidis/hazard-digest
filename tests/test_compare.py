@@ -1,13 +1,16 @@
 from pathlib import Path
 
 import geopandas
+import numpy
 import pytest
+from matplotlib.axes import Axes
+from matplotlib.collections import Collection
 from matplotlib.colors import to_rgba
 from shapely.geometry import box
 
 from hazard_digest import cli
 from hazard_digest.layers import Layer, LegendEntry
-from hazard_digest.plotting import plot_comparison, plot_comparisons
+from hazard_digest.plotting import COAST_COLOUR, plot_comparison, plot_comparisons
 from hazard_digest.regions import fit_view, get_region
 from hazard_digest.sources.adapters import ADAPTERS
 from hazard_digest.sources.ar6_cid import load_ar6_cid
@@ -70,12 +73,7 @@ def test_first_source_outlines_are_on_both_panels(ar6_first: bool) -> None:
     left, right = figure.axes
     assert left.get_xlim() == right.get_xlim() and left.get_ylim() == right.get_ylim()
     for ax in figure.axes:
-        lines = [
-            c for c in ax.collections
-            if list(c.get_linewidths()) == [first.outline_width]
-            and tuple(c.get_edgecolors()[0]) == to_rgba("black")
-        ]
-        assert len(lines) == 1
+        assert len(_lines(ax, "black", first.outline_width)) == 1
     assert left.get_title() == f"{first.title}: Africa"
     assert right.get_title() == f"{second.title}: Africa"
     assert [legend.get_title().get_text() for legend in figure.legends] == [
@@ -86,6 +84,47 @@ def test_first_source_outlines_are_on_both_panels(ar6_first: bool) -> None:
     assert first.outline_note is not None
     assert first.outline_note not in notes[0]
     assert first.outline_note in notes[1]
+
+
+def _lines(ax: Axes, colour: str, width: float | None = None) -> list[Collection]:
+    """Collections whose edges are one colour, and one width if given."""
+    found = []
+    for c in ax.collections:
+        edges = numpy.asarray(c.get_edgecolor())
+        widths = numpy.atleast_1d(c.get_linewidth())
+        if len(edges) and tuple(edges[0]) == to_rgba(colour) and (
+            width is None or list(widths) == [width]
+        ):
+            found.append(c)
+    return found
+
+
+def test_outlines_option_draws_the_chosen_source_once_per_panel() -> None:
+    ar6, th = ar6_layer(), divisions()
+    region = get_region("africa")
+    figure = plot_comparison(ar6, th, region, fit_view(region), outlines=th)
+    for ax in figure.axes:
+        assert len(_lines(ax, "black", th.outline_width)) == 1
+        assert _lines(ax, "black", ar6.outline_width) == []
+    notes = [text.get_text() for text in figure.texts]
+    assert th.outline_note is not None
+    assert th.outline_note not in notes[1] and th.outline_note in notes[0]
+
+
+def test_outlines_must_be_one_of_the_two(tmp_path: Path) -> None:
+    region = get_region("africa")
+    with pytest.raises(ValueError, match="one of the two"):
+        plot_comparison(ar6_layer(), divisions(), region, fit_view(region), outlines=divisions())
+    with pytest.raises(ValueError, match="--outlines"):
+        plot_comparisons([(ar6_layer(), divisions())], ["africa"], out_dir=tmp_path, outlines="other")
+
+
+def test_coastline_is_drawn_on_ar6_panel_only() -> None:
+    region = get_region("africa")
+    figure = plot_comparison(ar6_layer(), divisions(), region, fit_view(region))
+    ar6_ax, th_ax = figure.axes
+    assert len(_lines(ar6_ax, COAST_COLOUR)) == 1
+    assert _lines(th_ax, COAST_COLOUR) == []
 
 
 def test_output_path_holds_the_snapshot_of_either_source(tmp_path: Path) -> None:
