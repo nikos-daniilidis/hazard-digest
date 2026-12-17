@@ -1,8 +1,11 @@
 # Hazard Digest
 
-Download natural hazard data, keep versioned local copies, and draw maps from them.
+Download natural hazard data, keep versioned local copies, and draw maps from them. Two sources are supported, and you can draw them side by side:
 
-Today Hazard Digest works with [ThinkHazard!](https://www.thinkhazard.org) (GFDRR), which rates about 3,400 first-level administrative divisions (provinces, states, regions) worldwide as *very low*, *low*, *medium* or *high* hazard for 11 hazard types: river, urban and coastal flood, earthquake, landslide, tsunami, volcano, cyclone, water scarcity, extreme heat and wildfire. Hazard Digest downloads those ratings and boundaries, saves them as dated snapshots (so you can see what changed between downloads), and draws one map per hazard for the whole globe, a continent, or an [IPCC AR6](https://doi.org/10.1038/s41597-022-01739-y) reference region.
+- [ThinkHazard!](https://www.thinkhazard.org) (GFDRR) rates about 3,400 first-level administrative divisions (provinces, states, regions) worldwide as *very low*, *low*, *medium* or *high* hazard for 11 hazard types: river, urban and coastal flood, earthquake, landslide, tsunami, volcano, cyclone, water scarcity, extreme heat and wildfire. Hazard Digest downloads those ratings and boundaries and saves them as dated snapshots, so you can see what changed between downloads.
+- [IPCC AR6](https://doi.org/10.1038/s41597-022-01739-y) Atlas data gives the projected direction of change of 35 climatic impact-drivers (river flood, fire weather, aridity, sea ice and more) for each AR6 reference region, land and ocean. It ships with the repository and needs no download.
+
+Maps are static PNGs, drawn for the whole globe, a continent, or an AR6 reference region, over Natural Earth coastlines. The `compare` command puts a ThinkHazard! map and an AR6 map next to each other, with the region outlines of either source drawn on both.
 
 ![River flood hazard level in Africa](docs/images/river-flood-africa.png)
 
@@ -12,11 +15,11 @@ Early (v0.0.1), command line and Python library, two data sources.
 
 | Works today | Planned |
 |---|---|
-| ThinkHazard! hazard levels at first-level (ADM1) granularity | More sources: IPCC Atlas, Copernicus Climate Atlas |
-| IPCC AR6 projected change of 35 climatic impact-drivers, for local use only | |
-| Side-by-side comparison of the two sources | District-level (ADM2) data |
-| Versioned local snapshots and change reports | |
-| Static PNG maps for the globe, 7 continents and 46 IPCC AR6 land regions | Interactive maps, hazard trends |
+| ThinkHazard! hazard levels at first-level (ADM1) granularity, downloaded on demand | Copernicus Climate Atlas as a further source |
+| IPCC AR6 projected change of 35 climatic impact-drivers by AR6 region, bundled (local use only, see [licence](#ipcc-ar6-climatic-impact-driver-projections)) | District-level (ADM2) data |
+| Side-by-side comparison of ThinkHazard! and AR6 maps, with outlines from either source (`--outlines`) | Interactive maps, hazard trends |
+| Versioned local snapshots and change reports (ThinkHazard!) | |
+| Static PNG maps for the globe, 7 continents and 46 IPCC AR6 land regions (plus 12 ocean regions for AR6), with Natural Earth coastlines | |
 
 ## Quick start
 
