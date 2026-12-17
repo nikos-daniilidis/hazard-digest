@@ -1,6 +1,6 @@
 # Stage E: IPCC AR6 climatic impact-driver projections
 
-Adds the projected direction of change of climatic impact-drivers (CIDs) per region, from Table TS.5 of the IPCC AR6 WGI Technical Summary. Each group (E1 to E4) is one session.
+Adds the projected direction of change of climatic impact-drivers (CIDs) per region, from Table TS.5 of the IPCC AR6 WGI Technical Summary. Each group (E1 to E5) is one session.
 
 ## Decisions
 
@@ -93,7 +93,19 @@ Code: `plotting.py` (`plot_comparison`, `plot_comparisons`), `vocabulary.hazard_
 Open issues, to revisit:
 
 - ADM1 outlines are dense on the AR6 panel (globe, Europe) and darken the colours where divisions are small. A thinner line (about 0.08 pt instead of 0.15) would help.
-- With `ar6` first, the AR6 panel shows region shapes but no land, as there is no coastline layer. It is harder to read than the reverse order, especially for Africa.
+- With `ar6` first, the AR6 panel shows region shapes but no land, as there is no coastline layer. It is harder to read than the reverse order, especially for Africa. Taken up in E5.
+
+### E5. Coastlines for AR6 maps
+
+Design under "Coastlines" below. Needs E4. Closes the "no coastline layer" issue above.
+
+- [ ] Vendor Natural Earth 50m land in `reference/`, with a `NOTICE.md` entry (version, URL, SHA-256, public domain)
+- [ ] Land layer drawn on AR6 panels: pale land fill under the region colours, coastline edge over them
+- [ ] Ocean-only drivers: land is no longer "Not assessed" grey; update the AR6 layer decision and the tests
+- [ ] `compare --outlines <source>`: draw that source's unit outlines on both panels (default: the first source's, as now)
+- [ ] Check Antarctica, the antimeridian and polar views by hand
+- [ ] Render and inspect `ar6` alone and `compare ar6 thinkhazard` with each `--outlines` choice
+- [ ] README
 
 ## Maps
 
@@ -135,7 +147,7 @@ The adapter joins the table to the region outlines in memory. The loader and the
 | Not broadly relevant | White with hatching, unlike "no data" (grey) |
 | Legend wording | The table's own category names |
 | Ocean regions | Drivers found only for ocean regions colour the oceans. "Marine heatwave", given for both, colours land and ocean |
-| Regions without a value | On a map of an ocean-only driver, land regions are grey "Not assessed", so land stays visible (there is no coastline layer). On a map of a land-only driver, ocean regions are left as sea |
+| Regions without a value | On a map of an ocean-only driver, land regions are grey "Not assessed", so land stays visible (until E5, which shows land through the coastline layer instead). On a map of a land-only driver, ocean regions are left as sea |
 | Five regions without outlines | Left out, with a note on the map. No shapes are made up |
 | Notes on every map | "Projected change, mid-21st century", the scenarios, the IPCC citation, the outline attribution (CC BY 4.0), and "CC BY-NC-ND 4.0, local use only, do not share" |
 | Default run | `plot --source ar6` without `--hazard` draws every driver for the globe |
@@ -147,6 +159,26 @@ The adapter joins the table to the region outlines in memory. The loader and the
 ```bash
 hazard-digest plot --source ar6 --hazard river-flood --region africa
 ```
+
+## Coastlines
+
+| Topic | Decision |
+|---|---|
+| Source | Natural Earth 50m land polygons, vendored in `reference/` like the AR6 outlines. Public domain; the notice still credits Natural Earth. Nothing is downloaded at run time |
+| Resolution | One only (50m), for every view. A second resolution can be added if global maps prove too slow |
+| Scope | Land polygons only. Country borders are out of scope |
+| Where | On AR6 panels, whether the map stands alone or is the AR6 side of a comparison. ThinkHazard! panels are unchanged, as their ADM1 fills already show the land |
+| Drawing | Pale land fill below the region colours, and the land edge as a thin line above them. The AR6 regions are not clipped to the land |
+| Ocean-only drivers | Land shows through as the pale fill, so land regions need no "Not assessed" grey. Their note on the map stays |
+
+### Outlines in comparison
+
+By default `compare` draws the first source's unit outlines on both panels (see below). `--outlines <source>` picks the source instead, so `compare ar6 thinkhazard --outlines thinkhazard` draws the ThinkHazard! ADM1 lines over the AR6 panel as well. Both panels then show the same boundaries, including the fine division lines over land, which is the point of the option.
+
+- The source named must be one of the two. Its snapshot must exist, as for the panel itself.
+- A source's outlines on its own panel are not drawn twice.
+- The Natural Earth coastline stays on the AR6 panel in every case.
+- The thin line width of ADM1 outlines is unchanged (`Layer.outline_width`).
 
 ## Comparison
 
